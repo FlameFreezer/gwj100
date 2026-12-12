@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bqvefppqq06yf"]
+
+[ext_resource type="PackedScene" uid="uid://cmutojmfx81wy" path="res://Scenes/player.tscn" id="1_1qsvv"]
+
+[sub_resource type="MeshLibrary" id="MeshLibrary_3smsa"]
+
+[node name="PlayerTest" type="Node3D" unique_id=1210759511]
+
+[node name="Player" parent="." unique_id=1133985870 instance=ExtResource("1_1qsvv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2571148, 17.541164, -2.1940098)
+
+[node name="Camera3D" type="Camera3D" parent="Player" unique_id=1977171507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2571148, 0, 53.95417)
+projection = 1
+size = 60.09
+
+[node name="GridMap" type="GridMap" parent="." unique_id=1860516808]
+mesh_library = SubResource("MeshLibrary_3smsa")
