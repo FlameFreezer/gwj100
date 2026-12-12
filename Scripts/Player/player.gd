@@ -1,21 +1,22 @@
 extends CharacterBody3D
 
+## How fast the player moves
 @export var speed: float
+## With the orthogonal camera, horizontal motion appears faster than vertical motion, so we multiply the horizontal component of velocity by this factor
+@export var horizontal_speed_dampening_factor: float
 
-func _physics_process(delta: float) -> void:
-	# Add the gravity.
-	if not is_on_floor():
-		velocity += get_gravity() * delta
-
+func _physics_process(_delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
-	var input_dir := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	var input_dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	if direction:
-		velocity.x = direction.x * speed
-		velocity.z = direction.z * speed
+		velocity.x = direction.x * speed * abs(cos(input_dir.angle()))
+		if input_dir.y == 0.0:
+			velocity.x *= horizontal_speed_dampening_factor
+		velocity.z = direction.z * speed * abs(sin(input_dir.angle()))
 	else:
-		velocity.x = move_toward(velocity.x, 0, speed)
-		velocity.z = move_toward(velocity.z, 0, speed)
+		velocity.x = 0
+		velocity.z = 0
 
 	move_and_slide()
