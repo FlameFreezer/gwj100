@@ -1,3 +1,8 @@
 [gd_scene format=3 uid="uid://fjswyad3g4ic"]
 
+[ext_resource type="PackedScene" uid="uid://ci5jc504ej3qj" path="res://Assets/gwj100_box.glb" id="1_gv3r5"]
+
 [node name="Node3D" type="Node3D" unique_id=132026275]
+
+[node name="gwj100_box" parent="." unique_id=1307228781 instance=ExtResource("1_gv3r5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.025709629, 1.1920929e-07, -0.48511863)
