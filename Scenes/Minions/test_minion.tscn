@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://c42j4r26gga6x"]
+
+[ext_resource type="Script" uid="uid://yfkc13oorpwn" path="res://Scripts/Minions/minion_nav.gd" id="1_f28ow"]
+[ext_resource type="Texture2D" uid="uid://c37s4hc6ywjdv" path="res://icon.svg" id="1_vj2xk"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7admd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_vj2xk")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bijhe"]
+
+[node name="TestMinion" type="CharacterBody3D" unique_id=856123881]
+script = ExtResource("1_f28ow")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=733483781]
+sprite_frames = SubResource("SpriteFrames_7admd")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=2054712828]
+debug_enabled = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1940255322]
+shape = SubResource("BoxShape3D_bijhe")
