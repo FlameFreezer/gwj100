@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://dhn5fpdpisa8g" path="res://Assets/Sprites/Player/tmp/skate_S0006.png" id="6_gymyn"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pu2lt"]
-size = Vector3(5, 12, 5)
+size = Vector3(5, 11, 5)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ukyrk"]
 animations = [{
@@ -38,8 +38,10 @@ animations = [{
 }]
 
 [node name="Player" type="CharacterBody3D" unique_id=1133985870]
+motion_mode = 1
 script = ExtResource("1_3smsa")
 speed = 25.0
+horizontal_speed_dampening_factor = 0.65
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=244391895]
 shape = SubResource("BoxShape3D_pu2lt")
