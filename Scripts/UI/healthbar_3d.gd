@@ -1,6 +1,6 @@
 class_name HealthBar3D extends Sprite3D
 
-@onready var healthbar_ui: HealthBar = $SubViewport/GoalInfo
+@onready var healthbar_ui: HealthBar = $SubViewport/HealthbarUI
 var health: float:
 	set(value):
 		health = value

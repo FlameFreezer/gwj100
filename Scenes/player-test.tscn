@@ -36,7 +36,7 @@ spawn_point_e = NodePath("../SpawnPointE")
 [node name="Camera3D" type="Camera3D" parent="Player" unique_id=1977171507]
 transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 1.2571144, 16.517998, 28.636826)
 projection = 1
-size = 12.818
+size = 31.0
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1896748228]
 environment = SubResource("Environment_rrvfx")

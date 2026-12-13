@@ -3,7 +3,7 @@
 [ext_resource type="Theme" uid="uid://ddsdyqxm5cdag" path="res://Assets/Resources/theme.tres" id="1_epvn6"]
 [ext_resource type="Script" uid="uid://lpikngok520" path="res://Scripts/UI/healthbar.gd" id="1_ungy0"]
 
-[node name="GoalInfo" type="Control" unique_id=861050942]
+[node name="HealthbarUI" type="Control" unique_id=861050942]
 layout_mode = 3
 anchor_right = 0.23400001
 anchor_bottom = 0.097
@@ -18,3 +18,4 @@ script = ExtResource("1_ungy0")
 layout_mode = 0
 offset_right = 300.0
 offset_bottom = 70.0
+show_percentage = false

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bvheeucr6m8s2"]
 
 [ext_resource type="Script" uid="uid://brkgdrbi3m3ay" path="res://Scripts/UI/healthbar_3d.gd" id="1_4c3qa"]
-[ext_resource type="PackedScene" uid="uid://c0ceww4wqdhnu" path="res://Scenes/Goals/goal_info.tscn" id="2_1s5oa"]
+[ext_resource type="PackedScene" uid="uid://c0ceww4wqdhnu" path="res://Scenes/UI/healthbar_ui.tscn" id="2_1s5oa"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_4co8x"]
 viewport_path = NodePath("SubViewport")
@@ -14,4 +14,4 @@ script = ExtResource("1_4c3qa")
 transparent_bg = true
 size = Vector2i(300, 70)
 
-[node name="GoalInfo" parent="SubViewport" unique_id=861050942 instance=ExtResource("2_1s5oa")]
+[node name="HealthbarUI" parent="SubViewport" unique_id=861050942 instance=ExtResource("2_1s5oa")]
