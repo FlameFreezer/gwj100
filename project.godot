@@ -23,6 +23,7 @@ window/stretch/aspect="expand"
 [gui]
 
 common/auto_focus_strategy=1
+theme/custom="uid://ddsdyqxm5cdag"
 
 [input]
 
