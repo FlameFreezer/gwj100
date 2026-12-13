@@ -6,14 +6,16 @@ extends CharacterBody3D
 @export var horizontal_speed_dampening_factor: float
 
 @export var spawn_point_q: SpawnPoint
+@export var spawn_point_e: SpawnPoint
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("spawn_q"):
 		spawn_point_q.spawn_minion()
+	if Input.is_action_just_pressed("spawn_e"):
+		spawn_point_e.spawn_minion()
 
 func _physics_process(_delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
 	var input_dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	if direction:

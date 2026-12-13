@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://1432m4kk7hjv"]
+
+[ext_resource type="Script" uid="uid://c0yid6emprnyp" path="res://Scripts/Tower Defense/goal.gd" id="1_4co8x"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7admd"]
+size = Vector3(4, 4, 4)
+
+[node name="Goal" type="Area3D" unique_id=609285701]
+collision_layer = 8
+collision_mask = 8
+script = ExtResource("1_4co8x")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=160889211]
+shape = SubResource("BoxShape3D_7admd")
+
+[connection signal="body_entered" from="." to="." method="_on_goal_reached"]
