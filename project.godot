@@ -145,13 +145,13 @@ select_spawn_point={
 "shift_pressed": false,
 "ctrl_pressed": false,
 "meta_pressed": false,
-"button_mask": 2,
-"position": Vector2(57, 15),
-"global_position": Vector2(66, 63),
+"button_mask": 0,
+"position": Vector2(0, 0),
+"global_position": Vector2(0, 0),
 "factor": 1.0,
-"button_index": 2,
+"button_index": 1,
 "canceled": false,
-"pressed": true,
+"pressed": false,
 "double_click": false,
 "script": null
 )]
