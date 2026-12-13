@@ -14,7 +14,6 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	#healthbar.set_health(health)
 	pass
 
 func _on_goal_reached(body: Node3D) -> void:
