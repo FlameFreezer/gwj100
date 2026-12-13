@@ -3,6 +3,8 @@ class_name SpawnPoint extends Area3D
 @export var path_goal: Area3D
 @export var sprite_unselected: Texture2D
 @export var sprite_selected: Texture2D
+@export var sprite_hovered: Texture2D
+var is_selected: bool
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -18,12 +20,12 @@ func spawn_minion() -> void:
 	add_child(minion)
 	
 func _on_mouse_enter() -> void:
-	#print("Mouse enter")
-	pass
+	if not is_selected:
+		$Sprite3D.texture = sprite_hovered
 
 func _on_mouse_exit() -> void:
-	#print("Mouse exit")
-	pass
+	if not is_selected:
+		$Sprite3D.texture = sprite_unselected
 
 func _on_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
 	if event.is_action_pressed("select_spawn_point"):
@@ -34,5 +36,7 @@ func _on_input_event(camera: Node, event: InputEvent, event_position: Vector3, n
 func _on_spawn_point_selected(spawnpoint: SpawnPoint) -> void:
 	if spawnpoint != self:
 		$Sprite3D.texture = sprite_unselected
+		is_selected = false
 	else:
 		$Sprite3D.texture = sprite_selected
+		is_selected = true
