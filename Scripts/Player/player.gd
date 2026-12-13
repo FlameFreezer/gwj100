@@ -5,14 +5,11 @@ extends CharacterBody3D
 ## With the orthogonal camera, horizontal motion appears faster than vertical motion, so we multiply the horizontal component of velocity by this factor
 @export var horizontal_speed_dampening_factor: float
 
-@export var spawn_point_q: SpawnPoint
-@export var spawn_point_e: SpawnPoint
+@export var spawner: Spawner
 
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("spawn_q"):
-		spawn_point_q.spawn_minion()
-	if Input.is_action_just_pressed("spawn_e"):
-		spawn_point_e.spawn_minion()
+	if Input.is_action_just_pressed("spawn_minion"):
+		spawner.spawn_minion()
 
 func _physics_process(_delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.

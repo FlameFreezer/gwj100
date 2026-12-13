@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dm57eekqy4o5i"]
+
+[ext_resource type="Script" uid="uid://ivsvi3jkj26x" path="res://Scripts/Tower Defense/spawn_point.gd" id="1_xol07"]
+[ext_resource type="Texture2D" uid="uid://ijw7qvo5mb4m" path="res://Assets/Sprites/Objects/Placeholder_SpawnPoint.png" id="2_r3ube"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_uutks"]
+height = 0.75
+radius = 1.771
+
+[node name="SpawnPointQ" type="Area3D" unique_id=1904139447]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_xol07")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=932721090]
+shape = SubResource("CylinderShape3D_uutks")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1202589418]
+transform = Transform3D(0.5, 0, 0, 0, -2.1855694e-08, 1, 0, -0.5, -4.371139e-08, 0, 0, 0)
+texture = ExtResource("2_r3ube")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_enter"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exit"]
