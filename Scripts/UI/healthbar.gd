@@ -1,22 +1,20 @@
 class_name HealthBar extends Control
 
-var health: float
-
+@onready var progress_bar: ProgressBar = $ProgressBar
+var health: float:
+	set(value):
+		progress_bar.value = value
+	get:
+		return progress_bar.value
 var max_health: float:
 	set(value):
-		max_health = value
 		progress_bar.max_value = value
-@onready var label: Label = $Label
-@onready var progress_bar: ProgressBar = $ProgressBar
+	get:
+		return progress_bar.max_value
 
-func set_health(in_health: float) -> void:
-	health = in_health
-	label.text = "%.2f" % health
-	progress_bar.value = health
-	
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	progress_bar.min_value = 0.0
+	pass
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:

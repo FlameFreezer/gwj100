@@ -27,14 +27,14 @@ item/0/mesh = ExtResource("2_p3146")
 [node name="PlayerTest" type="Node3D" unique_id=1210759511]
 
 [node name="Player" parent="." unique_id=1133985870 node_paths=PackedStringArray("spawn_point_q", "spawn_point_e") instance=ExtResource("1_1qsvv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.097715, 7.511796, 1.1636734)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.097715, 4.4962974, 1.1636734)
 collision_layer = 4
 collision_mask = 4
 spawn_point_q = NodePath("../SpawnPointQ")
 spawn_point_e = NodePath("../SpawnPointE")
 
 [node name="Camera3D" type="Camera3D" parent="Player" unique_id=1977171507]
-transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 1.2571148, 16.517998, 34.187347)
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 1.2571144, 16.517998, 28.636826)
 projection = 1
 size = 12.818
 
@@ -68,7 +68,7 @@ data = {
 metadata/_editor_floor_ = Vector3(0, 0, 0)
 
 [node name="Goal" parent="." unique_id=609285701 instance=ExtResource("4_35dlh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.845583, 2.4528608, -7.090965)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.845583, 4.0144076, -7.090965)
 health = 100.0
 
 [node name="SpawnPointQ" type="Node3D" parent="." unique_id=1921610098 node_paths=PackedStringArray("path_goal")]

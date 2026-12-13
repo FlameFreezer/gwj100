@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://dhn5fpdpisa8g" path="res://Assets/Sprites/Player/tmp/skate_S0006.png" id="6_gymyn"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pu2lt"]
-size = Vector3(5, 11, 5)
+size = Vector3(2.53, 4.855, 1.355)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ukyrk"]
 animations = [{
@@ -47,4 +47,5 @@ horizontal_speed_dampening_factor = 0.65
 shape = SubResource("BoxShape3D_pu2lt")
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1773661068]
+transform = Transform3D(0.45923436, 0, 0, 0, 0.45923436, 0, 0, 0, 1, 0, 0, 0)
 sprite_frames = SubResource("SpriteFrames_ukyrk")

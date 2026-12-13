@@ -1,10 +1,8 @@
 [gd_scene format=3 uid="uid://1432m4kk7hjv"]
 
 [ext_resource type="Script" uid="uid://c0yid6emprnyp" path="res://Scripts/Tower Defense/goal.gd" id="1_4co8x"]
-[ext_resource type="PackedScene" uid="uid://c0ceww4wqdhnu" path="res://Scenes/Goals/goal_info.tscn" id="2_in3uk"]
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_4co8x"]
-viewport_path = NodePath("Sprite3D/SubViewport")
+[ext_resource type="PackedScene" uid="uid://bvheeucr6m8s2" path="res://Scenes/UI/health_bar.tscn" id="2_7lbli"]
+[ext_resource type="Texture2D" uid="uid://c37s4hc6ywjdv" path="res://icon.svg" id="3_7lbli"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7admd"]
 size = Vector3(4, 4, 4)
@@ -14,14 +12,14 @@ collision_layer = 8
 collision_mask = 8
 script = ExtResource("1_4co8x")
 
-[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1235924183]
-texture = SubResource("ViewportTexture_4co8x")
-
-[node name="SubViewport" type="SubViewport" parent="Sprite3D" unique_id=1887657622]
-
-[node name="GoalInfo" parent="Sprite3D/SubViewport" unique_id=861050942 instance=ExtResource("2_in3uk")]
+[node name="HealthBar" parent="." unique_id=1737207348 instance=ExtResource("2_7lbli")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.0191069, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=160889211]
 shape = SubResource("BoxShape3D_7admd")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1351183898]
+transform = Transform3D(4.3193045, 0, 0, 0, 4.3193045, 0, 0, 0, 1, 0, 0, 0)
+texture = ExtResource("3_7lbli")
 
 [connection signal="body_entered" from="." to="." method="_on_goal_reached"]

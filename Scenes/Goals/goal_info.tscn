@@ -3,33 +3,18 @@
 [ext_resource type="Theme" uid="uid://ddsdyqxm5cdag" path="res://Assets/Resources/theme.tres" id="1_epvn6"]
 [ext_resource type="Script" uid="uid://lpikngok520" path="res://Scripts/UI/healthbar.gd" id="1_ungy0"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_ndxie"]
-font_size = 48
-
 [node name="GoalInfo" type="Control" unique_id=861050942]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = -640.0
-offset_bottom = -136.0
+anchor_right = 0.23400001
+anchor_bottom = 0.097
+offset_right = 0.47998047
+offset_bottom = 0.15999603
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_epvn6")
 script = ExtResource("1_ungy0")
 
-[node name="Label" type="Label" parent="." unique_id=1896055955]
-layout_mode = 0
-offset_left = 229.0
-offset_top = 215.0
-offset_right = 278.0
-offset_bottom = 282.0
-text = "Hi"
-label_settings = SubResource("LabelSettings_ndxie")
-
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=176990679]
 layout_mode = 0
-offset_left = 118.0
-offset_top = 298.0
-offset_right = 380.0
-offset_bottom = 365.0
+offset_right = 300.0
+offset_bottom = 70.0
