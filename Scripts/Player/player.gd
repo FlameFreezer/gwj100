@@ -12,42 +12,51 @@ signal ability_time_changed(int, float)
 		money = value
 		money_changed.emit(value)
 @export var spawner: Spawner
-@export_category("Fortify Ability")
+@export_category("Abilities")
+@export var abilities: Array[Ability]
 @export var fortify_heal_rate: float
-@export var fortify_duration: float
-@export var fortify_cost: int
 @export var fortify_minion_speed_reduction: float
 @export var fortify_defense: float
 @export var fortify_heal_amount: float
+@export var rally_minion_speed_increase: float
 
 @onready var ability_range: Area3D = $AbilityRange
 
-enum Abilities {NONE, FORTIFY}
+enum Abilities {NONE, FORTIFY, RALLY}
 var active_ability: Abilities = Abilities.NONE
 var minions_in_ability_range: Dictionary
 var time_since_fortify_heal: float = 0.0
-var time_since_fortify_start: float = 0.0:
+var time_since_ability_start: float = 0.0:
 	set(value):
-		time_since_fortify_start = value
-		ability_time_changed.emit(active_ability, time_since_fortify_start / fortify_duration)
+		time_since_ability_start = value
+		if active_ability != Abilities.NONE:
+			ability_time_changed.emit(active_ability, time_since_ability_start / abilities[active_ability].duration)
 
 func _ready() -> void:
 	money_changed.emit(money)
+	
+func activate_ability(ability: Abilities) -> void:
+	ability_range.monitoring = true
+	active_ability = ability
+	time_since_ability_start = 0.0
+	money -= abilities[ability].cost
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("spawn_minion") and money > 0:
 		spawner.spawn_minion()
 		money -= 1
-	if active_ability == Abilities.NONE and Input.is_action_just_pressed("ability_fortify") and money > 0:
-		ability_range.monitoring = true
-		active_ability = Abilities.FORTIFY
-		time_since_fortify_start = 0.0
+	if active_ability == Abilities.NONE and Input.is_action_just_pressed("ability_fortify") and money > abilities[Abilities.FORTIFY].cost:
+		activate_ability(Abilities.FORTIFY)
 		time_since_fortify_heal = 0.0
-		money -= fortify_cost
+		money -= abilities[Abilities.FORTIFY].cost
+	if active_ability == Abilities.NONE and Input.is_action_just_pressed("ability_rally") and money > abilities[Abilities.RALLY].cost:
+		activate_ability(Abilities.RALLY)
 		
 	handle_ability(delta)
 
 func handle_ability(delta: float) -> void:
+	if active_ability == Abilities.NONE:
+		return
 	match active_ability:
 		Abilities.FORTIFY:
 			time_since_fortify_heal += delta
@@ -57,10 +66,10 @@ func handle_ability(delta: float) -> void:
 					minion.hittable.health += fortify_heal_amount)
 				time_since_fortify_heal -= fortify_heal_rate
 			# Countdown to ability end
-			time_since_fortify_start += delta
-			if time_since_fortify_start >= fortify_duration:
-				ability_range.monitoring = false
-				active_ability = Abilities.NONE
+	time_since_ability_start += delta
+	if time_since_ability_start >= abilities[active_ability].duration:
+		ability_range.monitoring = false
+		active_ability = Abilities.NONE
 
 func _physics_process(_delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
@@ -84,6 +93,8 @@ func _on_ability_range_body_entered(body: Node3D) -> void:
 		Abilities.FORTIFY:
 			minion.speed = minion.base_speed * fortify_minion_speed_reduction
 			minion.hittable.defense = fortify_defense
+		Abilities.RALLY:
+			minion.speed = minion.base_speed * rally_minion_speed_increase
 
 func _on_ability_range_body_exited(body: Node3D) -> void:
 	minions_in_ability_range.erase(body)
@@ -92,3 +103,5 @@ func _on_ability_range_body_exited(body: Node3D) -> void:
 		Abilities.FORTIFY:
 			minion.speed = minion.base_speed
 			minion.hittable.defense = minion.hittable.base_defense
+		Abilities.RALLY:
+			minion.speed = minion.base_speed

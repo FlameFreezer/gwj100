@@ -15,7 +15,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ahcct")
 money_display = NodePath("BoxContainer/MoneyDisplay")
-ability_progress_bars = [null, NodePath("BoxContainer/Ability 1/ProgressBar")]
+ability_progress_bars = [null, NodePath("BoxContainer/Ability 1/ProgressBar"), NodePath("BoxContainer/Ability 2/ProgressBar")]
 
 [node name="ControlsDisplay" type="Label" parent="." unique_id=121355976]
 layout_mode = 0
@@ -42,6 +42,22 @@ layout_mode = 2
 texture = ExtResource("2_de23q")
 
 [node name="ProgressBar" type="ProgressBar" parent="BoxContainer/Ability 1" unique_id=1962758015]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_c7mb3")
+max_value = 1.0
+fill_mode = 2
+show_percentage = false
+
+[node name="Ability 2" type="TextureRect" parent="BoxContainer" unique_id=1072001537]
+layout_mode = 2
+texture = ExtResource("2_de23q")
+
+[node name="ProgressBar" type="ProgressBar" parent="BoxContainer/Ability 2" unique_id=79514650]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
