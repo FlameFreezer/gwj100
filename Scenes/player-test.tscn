@@ -97,7 +97,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.132657, 2.6316276, -13.07
 path_goal = NodePath("../../Goal")
 
 [node name="Tower" parent="." unique_id=1905881012 instance=ExtResource("7_5374l")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0000002, -15.089)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -15.089)
 targeting_type = 2
 
 [connection signal="money_changed" from="Player" to="UI" method="update_money_display"]
