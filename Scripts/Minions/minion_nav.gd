@@ -10,6 +10,8 @@ var health: float:
 		health = value
 		healthbar.health = value
 		healthbar.visible = health != base_health
+		if health <= 0.0:
+			queue_free()
 @onready var speed: float = base_speed
 var goal_node: Area3D
 static var scene: PackedScene = preload("res://Scenes/Minions/test_minion.tscn")
