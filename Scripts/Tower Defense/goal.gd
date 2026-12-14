@@ -1,16 +1,16 @@
 extends Area3D
 
-@export var health: float
+@export var base_health: float
+var health: float:
+	set(value):
+		health = value
+		healthbar.health = health
 @onready var healthbar: HealthBar3D = $HealthBar
-
-func set_health(value: float) -> void:
-	health = value
-	healthbar.health = health
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	healthbar.health = health
-	healthbar.max_health = health
+	healthbar.max_health = base_health
+	health = base_health
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -19,5 +19,6 @@ func _process(_delta: float) -> void:
 func _on_goal_reached(body: Node3D) -> void:
 	assert(body is Minion)
 	await get_tree().create_timer(0.5).timeout
-	body.queue_free()
-	set_health(health - 5)
+	var minion: Minion = body as Minion
+	health -= minion.damage * minion.health / minion.base_health
+	minion.queue_free()

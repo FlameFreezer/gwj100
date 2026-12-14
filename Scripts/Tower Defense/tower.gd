@@ -1,6 +1,5 @@
 extends Node3D
 
-var bodies_in_range: Dictionary
 static var targetings: Array[Callable] = [
 	# Target first
 	func(_a: Node3D, _b: Node3D) -> bool:
@@ -22,6 +21,7 @@ static var targetings: Array[Callable] = [
 @export var attack_cooldown: float
 @export var targeting_type: int
 @onready var time_since_last_attack: float = attack_cooldown
+var bodies_in_range: Dictionary
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

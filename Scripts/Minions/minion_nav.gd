@@ -2,6 +2,7 @@ class_name Minion extends CharacterBody3D
 
 @export var base_speed: float
 @export var base_health: float
+@export var damage: float
 
 @onready var nav_agent: NavigationAgent3D = $NavigationAgent3D
 @onready var healthbar: HealthBar3D = $HealthBar
@@ -16,11 +17,12 @@ var health: float:
 var goal_node: Area3D
 static var scene: PackedScene = preload("res://Scenes/Minions/test_minion.tscn")
 
-static func create(in_goal_node: Area3D, in_speed: float, in_health: float) -> Minion:
+static func create(in_goal_node: Area3D, in_speed: float, in_health: float, in_damage: float) -> Minion:
 	var minion: Minion = scene.instantiate()
 	minion.base_speed = in_speed
 	minion.base_health = in_health
 	minion.goal_node = in_goal_node
+	minion.damage = in_damage
 	minion.set_collision_layer_value(4, true)
 	# Minions cannot collide with each other
 	#minion.set_collision_layer_value(1, false)
