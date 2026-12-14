@@ -35,7 +35,7 @@ offset_bottom = 23.0
 
 [node name="MoneyDisplay" type="Label" parent="BoxContainer" unique_id=820626664]
 layout_mode = 2
-text = "Hello!"
+text = "Money: 100"
 
 [node name="Ability 1" type="TextureRect" parent="BoxContainer" unique_id=1182633851]
 layout_mode = 2

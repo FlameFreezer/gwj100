@@ -12,6 +12,8 @@ signal ability_time_changed(int, float)
 		money = value
 		money_changed.emit(value)
 @export var spawner: Spawner
+@export var fortify_color: Color
+@export var rally_color: Color
 @export_category("Abilities")
 @export var abilities: Array[Ability]
 @export var fortify_heal_rate: float
@@ -21,6 +23,8 @@ signal ability_time_changed(int, float)
 @export var rally_minion_speed_increase: float
 
 @onready var ability_range: Area3D = $AbilityRange
+@onready var shadow: Sprite3D = $AbilityRange/Shadow
+@onready var shadow_base_color: Color = shadow.modulate
 
 enum Abilities {NONE, FORTIFY, RALLY}
 var active_ability: Abilities = Abilities.NONE
@@ -40,6 +44,16 @@ func activate_ability(ability: Abilities) -> void:
 	active_ability = ability
 	time_since_ability_start = 0.0
 	money -= abilities[ability].cost
+	match active_ability:
+		Abilities.FORTIFY:
+			shadow.modulate = fortify_color
+		Abilities.RALLY:
+			shadow.modulate = rally_color
+
+func deactivate_ability() -> void:
+	ability_range.monitoring = false
+	active_ability = Abilities.NONE
+	shadow.modulate = shadow_base_color
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("spawn_minion") and money > 0:
@@ -68,8 +82,7 @@ func handle_ability(delta: float) -> void:
 			# Countdown to ability end
 	time_since_ability_start += delta
 	if time_since_ability_start >= abilities[active_ability].duration:
-		ability_range.monitoring = false
-		active_ability = Abilities.NONE
+		deactivate_ability()
 
 func _physics_process(_delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.

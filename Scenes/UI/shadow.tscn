@@ -4,6 +4,6 @@
 
 [node name="Shadow" type="Sprite3D" unique_id=1973083431]
 transform = Transform3D(4.023462, 0, 0, 0, -1.7443224e-07, 1, 0, -3.9905446, -4.371139e-08, 0, 0, 0)
-sorting_offset = -1.0
-modulate = Color(1, 1, 1, 0.64705884)
+sorting_offset = -100.0
+modulate = Color(0, 0, 0, 0.64705884)
 texture = ExtResource("1_c10dm")
