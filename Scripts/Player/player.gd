@@ -16,6 +16,8 @@ signal money_changed(int)
 @export var fortify_duration: float
 @export var fortify_cost: int
 @export var fortify_minion_speed_reduction: float
+@export var fortify_defense: float
+@export var fortify_heal_amount: float
 
 @onready var ability_range: Area3D = $AbilityRange
 
@@ -48,7 +50,7 @@ func handle_ability(delta: float) -> void:
 			# Countdown to heal
 			if time_since_fortify_heal >= fortify_heal_rate:
 				minions_in_ability_range.keys().map(func (minion: Minion):
-					minion.hittable.health += 5)
+					minion.hittable.health += fortify_heal_amount)
 				time_since_fortify_heal -= fortify_heal_rate
 			# Countdown to ability end
 			time_since_fortify_start += delta
@@ -77,6 +79,7 @@ func _on_ability_range_body_entered(body: Node3D) -> void:
 	match active_ability:
 		Abilities.FORTIFY:
 			minion.speed = minion.base_speed * fortify_minion_speed_reduction
+			minion.hittable.defense = fortify_defense
 
 func _on_ability_range_body_exited(body: Node3D) -> void:
 	minions_in_ability_range.erase(body)
@@ -84,3 +87,4 @@ func _on_ability_range_body_exited(body: Node3D) -> void:
 	match active_ability:
 		Abilities.FORTIFY:
 			minion.speed = minion.base_speed
+			minion.hittable.defense = minion.hittable.base_defense

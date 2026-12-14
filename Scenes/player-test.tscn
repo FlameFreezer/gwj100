@@ -44,8 +44,6 @@ collision_layer = 4
 collision_mask = 4
 money = 100
 spawner = NodePath("../Spawner")
-fortify_duration = 2.0
-fortify_cost = 5
 
 [node name="Camera3D" type="Camera3D" parent="Player" unique_id=1977171507]
 transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 1.2571144, 16.517998, 28.636826)
