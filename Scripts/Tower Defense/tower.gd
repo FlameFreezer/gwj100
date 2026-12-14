@@ -1,23 +1,23 @@
 extends Node3D
 
 var bodies_in_range: Dictionary
-static var targetings: Dictionary = {
-	# Target first enemy
-	0: func(_a: Node3D, _b: Node3D) -> bool:
+static var targetings: Array[Callable] = [
+	# Target first
+	func(_a: Node3D, _b: Node3D) -> bool:
 		return false,
 	# Target lowest health
-	1: func(a: Minion, b: Minion) -> bool:
+	func(a: Minion, b: Minion) -> bool:
 		if a.health < b.health:
 			return true
 		else:
 			return false,
-	# Target greatest health
-	2: func(a: Minion, b: Minion) -> bool:
+	# Target highest health
+	func(a: Minion, b: Minion) -> bool:
 		if a.health > b.health:
 			return true
 		else:
 			return false
-}
+]
 @export var damage: float
 @export var attack_cooldown: float
 @export var targeting_type: int
