@@ -6,6 +6,8 @@ class_name SpawnPoint extends Area3D
 @export var sprite_hovered: Texture2D
 var is_selected: bool
 
+static var test_minion_values: MinionValues = preload("res://Assets/Resources/test_minion.tres")
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	assert($".." is Spawner, "Spawn Point node's parent should be a Spawner!")
@@ -18,7 +20,7 @@ func _process(_delta: float) -> void:
 	pass
 	
 func spawn_minion() -> void:
-	var minion: Minion = Minion.create(path_goal, 10, 20, 5)
+	var minion: Minion = Minion.create(path_goal, test_minion_values)
 	add_child(minion)
 	
 func _on_mouse_enter() -> void:
