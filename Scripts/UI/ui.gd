@@ -1,5 +1,8 @@
 extends Control
 
+@export var money_display: Label
+@export var ability_progress_bars: Array[ProgressBar]
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -10,4 +13,9 @@ func _process(_delta: float) -> void:
 	pass
 
 func update_money_display(money: int) -> void:
-	$MoneyDisplay.text = "Money: %d" % money
+	money_display.text = "Money: %d" % money
+
+func update_ability_progress_bar(ability_index: int, value: float) -> void:
+	if ability_index == 0:
+		return
+	ability_progress_bars[ability_index].value = 1.0 - value

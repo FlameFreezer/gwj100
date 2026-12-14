@@ -1,6 +1,7 @@
 extends CharacterBody3D
 
 signal money_changed(int)
+signal ability_time_changed(int, float)
 
 ## How fast the player moves
 @export var speed: float
@@ -25,7 +26,10 @@ enum Abilities {NONE, FORTIFY}
 var active_ability: Abilities = Abilities.NONE
 var minions_in_ability_range: Dictionary
 var time_since_fortify_heal: float = 0.0
-var time_since_fortify_start: float = 0.0
+var time_since_fortify_start: float = 0.0:
+	set(value):
+		time_since_fortify_start = value
+		ability_time_changed.emit(active_ability, time_since_fortify_start / fortify_duration)
 
 func _ready() -> void:
 	money_changed.emit(money)

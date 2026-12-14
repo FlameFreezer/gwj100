@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://btfyxrn8n3u4y" path="res://Assets/Sprites/Player/tmp/skate_S0004.png" id="4_f1ek2"]
 [ext_resource type="Texture2D" uid="uid://v808hkfg6dd1" path="res://Assets/Sprites/Player/tmp/skate_S0005.png" id="5_tx1dd"]
 [ext_resource type="Texture2D" uid="uid://dhn5fpdpisa8g" path="res://Assets/Sprites/Player/tmp/skate_S0006.png" id="6_gymyn"]
-[ext_resource type="Texture2D" uid="uid://df30b448s0ymn" path="res://Assets/Sprites/Effects/RangeShadow.png" id="8_8erm5"]
+[ext_resource type="PackedScene" uid="uid://lfg72aopmcjs" path="res://Scenes/UI/shadow.tscn" id="8_8erm5"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pu2lt"]
 size = Vector3(2.53, 4.855, 1.355)
@@ -59,6 +59,7 @@ shape = SubResource("BoxShape3D_pu2lt")
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1773661068]
 transform = Transform3D(0.45923436, 0, 0, 0, 0.45923436, 0, 0, 0, 1, 0, 0, 0)
+sorting_offset = 1.0
 sprite_frames = SubResource("SpriteFrames_ukyrk")
 
 [node name="AbilityRange" type="Area3D" parent="." unique_id=316786118]
@@ -72,11 +73,8 @@ monitorable = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.004638672, 0)
 shape = SubResource("CylinderShape3D_ahcct")
 
-[node name="Sprite3D" type="Sprite3D" parent="AbilityRange" unique_id=1822129372]
-transform = Transform3D(4.023462, 0, 0, 0, -1.7443224e-07, 1, 0, -3.9905446, -4.371139e-08, 0, -2.299532, 0)
-sorting_offset = 1.0
-modulate = Color(1, 1, 1, 0.64705884)
-texture = ExtResource("8_8erm5")
+[node name="Shadow" parent="AbilityRange" unique_id=1973083431 instance=ExtResource("8_8erm5")]
+transform = Transform3D(4.023462, 0, 0, 0, -1.7443224e-07, 1, 0, -3.9905446, -4.371139e-08, 0, -2.402419, 0)
 
 [connection signal="body_entered" from="AbilityRange" to="." method="_on_ability_range_body_entered"]
 [connection signal="body_exited" from="AbilityRange" to="." method="_on_ability_range_body_exited"]

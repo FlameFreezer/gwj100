@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://cc5jgdblteul1"]
 
 [ext_resource type="Script" uid="uid://bys07hohjkf02" path="res://Scripts/UI/ui.gd" id="1_ahcct"]
+[ext_resource type="Texture2D" uid="uid://c37s4hc6ywjdv" path="res://icon.svg" id="2_de23q"]
+[ext_resource type="Theme" uid="uid://dtf4jpvoedlqq" path="res://Assets/Resources/ability_progress_bars.tres" id="3_c7mb3"]
 
-[node name="UI" type="Control" unique_id=1380609625]
+[node name="UI" type="Control" unique_id=1380609625 node_paths=PackedStringArray("money_display", "ability_progress_bars")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,19 +14,41 @@ offset_bottom = -720.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ahcct")
-
-[node name="MoneyDisplay" type="Label" parent="." unique_id=820626664]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-text = "Hello!"
+money_display = NodePath("BoxContainer/MoneyDisplay")
+ability_progress_bars = [null, NodePath("BoxContainer/Ability 1/ProgressBar")]
 
 [node name="ControlsDisplay" type="Label" parent="." unique_id=121355976]
 layout_mode = 0
-offset_top = 93.0
-offset_right = 271.0
-offset_bottom = 194.0
+offset_left = -1.0
+offset_top = 152.0
+offset_right = 280.0
+offset_bottom = 253.0
 text = "Controls:
      Move - WASD
      Spawn Minion: Spacebar
      Select New Spawnpoint: Left Click"
+
+[node name="BoxContainer" type="BoxContainer" parent="." unique_id=622012216]
+layout_mode = 0
+offset_right = 45.0
+offset_bottom = 23.0
+
+[node name="MoneyDisplay" type="Label" parent="BoxContainer" unique_id=820626664]
+layout_mode = 2
+text = "Hello!"
+
+[node name="Ability 1" type="TextureRect" parent="BoxContainer" unique_id=1182633851]
+layout_mode = 2
+texture = ExtResource("2_de23q")
+
+[node name="ProgressBar" type="ProgressBar" parent="BoxContainer/Ability 1" unique_id=1962758015]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_c7mb3")
+max_value = 1.0
+fill_mode = 2
+show_percentage = false
