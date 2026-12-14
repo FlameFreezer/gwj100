@@ -10,32 +10,51 @@ signal money_changed(int)
 	set(value):
 		money = value
 		money_changed.emit(value)
-
 @export var spawner: Spawner
+@export_category("Fortify Ability")
+@export var fortify_heal_rate: float
+@export var fortify_duration: float
+@export var fortify_cost: int
+@export var fortify_minion_speed_reduction: float
+
 @onready var ability_range: Area3D = $AbilityRange
 
-enum Abilities {NONE, RALLY_TROOPS}
+enum Abilities {NONE, FORTIFY}
 var active_ability: Abilities = Abilities.NONE
+var minions_in_ability_range: Dictionary
+var time_since_fortify_heal: float = 0.0
+var time_since_fortify_start: float = 0.0
 
 func _ready() -> void:
 	money_changed.emit(money)
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("spawn_minion") and money > 0:
 		spawner.spawn_minion()
 		money -= 1
-	if Input.is_action_just_pressed("ability_1") and money > 0:
+	if active_ability == Abilities.NONE and Input.is_action_just_pressed("ability_fortify") and money > 0:
 		ability_range.monitoring = true
-		active_ability = Abilities.RALLY_TROOPS
-		await get_tree().create_timer(0.25).timeout
-		ability_range.monitoring = false
-		active_ability = Abilities.NONE
+		active_ability = Abilities.FORTIFY
+		time_since_fortify_start = 0.0
+		time_since_fortify_heal = 0.0
+		money -= fortify_cost
+		
+	handle_ability(delta)
 
-func apply_ability(body: Node3D) -> void:
-	assert(body is Minion)
+func handle_ability(delta: float) -> void:
 	match active_ability:
-		Abilities.RALLY_TROOPS:
-			(body as Minion).hittable.health += 5
+		Abilities.FORTIFY:
+			time_since_fortify_heal += delta
+			# Countdown to heal
+			if time_since_fortify_heal >= fortify_heal_rate:
+				minions_in_ability_range.keys().map(func (minion: Minion):
+					minion.hittable.health += 5)
+				time_since_fortify_heal -= fortify_heal_rate
+			# Countdown to ability end
+			time_since_fortify_start += delta
+			if time_since_fortify_start >= fortify_duration:
+				ability_range.monitoring = false
+				active_ability = Abilities.NONE
 
 func _physics_process(_delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
@@ -49,5 +68,19 @@ func _physics_process(_delta: float) -> void:
 	else:
 		velocity.x = 0
 		velocity.z = 0
-
+	
 	move_and_slide()
+
+func _on_ability_range_body_entered(body: Node3D) -> void:
+	minions_in_ability_range.get_or_add(body, null)
+	var minion: Minion = body
+	match active_ability:
+		Abilities.FORTIFY:
+			minion.speed = minion.base_speed * fortify_minion_speed_reduction
+
+func _on_ability_range_body_exited(body: Node3D) -> void:
+	minions_in_ability_range.erase(body)
+	var minion: Minion = body
+	match active_ability:
+		Abilities.FORTIFY:
+			minion.speed = minion.base_speed
