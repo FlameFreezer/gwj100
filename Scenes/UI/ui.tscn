@@ -14,34 +14,26 @@ offset_bottom = -720.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ahcct")
-money_display = NodePath("BoxContainer/MoneyDisplay")
-ability_progress_bars = [null, NodePath("BoxContainer/Ability 1/ProgressBar"), NodePath("BoxContainer/Ability 2/ProgressBar")]
+money_display = NodePath("VBoxContainer/HBoxContainer/MoneyDisplay")
+ability_progress_bars = [null, NodePath("VBoxContainer/HBoxContainer/Ability 1/ProgressBar"), NodePath("VBoxContainer/HBoxContainer/Ability 2/ProgressBar")]
 
-[node name="ControlsDisplay" type="Label" parent="." unique_id=121355976]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1647971189]
 layout_mode = 0
-offset_left = -1.0
-offset_top = 152.0
-offset_right = 280.0
-offset_bottom = 253.0
-text = "Controls:
-     Move - WASD
-     Spawn Minion: Spacebar
-     Select New Spawnpoint: Left Click"
+offset_right = 40.0
+offset_bottom = 40.0
 
-[node name="BoxContainer" type="BoxContainer" parent="." unique_id=622012216]
-layout_mode = 0
-offset_right = 45.0
-offset_bottom = 23.0
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=525284200]
+layout_mode = 2
 
-[node name="MoneyDisplay" type="Label" parent="BoxContainer" unique_id=820626664]
+[node name="MoneyDisplay" type="Label" parent="VBoxContainer/HBoxContainer" unique_id=820626664]
 layout_mode = 2
 text = "Money: 100"
 
-[node name="Ability 1" type="TextureRect" parent="BoxContainer" unique_id=1182633851]
+[node name="Ability 1" type="TextureRect" parent="VBoxContainer/HBoxContainer" unique_id=1182633851]
 layout_mode = 2
 texture = ExtResource("2_de23q")
 
-[node name="ProgressBar" type="ProgressBar" parent="BoxContainer/Ability 1" unique_id=1962758015]
+[node name="ProgressBar" type="ProgressBar" parent="VBoxContainer/HBoxContainer/Ability 1" unique_id=1962758015]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -53,11 +45,11 @@ max_value = 1.0
 fill_mode = 2
 show_percentage = false
 
-[node name="Ability 2" type="TextureRect" parent="BoxContainer" unique_id=1072001537]
+[node name="Ability 2" type="TextureRect" parent="VBoxContainer/HBoxContainer" unique_id=1072001537]
 layout_mode = 2
 texture = ExtResource("2_de23q")
 
-[node name="ProgressBar" type="ProgressBar" parent="BoxContainer/Ability 2" unique_id=79514650]
+[node name="ProgressBar" type="ProgressBar" parent="VBoxContainer/HBoxContainer/Ability 2" unique_id=79514650]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -68,3 +60,12 @@ theme = ExtResource("3_c7mb3")
 max_value = 1.0
 fill_mode = 2
 show_percentage = false
+
+[node name="ControlsDisplay" type="Label" parent="VBoxContainer" unique_id=121355976]
+layout_mode = 2
+text = "Controls:
+     Move - WASD
+     Spawn Minion: Spacebar
+     Select New Spawnpoint: Left Click
+     Fortify: 1
+     Rally: 2"
