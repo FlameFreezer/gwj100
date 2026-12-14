@@ -27,7 +27,6 @@ var bodies_in_range: Dictionary
 func _ready() -> void:
 	pass # Replace with function body.
 
-
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if time_since_last_attack < attack_cooldown:
@@ -36,7 +35,7 @@ func _process(delta: float) -> void:
 		var keys: Array = bodies_in_range.keys()
 		keys.sort_custom(targetings[targeting_type])
 		var target: Minion = keys.front()
-		target.health -= damage
+		target.hittable.health -= damage
 		time_since_last_attack = 0.0
 
 func _on_range_body_entered(body: Node3D) -> void:

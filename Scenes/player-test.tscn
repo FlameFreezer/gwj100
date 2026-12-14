@@ -4,6 +4,7 @@
 [ext_resource type="ArrayMesh" uid="uid://da7somc3umfws" path="res://Assets/Meshes/gwj100_box_Cube.res" id="2_p3146"]
 [ext_resource type="ArrayMesh" uid="uid://baqq5wu0jjfuk" path="res://Assets/Meshes/path.res" id="3_rrvfx"]
 [ext_resource type="PackedScene" uid="uid://1432m4kk7hjv" path="res://Scenes/Goals/goal.tscn" id="4_35dlh"]
+[ext_resource type="Script" uid="uid://dq7gjj36qui5p" path="res://Scripts/Tower Defense/hittable.gd" id="5_ox3xl"]
 [ext_resource type="Script" uid="uid://cyjmnuwasi5kq" path="res://Scripts/Tower Defense/spawner.gd" id="6_5374l"]
 [ext_resource type="PackedScene" uid="uid://dm57eekqy4o5i" path="res://Scenes/Tower Defense/spawn_point.tscn" id="6_obnql"]
 [ext_resource type="PackedScene" uid="uid://dfj7pehbees8t" path="res://Scenes/Tower Defense/tower.tscn" id="7_5374l"]
@@ -25,6 +26,12 @@ item/0/mesh = ExtResource("3_rrvfx")
 item/0/mesh = ExtResource("2_p3146")
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_35dlh"]
+
+[sub_resource type="Resource" id="Resource_jyth8"]
+resource_local_to_scene = true
+script = ExtResource("5_ox3xl")
+health = 100.0
+metadata/_custom_type_script = "uid://dq7gjj36qui5p"
 
 [node name="PlayerTest" type="Node3D" unique_id=1210759511]
 
@@ -70,7 +77,7 @@ metadata/_editor_floor_ = Vector3(0, 0, 0)
 
 [node name="Goal" parent="." unique_id=609285701 instance=ExtResource("4_35dlh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.845583, 4.0144076, -7.090965)
-base_health = 100.0
+hittable = SubResource("Resource_jyth8")
 
 [node name="Spawner" type="Node" parent="." unique_id=2063226241 node_paths=PackedStringArray("current_spawn_point")]
 script = ExtResource("6_5374l")
