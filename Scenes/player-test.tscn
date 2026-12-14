@@ -93,6 +93,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.2086525, -15.088754)
 script = ExtResource("7_ox3xl")
 damage = 5.0
 attack_cooldown = 0.25
+targeting_type = 2
 
 [node name="Sprite3D" type="Sprite3D" parent="Tower" unique_id=1573299791]
 transform = Transform3D(2.9777696, 0, 0, 0, 9.570604, 0, 0, 0, 1, 0, 0, 0)
