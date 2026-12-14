@@ -20,6 +20,11 @@ static func create(in_goal_node: Area3D, values: MinionValues) -> Minion:
 	# Minions cannot collide with each other
 	#minion.set_collision_layer_value(1, false)
 	return minion
+
+func attack(target: Hittable) -> void:
+	await get_tree().create_timer(0.5).timeout
+	target.health -= damage
+	queue_free()
 	
 func on_death() -> void:
 	queue_free()

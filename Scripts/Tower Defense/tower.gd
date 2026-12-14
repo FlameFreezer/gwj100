@@ -20,12 +20,19 @@ static var targetings: Array[Callable] = [
 @export var damage: float
 @export var attack_cooldown: float
 @export var targeting_type: int
+@export var hittable: Hittable
 @onready var time_since_last_attack: float = attack_cooldown
+@onready var healthbar: HealthBar3D = $HealthBar
 var bodies_in_range: Dictionary
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	healthbar.max_health = hittable.health
+	healthbar.health = hittable.health
+	hittable.on_health_changed.connect(func(value: float):
+		healthbar.health = value
+	)
+	hittable.on_health_reach_zero.connect(queue_free)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

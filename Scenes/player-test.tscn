@@ -33,6 +33,12 @@ script = ExtResource("5_ox3xl")
 health = 100.0
 metadata/_custom_type_script = "uid://dq7gjj36qui5p"
 
+[sub_resource type="Resource" id="Resource_xw25e"]
+resource_local_to_scene = true
+script = ExtResource("5_ox3xl")
+health = 40.0
+metadata/_custom_type_script = "uid://dq7gjj36qui5p"
+
 [node name="PlayerTest" type="Node3D" unique_id=1210759511]
 
 [node name="Player" parent="." unique_id=1133985870 node_paths=PackedStringArray("spawner") instance=ExtResource("1_1qsvv")]
@@ -93,3 +99,4 @@ path_goal = NodePath("../../Goal")
 
 [node name="Tower" parent="." unique_id=1905881012 instance=ExtResource("7_5374l")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0000002, -15.089)
+hittable = SubResource("Resource_xw25e")
