@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cc5jgdblteul1"]
+
+[ext_resource type="Script" uid="uid://bys07hohjkf02" path="res://Scripts/UI/ui.gd" id="1_ahcct"]
+
+[node name="UI" type="Control" unique_id=1380609625]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1280.0
+offset_bottom = -720.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ahcct")
+
+[node name="MoneyDisplay" type="Label" parent="." unique_id=820626664]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Hello!"
+
+[node name="ControlsDisplay" type="Label" parent="." unique_id=121355976]
+layout_mode = 0
+offset_top = 93.0
+offset_right = 271.0
+offset_bottom = 194.0
+text = "Controls:
+     Move - WASD
+     Spawn Minion: Spacebar
+     Select New Spawnpoint: Left Click"
