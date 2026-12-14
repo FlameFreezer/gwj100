@@ -16,7 +16,10 @@ static func create(in_goal_node: Area3D, values: MinionValues) -> Minion:
 	minion.hittable.health = values.health
 	minion.damage = values.damage
 	minion.goal_node = in_goal_node
+	# Allow them to collide with the goal
 	minion.set_collision_layer_value(4, true)
+	# Allow them to be hit by the player's abilities
+	minion.set_collision_layer_value(5, true)
 	# Minions cannot collide with each other
 	#minion.set_collision_layer_value(1, false)
 	return minion
@@ -38,6 +41,7 @@ func _ready() -> void:
 	nav_agent.target_position = goal_node.global_position
 	healthbar.max_health = hittable.health
 	healthbar.health = hittable.health
+	healthbar.visible = false
 	hittable.on_health_changed.connect(on_health_changed)
 	hittable.on_health_reach_zero.connect(on_death)
 	

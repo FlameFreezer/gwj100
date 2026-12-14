@@ -6,13 +6,13 @@ static var targetings: Array[Callable] = [
 		return false,
 	# Target lowest health
 	func(a: Minion, b: Minion) -> bool:
-		if a.health < b.health:
+		if a.hittable.health < b.hittable.health:
 			return true
 		else:
 			return false,
 	# Target highest health
 	func(a: Minion, b: Minion) -> bool:
-		if a.health > b.health:
+		if a.hittable.health > b.hittable.health:
 			return true
 		else:
 			return false

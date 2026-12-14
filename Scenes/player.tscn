@@ -37,6 +37,10 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ahcct"]
+height = 4.8598633
+radius = 10.221191
+
 [node name="Player" type="CharacterBody3D" unique_id=1133985870]
 motion_mode = 1
 script = ExtResource("1_3smsa")
@@ -49,3 +53,14 @@ shape = SubResource("BoxShape3D_pu2lt")
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1773661068]
 transform = Transform3D(0.45923436, 0, 0, 0, 0.45923436, 0, 0, 0, 1, 0, 0, 0)
 sprite_frames = SubResource("SpriteFrames_ukyrk")
+
+[node name="AbilityRange" type="Area3D" parent="." unique_id=316786118]
+collision_layer = 16
+collision_mask = 16
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AbilityRange" unique_id=888011161]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.004638672, 0)
+shape = SubResource("CylinderShape3D_ahcct")
+
+[connection signal="body_entered" from="AbilityRange" to="." method="apply_ability"]

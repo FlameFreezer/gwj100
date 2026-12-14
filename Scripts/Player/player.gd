@@ -12,6 +12,10 @@ signal money_changed(int)
 		money_changed.emit(value)
 
 @export var spawner: Spawner
+@onready var ability_range: Area3D = $AbilityRange
+
+enum Abilities {NONE, RALLY_TROOPS}
+var active_ability: Abilities = Abilities.NONE
 
 func _ready() -> void:
 	money_changed.emit(money)
@@ -20,6 +24,18 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("spawn_minion") and money > 0:
 		spawner.spawn_minion()
 		money -= 1
+	if Input.is_action_just_pressed("ability_1") and money > 0:
+		ability_range.monitoring = true
+		active_ability = Abilities.RALLY_TROOPS
+		await get_tree().create_timer(0.25).timeout
+		ability_range.monitoring = false
+		active_ability = Abilities.NONE
+
+func apply_ability(body: Node3D) -> void:
+	assert(body is Minion)
+	match active_ability:
+		Abilities.RALLY_TROOPS:
+			(body as Minion).hittable.health += 5
 
 func _physics_process(_delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
