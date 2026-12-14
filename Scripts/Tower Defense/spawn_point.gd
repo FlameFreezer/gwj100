@@ -9,7 +9,8 @@ var is_selected: bool
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	assert($".." is Spawner, "Spawn Point node's parent should be a Spawner!")
-	$"..".spawn_point_selected.connect(_on_spawn_point_selected)
+	var spawner: Spawner = $".."
+	spawner.spawn_point_selected.connect(_on_spawn_point_selected)
 	assert(path_goal != null, "Spawn Point not given a path goal node!")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -17,7 +18,7 @@ func _process(_delta: float) -> void:
 	pass
 	
 func spawn_minion() -> void:
-	var minion: Minion = Minion.create(path_goal, 10)
+	var minion: Minion = Minion.create(path_goal, 10, 20)
 	add_child(minion)
 	
 func _on_mouse_enter() -> void:
@@ -28,7 +29,7 @@ func _on_mouse_exit() -> void:
 	if not is_selected:
 		$Sprite3D.texture = sprite_unselected
 
-func _on_input_event(camera: Node, event: InputEvent, event_position: Vector3, normal: Vector3, shape_idx: int) -> void:
+func _on_input_event(_camera: Node, event: InputEvent, _event_position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
 	if event.is_action_pressed("select_spawn_point"):
 		var spawner: Spawner = $".."
 		if spawner.current_spawn_point != self:
