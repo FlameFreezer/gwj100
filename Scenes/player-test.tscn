@@ -15,8 +15,8 @@
 ambient_light_color = Color(1, 1, 1, 1)
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_obnql"]
-vertices = PackedVector3Array(57.363346, -5.3336067, -19.957485, 67.36335, -5.3336067, -20.207485, 67.36335, -5.3336067, -21.207485, 56.363346, -5.3336067, -21.207485, 0.36334705, -5.3336067, 3.7925148, 33.363346, -5.3336067, 3.7925148, 32.113346, -5.3336067, 2.7925148, 0.36334705, -5.3336067, 2.7925148, 67.36335, -5.3336067, -8.207485, 67.36335, -5.3336067, -9.457485, 57.363346, -5.3336067, -9.707485, 56.113346, -5.3336067, -9.457485, 33.363346, -5.3336067, -7.707485, 32.363346, -5.3336067, -9.457485, 33.863346, -5.3336067, -8.207485)
-polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 3), PackedInt32Array(7, 6, 4), PackedInt32Array(4, 6, 5), PackedInt32Array(9, 8, 10), PackedInt32Array(10, 8, 11), PackedInt32Array(10, 11, 0), PackedInt32Array(0, 11, 3), PackedInt32Array(5, 6, 12), PackedInt32Array(12, 6, 13), PackedInt32Array(13, 14, 12), PackedInt32Array(13, 11, 14), PackedInt32Array(14, 11, 8)]
+vertices = PackedVector3Array(-35.636654, -5.3336067, -23.207485, -35.636654, -5.3336067, -22.207485, 5.613346, -5.3336067, -22.207485, 5.613346, -5.3336067, -23.207485, 57.363346, -5.3336067, -19.957485, 67.36334, -5.3336067, -20.207485, 67.36334, -5.3336067, -21.207485, 56.363346, -5.3336067, -21.207485, 32.363346, -5.3336067, -8.207485, 67.36334, -5.3336067, -8.207485, 56.113346, -5.3336067, -9.457485, 32.363346, -5.3336067, -9.457485, 67.36334, -5.3336067, -9.457485, 57.363346, -5.3336067, -9.707485)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1), PackedInt32Array(5, 4, 6), PackedInt32Array(6, 4, 7), PackedInt32Array(11, 10, 8), PackedInt32Array(8, 10, 9), PackedInt32Array(12, 9, 13), PackedInt32Array(13, 9, 10), PackedInt32Array(13, 10, 4), PackedInt32Array(4, 10, 7)]
 geometry_parsed_geometry_type = 0
 
 [sub_resource type="MeshLibrary" id="MeshLibrary_rrvfx"]
@@ -35,6 +35,12 @@ script = ExtResource("5_ox3xl")
 health = 100.0
 metadata/_custom_type_script = "uid://dq7gjj36qui5p"
 
+[sub_resource type="Resource" id="Resource_x0lc2"]
+resource_local_to_scene = true
+script = ExtResource("5_ox3xl")
+health = 100.0
+metadata/_custom_type_script = "uid://dq7gjj36qui5p"
+
 [node name="PlayerTest" type="Node3D" unique_id=1210759511]
 
 [node name="UI" parent="." unique_id=1380609625 instance=ExtResource("1_5qn5y")]
@@ -43,7 +49,7 @@ metadata/_custom_type_script = "uid://dq7gjj36qui5p"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1158428, 4.4962974, 1.1636734)
 money = 100
 spawner = NodePath("../Spawner")
-minion_spawn_recharge_time = 0.75
+minion_spawn_recharge_time = 0.25
 
 [node name="Camera3D" type="Camera3D" parent="Player" unique_id=1977171507]
 transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 1.2571144, 16.517998, 28.636826)
@@ -65,7 +71,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.863347, -7.8336067, -1.707
 mesh_library = SubResource("MeshLibrary_rrvfx")
 physics_material = SubResource("PhysicsMaterial_rrvfx")
 data = {
-"cells": PackedInt32Array(65529, 2, 1441792, 65530, 2, 1441792, 65531, 2, 1441792, 65532, 2, 1441792, 65533, 2, 1441792, 65534, 2, 1441792, 65535, 2, 1441792, 0, 2, 1441792, 1, 2, 1441792, 2, 2, 1441792, 3, 2, 1441792, 4, 2, 1441792, 5, 2, 1441792, 6, 2, 1441792, 7, 2, 1441792, 8, 2, 1441792, 9, 1, 655360, 9, 0, 655360, 9, 65535, 655360, 9, 65534, 655360, 9, 65533, 655360, 9, 2, 1048576, 9, 65532, 1441792, 10, 65532, 1441792, 11, 65532, 1441792, 12, 65532, 1441792, 13, 65532, 1441792, 14, 65532, 1441792, 15, 65532, 1441792, 16, 65532, 1441792, 17, 65532, 1441792, 18, 65532, 1441792, 19, 65532, 1441792, 20, 65532, 1441792, 21, 65532, 1441792, 22, 65532, 1441792, 23, 65532, 1441792, 24, 65532, 1441792, 25, 65532, 1441792, 26, 65532, 1441792, 26, 65526, 1441792, 25, 65526, 1441792, 24, 65526, 1441792, 23, 65526, 1441792, 22, 65526, 1441792, 21, 65526, 1441792, 21, 65527, 655360, 21, 65528, 655360, 21, 65529, 655360, 21, 65530, 655360, 21, 65531, 655360)
+"cells": PackedInt32Array(9, 65532, 1441792, 10, 65532, 1441792, 11, 65532, 1441792, 12, 65532, 1441792, 13, 65532, 1441792, 14, 65532, 1441792, 15, 65532, 1441792, 16, 65532, 1441792, 17, 65532, 1441792, 18, 65532, 1441792, 19, 65532, 1441792, 20, 65532, 1441792, 21, 65532, 1441792, 22, 65532, 1441792, 23, 65532, 1441792, 24, 65532, 1441792, 25, 65532, 1441792, 26, 65532, 1441792, 26, 65526, 1441792, 25, 65526, 1441792, 24, 65526, 1441792, 23, 65526, 1441792, 22, 65526, 1441792, 21, 65526, 1441792, 21, 65527, 655360, 21, 65528, 655360, 21, 65529, 655360, 21, 65530, 655360, 21, 65531, 655360, 65511, 65525, 1441792, 65512, 65525, 1441792, 65513, 65525, 1441792, 65514, 65525, 1441792, 65515, 65525, 1441792, 65516, 65525, 1441792, 65517, 65525, 1441792, 65518, 65525, 1441792, 65519, 65525, 1441792, 65520, 65525, 1441792, 65521, 65525, 1441792, 65522, 65525, 1441792, 65523, 65525, 1441792, 65524, 65525, 1441792, 65525, 65525, 1441792, 65526, 65525, 1441792, 65527, 65525, 1441792, 65528, 65525, 1441792, 65529, 65525, 1441792, 65530, 65525, 1441792, 65531, 65525, 1441792)
 }
 metadata/_editor_floor_ = Vector3(0, 0, 0)
 
@@ -81,11 +87,11 @@ hittable = SubResource("Resource_jyth8")
 
 [node name="Spawner" type="Node" parent="." unique_id=2063226241 node_paths=PackedStringArray("current_spawn_point")]
 script = ExtResource("6_5374l")
-current_spawn_point = NodePath("SpawnPoint")
+current_spawn_point = NodePath("SpawnPoint4")
 
 [node name="SpawnPoint4" parent="Spawner" unique_id=1576282448 node_paths=PackedStringArray("path_goal") instance=ExtResource("6_obnql")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.758426, 2.5292141, 4.93066)
-path_goal = NodePath("../../Goal")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.63867, 2.5292141, -20.119846)
+path_goal = NodePath("../../Goal2")
 
 [node name="SpawnPoint3" parent="Spawner" unique_id=1904139447 node_paths=PackedStringArray("path_goal") instance=ExtResource("6_obnql")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.01987, 2.41639, -6.8971653)
@@ -99,16 +105,17 @@ path_goal = NodePath("../../Goal")
 script = ExtResource("10_x0lc2")
 
 [node name="Tower" parent="." unique_id=1905881012 instance=ExtResource("7_5374l")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.089297, 2.985415, 0.51601696)
-
-[node name="Tower2" parent="." unique_id=295740131 instance=ExtResource("7_5374l")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.867457, 2.967454, 2.219616)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.63603, 2.985417, -22.903345)
 
 [node name="Tower3" parent="." unique_id=1473816347 instance=ExtResource("7_5374l")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.143425, 3.0798388, -10.177305)
 damage = 4.0
 attack_cooldown = 0.075
-targeting_type = 2
+
+[node name="Goal2" parent="." unique_id=444798060 groups=["Goals"] instance=ExtResource("4_35dlh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.272759, 4.0144076, -21.13461)
+input_ray_pickable = false
+hittable = SubResource("Resource_x0lc2")
 
 [connection signal="restart_requested" from="UI" to="GameState" method="_on_ui_restart_requested"]
 [connection signal="ability_time_changed" from="Player" to="UI" method="update_ability_progress_bar"]
