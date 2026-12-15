@@ -2,7 +2,6 @@ extends CharacterBody3D
 
 signal money_changed(value: int)
 signal ability_time_changed(ability_index: int, value: float)
-signal minion_recharge_time_changed(minion_index: int, value: float)
 
 ## How fast the player moves
 @export var speed: float
@@ -36,7 +35,7 @@ var time_since_ability_start: float = 0.0:
 		time_since_ability_start = value
 		if active_ability != Abilities.NONE:
 			ability_time_changed.emit(active_ability, time_since_ability_start / abilities[active_ability].duration)
-var selected_minion: Minion.Type = Minion.Type.BASE
+var selected_minion: Minion.Type = Minion.Type.ROBOT
 
 func _ready() -> void:
 	money_changed.emit(money)
@@ -61,9 +60,9 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_pressed():
 		var ev := event as InputEventMouseButton
 		if ev.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-			selected_minion = min(selected_minion + 1, Minion.Type.ROBOT)
+			selected_minion = min(selected_minion + 1, Minion.Type.CYBORG)
 		elif ev.button_index == MOUSE_BUTTON_WHEEL_UP:
-			selected_minion = max(selected_minion - 1, Minion.Type.BASE)
+			selected_minion = max(selected_minion - 1, Minion.Type.ROBOT)
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("reset"):
