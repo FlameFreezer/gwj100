@@ -203,6 +203,14 @@ ability_rally={
 
 joypads/ignore_joypad_on_unfocused_application=true
 
+[layer_names]
+
+3d_physics/layer_1="Solids"
+3d_physics/layer_2="Goal collision"
+3d_physics/layer_3="Ability collision"
+3d_physics/layer_4="Tower targeting"
+3d_physics/layer_5="Minions"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

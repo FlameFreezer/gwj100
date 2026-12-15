@@ -17,8 +17,8 @@ transform = Transform3D(2.9777696, 0, 0, 0, 9.570604, 0, 0, 0, 1, 0, 5.1857266, 
 texture = ExtResource("2_bvln4")
 
 [node name="Range" type="Area3D" parent="." unique_id=196866755]
-collision_layer = 2
-collision_mask = 32
+collision_layer = 8
+collision_mask = 8
 
 [node name="Shadow" parent="Range" unique_id=1973083431 instance=ExtResource("3_bvln4")]
 transform = Transform3D(2.457531, 0, 0, 0, -1.07324276e-07, 1, 0, -2.4552934, -4.371139e-08, 0, -0.9481485, 0)

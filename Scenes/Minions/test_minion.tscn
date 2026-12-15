@@ -24,6 +24,8 @@ animations = [{
 [sub_resource type="BoxShape3D" id="BoxShape3D_bijhe"]
 
 [node name="TestMinion" type="CharacterBody3D" unique_id=856123881]
+collision_layer = 30
+collision_mask = 0
 script = ExtResource("1_f28ow")
 hittable = SubResource("Resource_bijhe")
 

@@ -41,8 +41,6 @@ ability_progress_bars = [null, NodePath("VBoxContainer/HBoxContainer/Ability 1/P
 
 [node name="Player" parent="." unique_id=1133985870 node_paths=PackedStringArray("spawner") instance=ExtResource("1_1qsvv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1158428, 4.4962974, 1.1636734)
-collision_layer = 4
-collision_mask = 4
 money = 100
 spawner = NodePath("../Spawner")
 
@@ -65,8 +63,6 @@ navigation_mesh = SubResource("NavigationMesh_obnql")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.863347, -7.8336067, -1.7074862)
 mesh_library = SubResource("MeshLibrary_rrvfx")
 physics_material = SubResource("PhysicsMaterial_rrvfx")
-collision_layer = 7
-collision_mask = 7
 data = {
 "cells": PackedInt32Array(65528, 65532, 1441792, 65529, 65532, 1441792, 65530, 65532, 1441792, 65531, 65532, 1441792, 65532, 65532, 1441792, 65533, 65532, 1441792, 65534, 65532, 1441792, 65535, 65532, 1441792, 0, 65532, 1441792, 1, 65532, 1441792, 2, 65532, 1441792, 3, 65532, 1441792, 5, 65532, 1441792, 4, 65532, 1441792, 6, 65532, 1441792, 7, 65532, 1441792, 8, 65532, 1441792, 9, 65532, 1441792, 9, 65529, 1441792, 8, 65529, 1441792, 7, 65529, 1441792, 6, 65529, 1441792, 5, 65529, 1441792, 4, 65529, 1441792, 3, 65529, 1441792, 2, 65529, 1441792, 1, 65529, 1441792, 0, 65529, 1441792, 65535, 65529, 1441792, 65534, 65529, 1441792, 65533, 65529, 1441792, 65532, 65529, 1441792, 65531, 65529, 1441792, 65530, 65529, 1441792, 65529, 65529, 1441792, 65528, 65529, 1441792, 9, 65531, 655360, 9, 65530, 655360)
 }

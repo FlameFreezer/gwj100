@@ -90,8 +90,8 @@ animation = &"new_animation"
 autoplay = "new_animation"
 
 [node name="AbilityRange" type="Area3D" parent="." unique_id=316786118]
-collision_layer = 16
-collision_mask = 16
+collision_layer = 4
+collision_mask = 4
 input_ray_pickable = false
 monitoring = false
 monitorable = false
