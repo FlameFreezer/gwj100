@@ -46,7 +46,7 @@ metadata/_custom_type_script = "uid://dq7gjj36qui5p"
 [node name="UI" parent="." unique_id=1380609625 instance=ExtResource("1_5qn5y")]
 
 [node name="Player" parent="." unique_id=1133985870 node_paths=PackedStringArray("spawner") instance=ExtResource("1_1qsvv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1158428, 4.4962974, 1.1636734)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.25664, 4.4962974, -6.7857113)
 money = 100
 spawner = NodePath("../Spawner")
 minion_spawn_recharge_time = 0.25
