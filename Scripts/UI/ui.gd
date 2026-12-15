@@ -33,5 +33,4 @@ func _on_game_state_game_loss() -> void:
 	$"Game End".visible = true
 
 func _on_restart_button_up() -> void:
-	print("Restart!")
 	restart_requested.emit()

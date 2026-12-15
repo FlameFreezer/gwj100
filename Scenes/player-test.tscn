@@ -37,8 +37,7 @@ metadata/_custom_type_script = "uid://dq7gjj36qui5p"
 
 [node name="PlayerTest" type="Node3D" unique_id=1210759511]
 
-[node name="UI" parent="." unique_id=1380609625 node_paths=PackedStringArray("ability_progress_bars") instance=ExtResource("1_5qn5y")]
-ability_progress_bars = [null, NodePath("VBoxContainer/HBoxContainer/Ability 1/ProgressBar"), NodePath("VBoxContainer/HBoxContainer/Ability 2/TextureRect/ProgressBar")]
+[node name="UI" parent="." unique_id=1380609625 instance=ExtResource("1_5qn5y")]
 
 [node name="Player" parent="." unique_id=1133985870 node_paths=PackedStringArray("spawner") instance=ExtResource("1_1qsvv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1158428, 4.4962974, 1.1636734)
@@ -100,6 +99,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -15.089)
 [node name="GameState" type="Node" parent="." unique_id=2112013515]
 script = ExtResource("10_x0lc2")
 
+[connection signal="restart_requested" from="UI" to="GameState" method="_on_ui_restart_requested"]
 [connection signal="ability_time_changed" from="Player" to="UI" method="update_ability_progress_bar"]
 [connection signal="minion_recharge_time_changed" from="Player" to="UI" method="update_minion_progress_bar"]
 [connection signal="money_changed" from="Player" to="UI" method="update_money_display"]

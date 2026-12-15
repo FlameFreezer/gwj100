@@ -35,3 +35,6 @@ func _on_minion_death(minion: Minion) -> void:
 
 func _on_player_money_changed(value: int) -> void:
 	out_of_money = value == 0
+
+func _on_ui_restart_requested() -> void:
+	get_tree().reload_current_scene()
