@@ -5,7 +5,8 @@ signal on_minion_death(minion: Minion)
 enum Type { BASE, ROBOT, CYBORG, STEEL_SHELL }
 
 static var type_to_data: Dictionary[Type, MinionData] = {
-	Type.BASE: load("res://Assets/Resources/Minions/base_minion.res")
+	Type.BASE: load("res://Assets/Resources/Minions/base_minion.res"),
+	Type.ROBOT: load("res://Assets/Resources/Minions/robot.res")
 }
 
 @export var base_speed: float

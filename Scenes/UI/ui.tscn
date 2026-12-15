@@ -27,7 +27,8 @@ script = ExtResource("2_1c2ca")
 money_display = NodePath("TopBar/MoneyDisplay")
 ability_progress_bars = [null, NodePath("TopBar/Ability 1/TextureRect/ProgressBar"), NodePath("TopBar/Ability 2/TextureRect/ProgressBar")]
 minion_progress_bars = {
-0: NodePath("MinionsContainer/BaseMinion/ProgressBar")
+0: NodePath("MinionsContainer/BaseMinion/ProgressBar"),
+1: NodePath("MinionsContainer/Robot/ProgressBar")
 }
 
 [node name="TopBar" type="HBoxContainer" parent="MainHud" unique_id=525284200]
@@ -146,6 +147,38 @@ offset_right = 47.5
 offset_bottom = 23.0
 grow_horizontal = 2
 text = "Base Minion"
+horizontal_alignment = 1
+
+[node name="Robot" type="TextureRect" parent="MainHud/MinionsContainer" unique_id=1019560723]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture = ExtResource("2_de23q")
+stretch_mode = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="MainHud/MinionsContainer/Robot" unique_id=948949179]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_c7mb3")
+max_value = 1.0
+fill_mode = 3
+show_percentage = false
+
+[node name="Label" type="Label" parent="MainHud/MinionsContainer/Robot" unique_id=2013599804]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -47.5
+offset_right = 47.5
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "Robot"
+horizontal_alignment = 1
 
 [node name="ControlsDisplay" type="Label" parent="MainHud" unique_id=121355976]
 layout_mode = 2

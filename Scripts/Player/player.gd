@@ -57,6 +57,14 @@ func deactivate_ability() -> void:
 	active_ability = Abilities.NONE
 	shadow.modulate = shadow_base_color
 
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.is_pressed():
+		var ev := event as InputEventMouseButton
+		if ev.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			selected_minion = min(selected_minion + 1, Minion.Type.ROBOT)
+		elif ev.button_index == MOUSE_BUTTON_WHEEL_UP:
+			selected_minion = max(selected_minion - 1, Minion.Type.BASE)
+
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("reset"):
 		get_tree().reload_current_scene()

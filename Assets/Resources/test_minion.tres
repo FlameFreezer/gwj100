@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="MinionValues" format=3 uid="uid://d24ldpr5vh0br"]
+
+[ext_resource type="Script" uid="uid://yfkc13oorpwn" path="res://Scripts/Minions/minion.gd" id="1_wimu7"]
+
+[resource]
+script = ExtResource("1_wimu7")
+damage = 5.0
+metadata/_custom_type_script = "uid://dgefslpg6dtci"
