@@ -49,7 +49,6 @@ metadata/_custom_type_script = "uid://dq7gjj36qui5p"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1158428, 4.4962974, 1.1636734)
 money = 100
 spawner = NodePath("../Spawner")
-minion_spawn_recharge_time = 0.25
 
 [node name="Camera3D" type="Camera3D" parent="Player" unique_id=1977171507]
 transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 1.2571144, 16.517998, 28.636826)
@@ -122,6 +121,7 @@ hittable = SubResource("Resource_x0lc2")
 [connection signal="minion_recharge_time_changed" from="Player" to="UI" method="update_minion_progress_bar"]
 [connection signal="money_changed" from="Player" to="UI" method="update_money_display"]
 [connection signal="money_changed" from="Player" to="GameState" method="_on_player_money_changed"]
+[connection signal="minion_recharge_timer_changed" from="Spawner" to="UI" method="_on_spawner_minion_recharge_timer_changed"]
 [connection signal="minion_spawned" from="Spawner" to="GameState" method="_on_spawner_minion_spawned"]
 [connection signal="game_loss" from="GameState" to="UI" method="_on_game_state_game_loss"]
 [connection signal="game_win" from="GameState" to="UI" method="_on_game_state_game_win"]

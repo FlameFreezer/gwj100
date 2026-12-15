@@ -4,7 +4,7 @@ signal game_loss
 signal game_win
 
 var goals: Array[Node]
-var minions: Dictionary
+var minions: Dictionary[Minion, Object]
 var out_of_money: bool = false
 
 func _ready() -> void:

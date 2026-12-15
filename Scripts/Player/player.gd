@@ -22,8 +22,6 @@ signal minion_recharge_time_changed(minion_index: int, value: float)
 @export var rally_minion_speed_increase: float
 @export var fortify_color: Color
 @export var rally_color: Color
-@export_category("Minions")
-@export var minion_spawn_recharge_time: float
 
 @onready var ability_range: Area3D = $AbilityRange
 @onready var shadow: Sprite3D = $AbilityRange/Shadow
@@ -38,10 +36,7 @@ var time_since_ability_start: float = 0.0:
 		time_since_ability_start = value
 		if active_ability != Abilities.NONE:
 			ability_time_changed.emit(active_ability, time_since_ability_start / abilities[active_ability].duration)
-var minion_spawn_cooldown: float = 0.0:
-	set(value):
-		minion_spawn_cooldown = value
-		minion_recharge_time_changed.emit(0, minion_spawn_cooldown / minion_spawn_recharge_time)
+var selected_minion: Minion.Type = Minion.Type.BASE
 
 func _ready() -> void:
 	money_changed.emit(money)
@@ -66,13 +61,9 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("reset"):
 		get_tree().reload_current_scene()
 	
-	if minion_spawn_cooldown != 0.0:
-		minion_spawn_cooldown = move_toward(minion_spawn_cooldown, 0.0, delta)
-	
-	if minion_spawn_cooldown == 0.0 and Input.is_action_pressed("spawn_minion") and money > 0:
-		spawner.spawn_minion()
-		money -= 1
-		minion_spawn_cooldown = minion_spawn_recharge_time
+	if Input.is_action_pressed("spawn_minion") and spawner.minion_recharge_timers[selected_minion] == 0.0 and money >= Minion.type_to_data[selected_minion].cost:
+		spawner.spawn_minion(selected_minion)
+		money -= Minion.type_to_data[selected_minion].cost
 	if active_ability == Abilities.NONE and Input.is_action_just_pressed("ability_fortify") and money > abilities[Abilities.FORTIFY].cost:
 		activate_ability(Abilities.FORTIFY)
 		time_since_fortify_heal = 0.0

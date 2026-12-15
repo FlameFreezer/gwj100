@@ -24,24 +24,26 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("2_1c2ca")
-money_display = NodePath("HBoxContainer/MoneyDisplay")
-ability_progress_bars = [null, NodePath("HBoxContainer/Ability 1/TextureRect/ProgressBar"), NodePath("HBoxContainer/Ability 2/TextureRect/ProgressBar")]
-minion_progress_bars = [NodePath("MinionsContainer/BaseMinion/ProgressBar")]
+money_display = NodePath("TopBar/MoneyDisplay")
+ability_progress_bars = [null, NodePath("TopBar/Ability 1/TextureRect/ProgressBar"), NodePath("TopBar/Ability 2/TextureRect/ProgressBar")]
+minion_progress_bars = {
+0: NodePath("MinionsContainer/BaseMinion/ProgressBar")
+}
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MainHud" unique_id=525284200]
+[node name="TopBar" type="HBoxContainer" parent="MainHud" unique_id=525284200]
 layout_mode = 2
 
-[node name="MoneyDisplay" type="Label" parent="MainHud/HBoxContainer" unique_id=820626664]
+[node name="MoneyDisplay" type="Label" parent="MainHud/TopBar" unique_id=820626664]
 layout_mode = 2
 text = "Money: 100"
 
-[node name="Ability 1" type="TextureRect" parent="MainHud/HBoxContainer" unique_id=1260489801]
+[node name="Ability 1" type="TextureRect" parent="MainHud/TopBar" unique_id=1260489801]
 layout_mode = 2
 size_flags_horizontal = 3
 texture = ExtResource("2_fo61o")
 stretch_mode = 2
 
-[node name="Label" type="Label" parent="MainHud/HBoxContainer/Ability 1" unique_id=1006540106]
+[node name="Label" type="Label" parent="MainHud/TopBar/Ability 1" unique_id=1006540106]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -52,7 +54,7 @@ offset_bottom = 23.0
 grow_horizontal = 2
 text = "Fortify Ability"
 
-[node name="TextureRect" type="TextureRect" parent="MainHud/HBoxContainer/Ability 1" unique_id=461158867]
+[node name="TextureRect" type="TextureRect" parent="MainHud/TopBar/Ability 1" unique_id=461158867]
 layout_mode = 0
 offset_left = 12.0
 offset_top = 12.0
@@ -60,7 +62,7 @@ offset_right = 87.0
 offset_bottom = 88.0
 texture = ExtResource("4_jfwrg")
 
-[node name="ProgressBar" type="ProgressBar" parent="MainHud/HBoxContainer/Ability 1/TextureRect" unique_id=1962758015]
+[node name="ProgressBar" type="ProgressBar" parent="MainHud/TopBar/Ability 1/TextureRect" unique_id=1962758015]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -72,12 +74,12 @@ max_value = 1.0
 fill_mode = 3
 show_percentage = false
 
-[node name="Ability 2" type="TextureRect" parent="MainHud/HBoxContainer" unique_id=1072001537]
+[node name="Ability 2" type="TextureRect" parent="MainHud/TopBar" unique_id=1072001537]
 layout_mode = 2
 texture = ExtResource("2_fo61o")
 stretch_mode = 2
 
-[node name="Label" type="Label" parent="MainHud/HBoxContainer/Ability 2" unique_id=1855690112]
+[node name="Label" type="Label" parent="MainHud/TopBar/Ability 2" unique_id=1855690112]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -88,7 +90,7 @@ offset_bottom = 23.0
 grow_horizontal = 2
 text = "Rally Ability"
 
-[node name="TextureRect" type="TextureRect" parent="MainHud/HBoxContainer/Ability 2" unique_id=1397203815]
+[node name="TextureRect" type="TextureRect" parent="MainHud/TopBar/Ability 2" unique_id=1397203815]
 layout_mode = 0
 offset_left = 12.0
 offset_top = 12.0
@@ -96,7 +98,7 @@ offset_right = 52.0
 offset_bottom = 52.0
 texture = ExtResource("6_mbl0m")
 
-[node name="ProgressBar" type="ProgressBar" parent="MainHud/HBoxContainer/Ability 2/TextureRect" unique_id=79514650]
+[node name="ProgressBar" type="ProgressBar" parent="MainHud/TopBar/Ability 2/TextureRect" unique_id=79514650]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

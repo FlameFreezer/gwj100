@@ -34,3 +34,6 @@ func _on_game_state_game_loss() -> void:
 
 func _on_restart_button_up() -> void:
 	restart_requested.emit()
+
+func _on_spawner_minion_recharge_timer_changed(type: Minion.Type, value: float) -> void:
+	main_hud.minion_progress_bars[type].value = value
