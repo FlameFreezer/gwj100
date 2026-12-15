@@ -35,7 +35,7 @@ func _process(delta: float) -> void:
 		var keys: Array = bodies_in_range.keys()
 		keys.sort_custom(targetings[targeting_type])
 		var target: Minion = keys.front()
-		target.hittable.health -= damage
+		target.hittable.add_health(-damage)
 		time_since_last_attack = 0.0
 
 func _on_range_body_entered(body: Node3D) -> void:

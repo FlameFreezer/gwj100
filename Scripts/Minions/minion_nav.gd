@@ -1,5 +1,7 @@
 class_name Minion extends CharacterBody3D
 
+signal on_minion_death(minion: Minion)
+
 @export var base_speed: float
 @export var damage: float
 @export var hittable: Hittable
@@ -20,10 +22,11 @@ static func create(in_goal_node: Area3D, values: MinionValues) -> Minion:
 
 func attack(target: Hittable) -> void:
 	await get_tree().create_timer(0.5).timeout
-	target.health -= damage
-	queue_free()
+	target.add_health(-damage)
+	hittable.set_health(0.0)
 	
 func on_death() -> void:
+	on_minion_death.emit(self)
 	queue_free()
 	
 func on_health_changed(value: float) -> void:

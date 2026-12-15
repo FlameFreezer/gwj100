@@ -1,8 +1,8 @@
 extends CharacterBody3D
 
-signal money_changed(int)
-signal ability_time_changed(int, float)
-signal minion_recharge_time_changed(int, float)
+signal money_changed(value: int)
+signal ability_time_changed(ability_index: int, value: float)
+signal minion_recharge_time_changed(minion_index: int, value: float)
 
 ## How fast the player moves
 @export var speed: float
@@ -73,7 +73,6 @@ func _process(delta: float) -> void:
 	if active_ability == Abilities.NONE and Input.is_action_just_pressed("ability_fortify") and money > abilities[Abilities.FORTIFY].cost:
 		activate_ability(Abilities.FORTIFY)
 		time_since_fortify_heal = 0.0
-		money -= abilities[Abilities.FORTIFY].cost
 	if active_ability == Abilities.NONE and Input.is_action_just_pressed("ability_rally") and money > abilities[Abilities.RALLY].cost:
 		activate_ability(Abilities.RALLY)
 		
@@ -88,7 +87,8 @@ func handle_ability(delta: float) -> void:
 			# Countdown to heal
 			if time_since_fortify_heal >= fortify_heal_rate:
 				minions_in_ability_range.keys().map(func (minion: Minion):
-					minion.hittable.health += fortify_heal_amount)
+					minion.hittable.add_health(fortify_heal_amount)
+				)
 				time_since_fortify_heal -= fortify_heal_rate
 			# Countdown to ability end
 	time_since_ability_start += delta

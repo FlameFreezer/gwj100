@@ -19,9 +19,10 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	pass
 	
-func spawn_minion() -> void:
+func spawn_minion() -> Minion:
 	var minion: Minion = Minion.create(path_goal, test_minion_values)
 	add_child(minion)
+	return minion
 	
 func _on_mouse_enter() -> void:
 	if not is_selected:

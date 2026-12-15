@@ -1,4 +1,4 @@
-extends Area3D
+class_name Goal extends Area3D
 
 @export var hittable: Hittable
 @onready var healthbar: HealthBar3D = $HealthBar
