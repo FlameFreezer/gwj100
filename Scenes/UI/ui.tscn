@@ -152,7 +152,8 @@ text = "Controls:
      Spawn Minion: Spacebar
      Select New Spawnpoint: Left Click
      Fortify: 1
-     Rally: 2"
+     Rally: 2
+     Reset: Escape"
 
 [node name="Game End" type="VBoxContainer" parent="." unique_id=936871478]
 visible = false

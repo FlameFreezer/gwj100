@@ -63,6 +63,9 @@ func deactivate_ability() -> void:
 	shadow.modulate = shadow_base_color
 
 func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("reset"):
+		get_tree().reload_current_scene()
+	
 	if minion_spawn_cooldown != 0.0:
 		minion_spawn_cooldown = move_toward(minion_spawn_cooldown, 0.0, delta)
 	
