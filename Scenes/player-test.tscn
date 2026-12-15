@@ -42,7 +42,7 @@ ability_progress_bars = [null, NodePath("VBoxContainer/HBoxContainer/Ability 1/P
 
 [node name="Player" parent="." unique_id=1133985870 node_paths=PackedStringArray("spawner") instance=ExtResource("1_1qsvv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1158428, 4.4962974, 1.1636734)
-money = 5
+money = 100
 spawner = NodePath("../Spawner")
 
 [node name="Camera3D" type="Camera3D" parent="Player" unique_id=1977171507]
@@ -105,3 +105,5 @@ script = ExtResource("10_x0lc2")
 [connection signal="money_changed" from="Player" to="UI" method="update_money_display"]
 [connection signal="money_changed" from="Player" to="GameState" method="_on_player_money_changed"]
 [connection signal="minion_spawned" from="Spawner" to="GameState" method="_on_spawner_minion_spawned"]
+[connection signal="game_loss" from="GameState" to="UI" method="_on_game_state_game_loss"]
+[connection signal="game_win" from="GameState" to="UI" method="_on_game_state_game_win"]

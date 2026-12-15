@@ -1,8 +1,8 @@
 extends Control
 
-@export var money_display: Label
-@export var ability_progress_bars: Array[ProgressBar]
-@export var minion_progress_bars: Array[ProgressBar]
+signal restart_requested
+
+@onready var main_hud: MainHud = $MainHud
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -14,12 +14,24 @@ func _process(_delta: float) -> void:
 	pass
 
 func update_money_display(money: int) -> void:
-	money_display.text = "Money: %d" % money
+	main_hud.money_display.text = "Money: %d" % money
 
 func update_ability_progress_bar(ability_index: int, value: float) -> void:
 	if ability_index == 0:
 		return
-	ability_progress_bars[ability_index].value = 1.0 - value
+	main_hud.ability_progress_bars[ability_index].value = 1.0 - value
 
 func update_minion_progress_bar(minion_index: int, value: float) -> void:
-	minion_progress_bars[minion_index].value = value
+	main_hud.minion_progress_bars[minion_index].value = value
+
+func _on_game_state_game_win() -> void:
+	$"Game End/Label".text = "You Win!"
+	$"Game End".visible = true
+
+func _on_game_state_game_loss() -> void:
+	$"Game End/Label".text = "Game Over!"
+	$"Game End".visible = true
+
+func _on_restart_button_up() -> void:
+	print("Restart!")
+	restart_requested.emit()
