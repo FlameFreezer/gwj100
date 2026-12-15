@@ -5,8 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://c37s4hc6ywjdv" path="res://icon.svg" id="2_de23q"]
 [ext_resource type="Texture2D" uid="uid://dayjrbxnu0vsb" path="res://Assets/Sprites/UI/UI_Frame.png" id="2_fo61o"]
 [ext_resource type="Theme" uid="uid://dtf4jpvoedlqq" path="res://Assets/Resources/ability_progress_bars.tres" id="3_c7mb3"]
-[ext_resource type="Texture2D" uid="uid://dkg5rxvdum75r" path="res://Assets/Sprites/UI/Fortify_Ability_Icon_Sketch.png" id="4_duuxe"]
-[ext_resource type="Texture2D" uid="uid://cvyvdla1fbmct" path="res://Assets/Sprites/UI/Rally_Ability_Icon.png" id="4_fo61o"]
+[ext_resource type="Texture2D" uid="uid://d0t0cecp2ql3a" path="res://Assets/Sprites/UI/Fortify Ability Icon.png" id="4_jfwrg"]
+[ext_resource type="Texture2D" uid="uid://1tqhoyce6yev" path="res://Assets/Sprites/UI/Rally Ability Icon.png" id="6_mbl0m"]
 [ext_resource type="Theme" uid="uid://b6cf0csgdpyj3" path="res://Assets/Resources/end_screen.tres" id="8_jfwrg"]
 
 [node name="UI" type="Control" unique_id=1380609625]
@@ -58,7 +58,7 @@ offset_left = 12.0
 offset_top = 12.0
 offset_right = 87.0
 offset_bottom = 88.0
-texture = ExtResource("4_duuxe")
+texture = ExtResource("4_jfwrg")
 
 [node name="ProgressBar" type="ProgressBar" parent="MainHud/HBoxContainer/Ability 1/TextureRect" unique_id=1962758015]
 layout_mode = 1
@@ -94,7 +94,7 @@ offset_left = 12.0
 offset_top = 12.0
 offset_right = 52.0
 offset_bottom = 52.0
-texture = ExtResource("4_fo61o")
+texture = ExtResource("6_mbl0m")
 
 [node name="ProgressBar" type="ProgressBar" parent="MainHud/HBoxContainer/Ability 2/TextureRect" unique_id=79514650]
 layout_mode = 1
