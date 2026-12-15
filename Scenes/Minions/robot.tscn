@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://c0qdfoavw1i6b"]
+
+[ext_resource type="Script" uid="uid://yfkc13oorpwn" path="res://Scripts/Minions/minion.gd" id="1_uq28d"]
+[ext_resource type="Script" uid="uid://dq7gjj36qui5p" path="res://Scripts/Tower Defense/hittable.gd" id="2_yijm2"]
+[ext_resource type="PackedScene" uid="uid://bvheeucr6m8s2" path="res://Scenes/UI/health_bar.tscn" id="3_fcwka"]
+[ext_resource type="Texture2D" uid="uid://c37s4hc6ywjdv" path="res://icon.svg" id="4_g4x3n"]
+
+[sub_resource type="Resource" id="Resource_bijhe"]
+resource_local_to_scene = true
+script = ExtResource("2_yijm2")
+health = 30.0
+metadata/_custom_type_script = "uid://dq7gjj36qui5p"
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7admd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_g4x3n")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bijhe"]
+
+[node name="Robot" type="CharacterBody3D" unique_id=856123881]
+collision_layer = 30
+collision_mask = 0
+input_ray_pickable = false
+script = ExtResource("1_uq28d")
+base_speed = 5.0
+damage = 5.0
+hittable = SubResource("Resource_bijhe")
+
+[node name="HealthBar" parent="." unique_id=1737207348 instance=ExtResource("3_fcwka")]
+transform = Transform3D(0.46512187, 0, 0, 0, 0.68740165, 0, 0, 0, 1, 0, 0.8371762, 0)
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=733483781]
+sorting_offset = 5.0
+sprite_frames = SubResource("SpriteFrames_7admd")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=2054712828]
+target_desired_distance = 2.0
+debug_enabled = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1940255322]
+shape = SubResource("BoxShape3D_bijhe")
+
+[connection signal="target_reached" from="NavigationAgent3D" to="." method="_on_navigation_agent_3d_target_reached"]
