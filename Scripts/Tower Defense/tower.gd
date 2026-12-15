@@ -1,27 +1,29 @@
 extends Node3D
 
-static var targetings: Array[Callable] = [
-	# Target first
-	func(_a: Node3D, _b: Node3D) -> bool:
-		return false,
-	# Target lowest health
-	func(a: Minion, b: Minion) -> bool:
-		if a.hittable.health < b.hittable.health:
+enum Targeting {ROBOTS, CYBORGS}
+static var targetings: Dictionary[Targeting, Callable] = {
+	Targeting.ROBOTS: func(a: Minion, b: Minion) -> bool:
+		if a.type == Minion.Type.ROBOT and b.type != Minion.Type.ROBOT:
 			return true
-		else:
-			return false,
-	# Target highest health
-	func(a: Minion, b: Minion) -> bool:
-		if a.hittable.health > b.hittable.health:
-			return true
-		else:
+		elif a.type != Minion.Type.ROBOT and b.type == Minion.Type.ROBOT:
 			return false
-]
+		else:
+			return a.hittable.health < b.hittable.health,
+	
+	Targeting.CYBORGS: func(a: Minion, b: Minion) -> bool:
+		if a.type == Minion.Type.CYBORG and b.type != Minion.Type.CYBORG:
+			return true
+		elif a.type != Minion.Type.CYBORG and b.type == Minion.Type.CYBORG:
+			return false
+		else:
+			return a.hittable.health < b.hittable.health,
+}
+
 @export var damage: float
 @export var attack_cooldown: float
-@export var targeting_type: int
+@export var targeting_type: Targeting
 @onready var time_since_last_attack: float = attack_cooldown
-var bodies_in_range: Dictionary
+var bodies_in_range: Dictionary[Minion, Object]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -32,7 +34,7 @@ func _process(delta: float) -> void:
 	if time_since_last_attack < attack_cooldown:
 		time_since_last_attack += delta
 	elif bodies_in_range.size() > 0:
-		var keys: Array = bodies_in_range.keys()
+		var keys: Array[Minion] = bodies_in_range.keys()
 		keys.sort_custom(targetings[targeting_type])
 		var target: Minion = keys.front()
 		target.hittable.add_health(-damage)
