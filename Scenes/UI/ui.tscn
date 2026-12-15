@@ -13,6 +13,7 @@ offset_right = -1280.0
 offset_bottom = -720.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_ahcct")
 money_display = NodePath("VBoxContainer/HBoxContainer/MoneyDisplay")
 ability_progress_bars = [null, NodePath("VBoxContainer/HBoxContainer/Ability 1/ProgressBar"), NodePath("VBoxContainer/HBoxContainer/Ability 2/ProgressBar")]
