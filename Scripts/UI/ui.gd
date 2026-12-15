@@ -2,6 +2,7 @@ extends Control
 
 @export var money_display: Label
 @export var ability_progress_bars: Array[ProgressBar]
+@export var minion_progress_bars: Array[ProgressBar]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -19,3 +20,6 @@ func update_ability_progress_bar(ability_index: int, value: float) -> void:
 	if ability_index == 0:
 		return
 	ability_progress_bars[ability_index].value = 1.0 - value
+
+func update_minion_progress_bar(minion_index: int, value: float) -> void:
+	minion_progress_bars[minion_index].value = value

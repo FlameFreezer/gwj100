@@ -21,7 +21,7 @@ static func create(in_goal_node: Area3D, values: MinionValues) -> Minion:
 	# Allow them to be hit by the player's abilities
 	minion.set_collision_layer_value(5, true)
 	# Minions cannot collide with each other
-	#minion.set_collision_layer_value(1, false)
+	minion.set_collision_layer_value(1, false)
 	return minion
 
 func attack(target: Hittable) -> void:

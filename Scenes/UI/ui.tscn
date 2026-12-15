@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c37s4hc6ywjdv" path="res://icon.svg" id="2_de23q"]
 [ext_resource type="Theme" uid="uid://dtf4jpvoedlqq" path="res://Assets/Resources/ability_progress_bars.tres" id="3_c7mb3"]
 
-[node name="UI" type="Control" unique_id=1380609625 node_paths=PackedStringArray("money_display", "ability_progress_bars")]
+[node name="UI" type="Control" unique_id=1380609625 node_paths=PackedStringArray("money_display", "ability_progress_bars", "minion_progress_bars")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,6 +16,7 @@ grow_vertical = 2
 script = ExtResource("1_ahcct")
 money_display = NodePath("VBoxContainer/HBoxContainer/MoneyDisplay")
 ability_progress_bars = [null, NodePath("VBoxContainer/HBoxContainer/Ability 1/ProgressBar"), NodePath("VBoxContainer/HBoxContainer/Ability 2/ProgressBar")]
+minion_progress_bars = [NodePath("VBoxContainer/MinionsContainer/BaseMinion/ProgressBar")]
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1647971189]
 layout_mode = 0
@@ -32,6 +33,7 @@ text = "Money: 100"
 [node name="Ability 1" type="TextureRect" parent="VBoxContainer/HBoxContainer" unique_id=1182633851]
 layout_mode = 2
 texture = ExtResource("2_de23q")
+stretch_mode = 2
 
 [node name="ProgressBar" type="ProgressBar" parent="VBoxContainer/HBoxContainer/Ability 1" unique_id=1962758015]
 layout_mode = 1
@@ -45,9 +47,21 @@ max_value = 1.0
 fill_mode = 2
 show_percentage = false
 
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/Ability 1" unique_id=1006540106]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -52.0
+offset_right = 52.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "Fortify Ability"
+
 [node name="Ability 2" type="TextureRect" parent="VBoxContainer/HBoxContainer" unique_id=1072001537]
 layout_mode = 2
 texture = ExtResource("2_de23q")
+stretch_mode = 2
 
 [node name="ProgressBar" type="ProgressBar" parent="VBoxContainer/HBoxContainer/Ability 2" unique_id=79514650]
 layout_mode = 1
@@ -60,6 +74,54 @@ theme = ExtResource("3_c7mb3")
 max_value = 1.0
 fill_mode = 2
 show_percentage = false
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/Ability 2" unique_id=1855690112]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -45.0
+offset_right = 45.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "Rally Ability"
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=51424199]
+layout_mode = 2
+text = "Minions"
+
+[node name="MinionsContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=592137467]
+layout_mode = 2
+
+[node name="BaseMinion" type="TextureRect" parent="VBoxContainer/MinionsContainer" unique_id=1490801471]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture = ExtResource("2_de23q")
+stretch_mode = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="VBoxContainer/MinionsContainer/BaseMinion" unique_id=273540785]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_c7mb3")
+max_value = 1.0
+fill_mode = 2
+show_percentage = false
+
+[node name="Label" type="Label" parent="VBoxContainer/MinionsContainer/BaseMinion" unique_id=1839377099]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -47.5
+offset_right = 47.5
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "Base Minion"
 
 [node name="ControlsDisplay" type="Label" parent="VBoxContainer" unique_id=121355976]
 layout_mode = 2

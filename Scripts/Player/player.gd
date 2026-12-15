@@ -2,6 +2,7 @@ extends CharacterBody3D
 
 signal money_changed(int)
 signal ability_time_changed(int, float)
+signal minion_recharge_time_changed(int, float)
 
 ## How fast the player moves
 @export var speed: float
@@ -37,7 +38,10 @@ var time_since_ability_start: float = 0.0:
 		time_since_ability_start = value
 		if active_ability != Abilities.NONE:
 			ability_time_changed.emit(active_ability, time_since_ability_start / abilities[active_ability].duration)
-var minion_spawn_cooldown: float = 0.0
+var minion_spawn_cooldown: float = 0.0:
+	set(value):
+		minion_spawn_cooldown = value
+		minion_recharge_time_changed.emit(0, minion_spawn_cooldown / minion_spawn_recharge_time)
 
 func _ready() -> void:
 	money_changed.emit(money)
@@ -62,7 +66,7 @@ func _process(delta: float) -> void:
 	if minion_spawn_cooldown != 0.0:
 		minion_spawn_cooldown = move_toward(minion_spawn_cooldown, 0.0, delta)
 	
-	if minion_spawn_cooldown == 0.0 and Input.is_action_just_pressed("spawn_minion") and money > 0:
+	if minion_spawn_cooldown == 0.0 and Input.is_action_pressed("spawn_minion") and money > 0:
 		spawner.spawn_minion()
 		money -= 1
 		minion_spawn_cooldown = minion_spawn_recharge_time
