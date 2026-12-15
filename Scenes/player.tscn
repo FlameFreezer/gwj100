@@ -69,14 +69,15 @@ motion_mode = 1
 script = ExtResource("1_3smsa")
 speed = 25.0
 horizontal_speed_dampening_factor = 0.65
-fortify_color = Color(0.8392157, 0.72156864, 0.16470589, 0.64705884)
-rally_color = Color(0.3529412, 0.8, 0.22352941, 0.64705884)
 abilities = Array[ExtResource("2_f1ek2")]([null, SubResource("Resource_8erm5"), SubResource("Resource_f1ek2")])
 fortify_heal_rate = 0.5
 fortify_minion_speed_reduction = 0.5
 fortify_defense = 0.5
 fortify_heal_amount = 5.0
 rally_minion_speed_increase = 2.0
+fortify_color = Color(0.8392157, 0.72156864, 0.16470589, 0.64705884)
+rally_color = Color(0.3529412, 0.8, 0.22352941, 0.64705884)
+minion_spawn_recharge_time = 0.5
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=244391895]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0039699078, 0)
