@@ -36,13 +36,16 @@ script = ExtResource("9_028bh")
 [node name="UI" parent="." unique_id=1380609625 instance=ExtResource("1_a15y7")]
 
 [node name="Player" parent="." unique_id=1133985870 node_paths=PackedStringArray("spawner") instance=ExtResource("2_bxjhu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.060329, 0, 0)
 money = 500
 spawner = NodePath("../Spawner")
+rally_minion_speed_increase = 1.5
 
 [node name="Camera3D" type="Camera3D" parent="Player" unique_id=1977171507]
-transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 1.2571144, 16.517998, 28.636826)
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 1.2571144, 31.66367, 54.565437)
 projection = 1
 size = 31.0
+near = 0.001
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1896748228]
 environment = SubResource("Environment_rrvfx")
