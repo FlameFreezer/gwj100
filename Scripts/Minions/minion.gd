@@ -13,8 +13,8 @@ static var type_to_data: Dictionary[Type, MinionData] = {
 var base_speed: float
 var damage: float
 var hittable: Hittable
-var nav_agent: NavigationAgent3D
-var healthbar: HealthBar3D
+@export var nav_agent: NavigationAgent3D
+@export var healthbar: HealthBar3D
 
 @onready var speed: float = base_speed
 var goal_node: Area3D

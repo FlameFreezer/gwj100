@@ -85,7 +85,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.133821, -1.5295913, 29.072
 path_goal = NodePath("../../Goal3")
 
 [node name="Goal" parent="." unique_id=609285701 instance=ExtResource("5_py8tq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.805892, 0.7843771, -5.267691)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.805892, 0.10499096, -5.267691)
 
 [node name="Tower" parent="." unique_id=1905881012 instance=ExtResource("10_qm1gw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.303279, -0.86702776, -7.856891)
@@ -94,7 +94,7 @@ attack_cooldown = 1.0
 targeting_type = 1
 
 [node name="Goal2" parent="." unique_id=982794780 instance=ExtResource("5_py8tq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.04178, 0.44012642, -5.173188)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.04178, -0.26651382, -5.173188)
 
 [node name="Tower2" parent="." unique_id=1258266213 instance=ExtResource("10_qm1gw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60.46439, -0.9239857, -6.1999454)
@@ -102,7 +102,7 @@ damage = 15.0
 attack_cooldown = 0.12
 
 [node name="Goal3" parent="." unique_id=109385571 instance=ExtResource("5_py8tq")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.862183, 0.15488505, 29.266872)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.862183, -0.67471814, 29.266872)
 
 [node name="Tower3" parent="." unique_id=1951998581 instance=ExtResource("10_qm1gw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.84945, -0.9998586, 27.868889)
