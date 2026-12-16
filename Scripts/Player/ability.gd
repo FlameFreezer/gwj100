@@ -1,5 +1,3 @@
-class_name Ability extends Resource
-@export var name: StringName
-@export var description: StringName
+class_name Ability extends NamedResource
 @export var duration: float
 @export var cost: int

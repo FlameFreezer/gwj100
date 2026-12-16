@@ -6,9 +6,12 @@
 [ext_resource type="Theme" uid="uid://dtf4jpvoedlqq" path="res://Assets/Resources/ability_progress_bars.tres" id="3_c7mb3"]
 [ext_resource type="Texture2D" uid="uid://d0t0cecp2ql3a" path="res://Assets/Sprites/UI/Fortify Ability Icon.png" id="4_jfwrg"]
 [ext_resource type="Texture2D" uid="uid://1tqhoyce6yev" path="res://Assets/Sprites/UI/Rally Ability Icon.png" id="6_mbl0m"]
+[ext_resource type="Script" uid="uid://bygbplk60iyj1" path="res://Scripts/UI/hoverable.gd" id="6_s3gqk"]
+[ext_resource type="Resource" uid="uid://dfyoq2l4y2x8v" path="res://Assets/Resources/Abilities/fortify.res" id="7_pmm6b"]
 [ext_resource type="Theme" uid="uid://b6cf0csgdpyj3" path="res://Assets/Resources/end_screen.tres" id="8_jfwrg"]
 [ext_resource type="Texture2D" uid="uid://dayjrbxnu0vsb" path="res://Assets/Sprites/UI/UI_Frame.png" id="8_mbl0m"]
 [ext_resource type="Texture2D" uid="uid://cwe3k080r50wj" path="res://Assets/Sprites/UI/Money Icon.png" id="9_s3gqk"]
+[ext_resource type="Resource" uid="uid://bdeno8kprkhns" path="res://Assets/Resources/Abilities/rally.res" id="10_vy225"]
 
 [sub_resource type="Theme" id="Theme_mbl0m"]
 
@@ -28,7 +31,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("2_1c2ca")
 money_display = NodePath("TopBar/Money/HBoxContainer/MoneyDisplay")
-ability_progress_bars = [null, NodePath("TopBar/FortifyAbility/TextureRect/ProgressBar"), NodePath("TopBar/RallyAbility/TextureRect/ProgressBar")]
+ability_progress_bars = [null, NodePath("TopBar/FortifyAbility/FortifyTexture/ProgressBar"), NodePath("TopBar/RallyAbility/TextureRect/ProgressBar")]
 minion_progress_bars = {
 0: NodePath("VBoxContainer/NinePatchRect/VBoxContainer/Robot/ProgressBar"),
 1: NodePath("VBoxContainer/NinePatchRect/VBoxContainer/Robot/ProgressBar"),
@@ -43,7 +46,6 @@ minion_selection_highlights = {
 
 [node name="TopBar" type="HBoxContainer" parent="MainHud" unique_id=1438994388]
 layout_mode = 2
-mouse_behavior_recursive = 2
 
 [node name="Money" type="NinePatchRect" parent="MainHud/TopBar" unique_id=670072288]
 custom_minimum_size = Vector2(200, 100)
@@ -91,7 +93,7 @@ patch_margin_bottom = 12
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
 
-[node name="TextureRect" type="TextureRect" parent="MainHud/TopBar/FortifyAbility" unique_id=461158867]
+[node name="FortifyTexture" type="TextureRect" parent="MainHud/TopBar/FortifyAbility" unique_id=461158867]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -104,15 +106,19 @@ offset_right = 37.0
 offset_bottom = 38.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_behavior_recursive = 2
 texture = ExtResource("4_jfwrg")
+script = ExtResource("6_s3gqk")
+resource = ExtResource("7_pmm6b")
 
-[node name="ProgressBar" type="ProgressBar" parent="MainHud/TopBar/FortifyAbility/TextureRect" unique_id=1962758015]
+[node name="ProgressBar" type="ProgressBar" parent="MainHud/TopBar/FortifyAbility/FortifyTexture" unique_id=1962758015]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_behavior_recursive = 1
 theme = ExtResource("3_c7mb3")
 max_value = 1.0
 fill_mode = 3
@@ -160,6 +166,8 @@ offset_bottom = 38.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("6_mbl0m")
+script = ExtResource("6_s3gqk")
+resource = ExtResource("10_vy225")
 
 [node name="ProgressBar" type="ProgressBar" parent="MainHud/TopBar/RallyAbility/TextureRect" unique_id=79514650]
 layout_mode = 1
@@ -168,6 +176,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_behavior_recursive = 1
 theme = ExtResource("3_c7mb3")
 max_value = 1.0
 fill_mode = 3
