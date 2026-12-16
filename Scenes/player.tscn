@@ -76,7 +76,7 @@ fortify_heal_rate = 0.5
 fortify_minion_speed_reduction = 0.5
 fortify_defense = 0.5
 fortify_heal_amount = 5.0
-rally_minion_speed_increase = 2.0
+rally_minion_speed_increase = 1.5
 fortify_color = Color(0.8392157, 0.72156864, 0.16470589, 0.64705884)
 rally_color = Color(0.3529412, 0.8, 0.22352941, 0.64705884)
 

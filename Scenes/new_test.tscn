@@ -36,7 +36,7 @@ script = ExtResource("9_028bh")
 [node name="UI" parent="." unique_id=1380609625 instance=ExtResource("1_a15y7")]
 
 [node name="Player" parent="." unique_id=1133985870 node_paths=PackedStringArray("spawner") instance=ExtResource("2_bxjhu")]
-money = 500
+money = 300
 spawner = NodePath("../Spawner")
 
 [node name="Camera3D" type="Camera3D" parent="Player" unique_id=1977171507]
