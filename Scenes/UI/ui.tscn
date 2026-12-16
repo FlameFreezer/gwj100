@@ -3,11 +3,14 @@
 [ext_resource type="Script" uid="uid://bys07hohjkf02" path="res://Scripts/UI/ui.gd" id="1_ahcct"]
 [ext_resource type="Script" uid="uid://d3gfnaux2mrii" path="res://Scripts/UI/main_hud.gd" id="2_1c2ca"]
 [ext_resource type="Texture2D" uid="uid://c37s4hc6ywjdv" path="res://icon.svg" id="2_de23q"]
-[ext_resource type="Texture2D" uid="uid://dayjrbxnu0vsb" path="res://Assets/Sprites/UI/UI_Frame.png" id="2_fo61o"]
 [ext_resource type="Theme" uid="uid://dtf4jpvoedlqq" path="res://Assets/Resources/ability_progress_bars.tres" id="3_c7mb3"]
 [ext_resource type="Texture2D" uid="uid://d0t0cecp2ql3a" path="res://Assets/Sprites/UI/Fortify Ability Icon.png" id="4_jfwrg"]
 [ext_resource type="Texture2D" uid="uid://1tqhoyce6yev" path="res://Assets/Sprites/UI/Rally Ability Icon.png" id="6_mbl0m"]
 [ext_resource type="Theme" uid="uid://b6cf0csgdpyj3" path="res://Assets/Resources/end_screen.tres" id="8_jfwrg"]
+[ext_resource type="Texture2D" uid="uid://dayjrbxnu0vsb" path="res://Assets/Sprites/UI/UI_Frame.png" id="8_mbl0m"]
+[ext_resource type="Texture2D" uid="uid://cwe3k080r50wj" path="res://Assets/Sprites/UI/Money Icon.png" id="9_s3gqk"]
+
+[sub_resource type="Theme" id="Theme_mbl0m"]
 
 [node name="UI" type="Control" unique_id=1380609625]
 layout_mode = 3
@@ -24,53 +27,86 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("2_1c2ca")
-money_display = NodePath("TopBar/MoneyDisplay")
-ability_progress_bars = [null, NodePath("TopBar/Ability 1/TextureRect/ProgressBar"), NodePath("TopBar/Ability 2/TextureRect/ProgressBar")]
+money_display = NodePath("TopBar/Money/HBoxContainer/MoneyDisplay")
+ability_progress_bars = [null, NodePath("TopBar/FortifyAbility/TextureRect/ProgressBar"), NodePath("TopBar/RallyAbility/TextureRect/ProgressBar")]
 minion_progress_bars = {
-0: NodePath("MinionsContainer/Robot/ProgressBar"),
-1: NodePath("MinionsContainer/Robot/ProgressBar"),
-2: NodePath("MinionsContainer/Cyborg/ProgressBar"),
-3: NodePath("MinionsContainer/SteelShell/ProgressBar")
+0: NodePath("VBoxContainer/NinePatchRect/VBoxContainer/Robot/ProgressBar"),
+1: NodePath("VBoxContainer/NinePatchRect/VBoxContainer/Robot/ProgressBar"),
+2: NodePath("VBoxContainer/NinePatchRect/VBoxContainer/Cyborg/ProgressBar"),
+3: NodePath("VBoxContainer/NinePatchRect/VBoxContainer/SteelShell/ProgressBar")
 }
 minion_selection_highlights = {
-1: NodePath("MinionsContainer/Robot/ColorRect"),
-2: NodePath("MinionsContainer/Cyborg/ColorRect"),
-3: NodePath("MinionsContainer/SteelShell/ColorRect")
+1: NodePath("VBoxContainer/NinePatchRect/VBoxContainer/Robot/ColorRect"),
+2: NodePath("VBoxContainer/NinePatchRect/VBoxContainer/Cyborg/ColorRect"),
+3: NodePath("VBoxContainer/NinePatchRect/VBoxContainer/SteelShell/ColorRect")
 }
 
-[node name="TopBar" type="HBoxContainer" parent="MainHud" unique_id=525284200]
+[node name="TopBar" type="HBoxContainer" parent="MainHud" unique_id=1438994388]
 layout_mode = 2
+mouse_behavior_recursive = 2
 
-[node name="MoneyDisplay" type="Label" parent="MainHud/TopBar" unique_id=820626664]
+[node name="Money" type="NinePatchRect" parent="MainHud/TopBar" unique_id=670072288]
+custom_minimum_size = Vector2(200, 100)
 layout_mode = 2
-text = "Money: 100"
+texture = ExtResource("8_mbl0m")
+patch_margin_left = 12
+patch_margin_top = 12
+patch_margin_right = 13
+patch_margin_bottom = 12
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
 
-[node name="Ability 1" type="TextureRect" parent="MainHud/TopBar" unique_id=1260489801]
-layout_mode = 2
-size_flags_horizontal = 3
-texture = ExtResource("2_fo61o")
-stretch_mode = 2
-
-[node name="Label" type="Label" parent="MainHud/TopBar/Ability 1" unique_id=1006540106]
+[node name="HBoxContainer" type="HBoxContainer" parent="MainHud/TopBar/Money" unique_id=501949634]
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -52.0
-offset_right = 52.0
-offset_bottom = 23.0
-grow_horizontal = 2
-text = "Fortify Ability"
-
-[node name="TextureRect" type="TextureRect" parent="MainHud/TopBar/Ability 1" unique_id=461158867]
-layout_mode = 0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 offset_left = 12.0
 offset_top = 12.0
-offset_right = 87.0
-offset_bottom = 88.0
+offset_right = -13.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_mbl0m")
+
+[node name="MoneyIcon" type="TextureRect" parent="MainHud/TopBar/Money/HBoxContainer" unique_id=1576608930]
+layout_mode = 2
+texture = ExtResource("9_s3gqk")
+
+[node name="MoneyDisplay" type="Label" parent="MainHud/TopBar/Money/HBoxContainer" unique_id=820626664]
+layout_mode = 2
+size_flags_horizontal = 19
+size_flags_vertical = 20
+text = "100"
+vertical_alignment = 1
+
+[node name="FortifyAbility" type="NinePatchRect" parent="MainHud/TopBar" unique_id=1766822841]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("8_mbl0m")
+patch_margin_left = 12
+patch_margin_top = 12
+patch_margin_right = 13
+patch_margin_bottom = 12
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="TextureRect" type="TextureRect" parent="MainHud/TopBar/FortifyAbility" unique_id=461158867]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -38.0
+offset_top = -38.0
+offset_right = 37.0
+offset_bottom = 38.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("4_jfwrg")
 
-[node name="ProgressBar" type="ProgressBar" parent="MainHud/TopBar/Ability 1/TextureRect" unique_id=1962758015]
+[node name="ProgressBar" type="ProgressBar" parent="MainHud/TopBar/FortifyAbility/TextureRect" unique_id=1962758015]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -82,31 +118,50 @@ max_value = 1.0
 fill_mode = 3
 show_percentage = false
 
-[node name="Ability 2" type="TextureRect" parent="MainHud/TopBar" unique_id=1072001537]
-layout_mode = 2
-texture = ExtResource("2_fo61o")
-stretch_mode = 2
-
-[node name="Label" type="Label" parent="MainHud/TopBar/Ability 2" unique_id=1855690112]
+[node name="Label" type="Label" parent="MainHud/TopBar/FortifyAbility" unique_id=122081132]
 layout_mode = 1
-anchors_preset = 5
+anchors_preset = 7
 anchor_left = 0.5
+anchor_top = 1.0
 anchor_right = 0.5
-offset_left = -45.0
-offset_right = 45.0
-offset_bottom = 23.0
+anchor_bottom = 1.0
+offset_left = -21.0
+offset_top = -1.0
+offset_right = 19.0
+offset_bottom = 44.0
 grow_horizontal = 2
-text = "Rally Ability"
+grow_vertical = 0
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="MainHud/TopBar/Ability 2" unique_id=1397203815]
-layout_mode = 0
-offset_left = 12.0
-offset_top = 12.0
-offset_right = 52.0
-offset_bottom = 52.0
+[node name="RallyAbility" type="NinePatchRect" parent="MainHud/TopBar" unique_id=236660486]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+texture = ExtResource("8_mbl0m")
+patch_margin_left = 13
+patch_margin_top = 12
+patch_margin_right = 14
+patch_margin_bottom = 12
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="TextureRect" type="TextureRect" parent="MainHud/TopBar/RallyAbility" unique_id=1397203815]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -38.0
+offset_top = -38.0
+offset_right = 37.0
+offset_bottom = 38.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("6_mbl0m")
 
-[node name="ProgressBar" type="ProgressBar" parent="MainHud/TopBar/Ability 2/TextureRect" unique_id=79514650]
+[node name="ProgressBar" type="ProgressBar" parent="MainHud/TopBar/RallyAbility/TextureRect" unique_id=79514650]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -118,21 +173,56 @@ max_value = 1.0
 fill_mode = 3
 show_percentage = false
 
-[node name="Label" type="Label" parent="MainHud" unique_id=51424199]
-layout_mode = 2
-text = "Minions"
+[node name="Label" type="Label" parent="MainHud/TopBar/RallyAbility" unique_id=1490839110]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 45.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="MinionsContainer" type="VBoxContainer" parent="MainHud" unique_id=592137467]
+[node name="VBoxContainer" type="VBoxContainer" parent="MainHud" unique_id=721078689]
 layout_mode = 2
 
-[node name="Robot" type="TextureRect" parent="MainHud/MinionsContainer" unique_id=1490801471]
+[node name="NinePatchRect" type="NinePatchRect" parent="MainHud/VBoxContainer" unique_id=612484221]
+custom_minimum_size = Vector2(0, 252)
+custom_maximum_size = Vector2(100, -1)
+layout_mode = 2
+mouse_behavior_recursive = 2
+texture = ExtResource("8_mbl0m")
+patch_margin_left = 12
+patch_margin_top = 12
+patch_margin_right = 13
+patch_margin_bottom = 12
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainHud/VBoxContainer/NinePatchRect" unique_id=1888822084]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.120000005
+anchor_top = 0.040000003
+anchor_right = 0.86800003
+anchor_bottom = 0.96000004
+offset_right = -34.800003
+offset_bottom = -236.0
+
+[node name="Robot" type="TextureRect" parent="MainHud/VBoxContainer/NinePatchRect/VBoxContainer" unique_id=1490801471]
+custom_maximum_size = Vector2(75, 76)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 texture = ExtResource("2_de23q")
-stretch_mode = 2
 
-[node name="ProgressBar" type="ProgressBar" parent="MainHud/MinionsContainer/Robot" unique_id=273540785]
+[node name="ProgressBar" type="ProgressBar" parent="MainHud/VBoxContainer/NinePatchRect/VBoxContainer/Robot" unique_id=273540785]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -144,19 +234,7 @@ max_value = 1.0
 fill_mode = 3
 show_percentage = false
 
-[node name="Label" type="Label" parent="MainHud/MinionsContainer/Robot" unique_id=1839377099]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -47.5
-offset_right = 47.5
-offset_bottom = 23.0
-grow_horizontal = 2
-text = "Robot"
-horizontal_alignment = 1
-
-[node name="ColorRect" type="ColorRect" parent="MainHud/MinionsContainer/Robot" unique_id=1587368364]
+[node name="ColorRect" type="ColorRect" parent="MainHud/VBoxContainer/NinePatchRect/VBoxContainer/Robot" unique_id=1587368364]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -166,14 +244,14 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(1, 0, 0, 0.14901961)
 
-[node name="Cyborg" type="TextureRect" parent="MainHud/MinionsContainer" unique_id=1019560723]
+[node name="Cyborg" type="TextureRect" parent="MainHud/VBoxContainer/NinePatchRect/VBoxContainer" unique_id=1019560723]
+custom_maximum_size = Vector2(75, 76)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 texture = ExtResource("2_de23q")
-stretch_mode = 2
 
-[node name="ProgressBar" type="ProgressBar" parent="MainHud/MinionsContainer/Cyborg" unique_id=948949179]
+[node name="ProgressBar" type="ProgressBar" parent="MainHud/VBoxContainer/NinePatchRect/VBoxContainer/Cyborg" unique_id=948949179]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -185,19 +263,7 @@ max_value = 1.0
 fill_mode = 3
 show_percentage = false
 
-[node name="Label" type="Label" parent="MainHud/MinionsContainer/Cyborg" unique_id=2013599804]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -47.5
-offset_right = 47.5
-offset_bottom = 23.0
-grow_horizontal = 2
-text = "Cyborg"
-horizontal_alignment = 1
-
-[node name="ColorRect" type="ColorRect" parent="MainHud/MinionsContainer/Cyborg" unique_id=2144366770]
+[node name="ColorRect" type="ColorRect" parent="MainHud/VBoxContainer/NinePatchRect/VBoxContainer/Cyborg" unique_id=2144366770]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -207,14 +273,14 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(1, 0, 0, 0.14901961)
 
-[node name="SteelShell" type="TextureRect" parent="MainHud/MinionsContainer" unique_id=620846637]
+[node name="SteelShell" type="TextureRect" parent="MainHud/VBoxContainer/NinePatchRect/VBoxContainer" unique_id=620846637]
+custom_maximum_size = Vector2(75, 76)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 texture = ExtResource("2_de23q")
-stretch_mode = 2
 
-[node name="ProgressBar" type="ProgressBar" parent="MainHud/MinionsContainer/SteelShell" unique_id=2134737781]
+[node name="ProgressBar" type="ProgressBar" parent="MainHud/VBoxContainer/NinePatchRect/VBoxContainer/SteelShell" unique_id=2134737781]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -226,19 +292,7 @@ max_value = 1.0
 fill_mode = 3
 show_percentage = false
 
-[node name="Label" type="Label" parent="MainHud/MinionsContainer/SteelShell" unique_id=125550932]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -47.5
-offset_right = 47.5
-offset_bottom = 23.0
-grow_horizontal = 2
-text = "Steel Shell"
-horizontal_alignment = 1
-
-[node name="ColorRect" type="ColorRect" parent="MainHud/MinionsContainer/SteelShell" unique_id=1112271424]
+[node name="ColorRect" type="ColorRect" parent="MainHud/VBoxContainer/NinePatchRect/VBoxContainer/SteelShell" unique_id=1112271424]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -248,16 +302,10 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(1, 0, 0, 0.14901961)
 
-[node name="ControlsDisplay" type="Label" parent="MainHud" unique_id=121355976]
+[node name="Label" type="Label" parent="MainHud/VBoxContainer" unique_id=2110072190]
 layout_mode = 2
-text = "Controls:
-     Move - WASD
-     Spawn Minion: Spacebar
-     Select New Spawnpoint: Left Click
-     Fortify: 1
-     Rally: 2
-     Reset: Escape
-     Cycle Selected Minion: Mouse Wheel"
+text = " Space"
+vertical_alignment = 1
 
 [node name="Game End" type="VBoxContainer" parent="." unique_id=936871478]
 visible = false

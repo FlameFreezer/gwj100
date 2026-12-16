@@ -13,11 +13,13 @@ bg_color = Color(0.84313726, 0, 0, 1)
 bg_color = Color(0.3403825, 0.701448, 0.11665148, 1)
 
 [resource]
+BoxContainer/constants/separation = 0
 Button/font_sizes/font_size = 32
 Button/styles/focus = SubResource("StyleBoxFlat_ecq7o")
 Button/styles/hover = SubResource("StyleBoxFlat_ecq7o")
 Button/styles/normal = SubResource("StyleBoxFlat_3rsf5")
 Button/styles/pressed = null
+Label/font_sizes/font_size = 32
 ProgressBar/font_sizes/font_size = 48
 ProgressBar/styles/background = SubResource("StyleBoxFlat_lv85i")
 ProgressBar/styles/fill = SubResource("StyleBoxFlat_wkony")

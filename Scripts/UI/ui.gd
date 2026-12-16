@@ -14,7 +14,7 @@ func _process(_delta: float) -> void:
 	pass
 
 func update_money_display(money: int) -> void:
-	main_hud.money_display.text = "Money: %d" % money
+	main_hud.money_display.text = "%d" % money
 
 func update_ability_progress_bar(ability_index: int, value: float) -> void:
 	if ability_index == 0:
