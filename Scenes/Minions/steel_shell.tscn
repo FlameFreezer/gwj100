@@ -16,6 +16,7 @@ animations = [{
 }]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bijhe"]
+size = Vector3(3, 3, 3)
 
 [node name="SteelShell" type="CharacterBody3D" unique_id=856123881 node_paths=PackedStringArray("nav_agent", "healthbar")]
 collision_layer = 30
@@ -26,10 +27,12 @@ nav_agent = NodePath("NavigationAgent3D")
 healthbar = NodePath("HealthBar")
 
 [node name="HealthBar" parent="." unique_id=1737207348 instance=ExtResource("2_57n18")]
-transform = Transform3D(0.46512187, 0, 0, 0, 0.68740165, 0, 0, 0, 1, 0, 0.8371762, 0)
+transform = Transform3D(0.46512187, 0, 0, 0, 0.68740165, 0, 0, 0, 1, 0, 1.6338596, 0)
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=733483781]
+transform = Transform3D(2.5238056, 0, 0, 0, 2.5238056, 0, 0, 0, 1, 0, 1.6338596, 0)
 sorting_offset = 5.0
+modulate = Color(0.76, 1, 0.94, 1)
 sprite_frames = SubResource("SpriteFrames_7admd")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=2054712828]
@@ -37,6 +40,7 @@ target_desired_distance = 2.0
 debug_enabled = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1940255322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6338596, 0)
 shape = SubResource("BoxShape3D_bijhe")
 
 [connection signal="target_reached" from="NavigationAgent3D" to="." method="_on_navigation_agent_3d_target_reached"]
