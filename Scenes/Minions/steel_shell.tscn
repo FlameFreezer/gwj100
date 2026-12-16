@@ -27,7 +27,7 @@ nav_agent = NodePath("NavigationAgent3D")
 healthbar = NodePath("HealthBar")
 
 [node name="HealthBar" parent="." unique_id=1737207348 instance=ExtResource("2_57n18")]
-transform = Transform3D(0.46512187, 0, 0, 0, 0.68740165, 0, 0, 0, 1, 0, 1.6338596, 0)
+transform = Transform3D(0.46512187, 0, 0, 0, 0.68740165, 0, 0, 0, 1, 0, 3.5837774, 0)
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=733483781]
 transform = Transform3D(2.5238056, 0, 0, 0, 2.5238056, 0, 0, 0, 1, 0, 1.6338596, 0)

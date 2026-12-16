@@ -37,7 +37,7 @@ script = ExtResource("9_028bh")
 
 [node name="Player" parent="." unique_id=1133985870 node_paths=PackedStringArray("spawner") instance=ExtResource("2_bxjhu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.060329, 0, 0)
-money = 500
+money = 300
 spawner = NodePath("../Spawner")
 rally_minion_speed_increase = 1.5
 
