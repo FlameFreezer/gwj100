@@ -36,15 +36,17 @@ var time_since_ability_start: float = 0.0:
 		time_since_ability_start = value
 		if active_ability != Abilities.NONE:
 			ability_time_changed.emit(active_ability, time_since_ability_start / abilities[active_ability].duration)
-var selected_minion: Minion.Type = Minion.Type.ROBOT:
+var selected_minion_index: int = 0:
 	set(value):
-		if value != selected_minion:
-			selected_minion_changed.emit(value)
-		selected_minion = value
+		value %= minion_types.size()
+		if value != selected_minion_index:
+			selected_minion_changed.emit(minion_types[value])
+		selected_minion_index = value
+const minion_types: Array[Minion.Type] = [Minion.Type.ROBOT, Minion.Type.CYBORG, Minion.Type.STEEL_SHELL]
 
 func _ready() -> void:
 	money_changed.emit(money)
-	selected_minion_changed.emit(selected_minion)
+	selected_minion_changed.emit(minion_types[selected_minion_index])
 	
 func activate_ability(ability: Abilities) -> void:
 	ability_range.monitoring = true
@@ -66,17 +68,17 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_pressed():
 		var ev := event as InputEventMouseButton
 		if ev.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-			selected_minion = min(selected_minion + 1, Minion.Type.STEEL_SHELL)
+			selected_minion_index += 1
 		elif ev.button_index == MOUSE_BUTTON_WHEEL_UP:
-			selected_minion = max(selected_minion - 1, Minion.Type.ROBOT)
+			selected_minion_index -= 1
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("reset"):
 		get_tree().reload_current_scene()
 	
-	if Input.is_action_pressed("spawn_minion") and spawner.minion_recharge_timers[selected_minion] == 0.0 and money >= Minion.type_to_data[selected_minion].cost:
-		spawner.spawn_minion(selected_minion)
-		money -= Minion.type_to_data[selected_minion].cost
+	if Input.is_action_pressed("spawn_minion") and spawner.minion_recharge_timers[minion_types[selected_minion_index]] == 0.0 and money >= Minion.type_to_data[minion_types[selected_minion_index]].cost:
+		spawner.spawn_minion(minion_types[selected_minion_index])
+		money -= Minion.type_to_data[minion_types[selected_minion_index]].cost
 	if active_ability == Abilities.NONE and Input.is_action_just_pressed("ability_fortify") and money > abilities[Abilities.FORTIFY].cost:
 		activate_ability(Abilities.FORTIFY)
 		time_since_fortify_heal = 0.0
