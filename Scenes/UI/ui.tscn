@@ -12,6 +12,9 @@
 [ext_resource type="Texture2D" uid="uid://dayjrbxnu0vsb" path="res://Assets/Sprites/UI/UI_Frame.png" id="8_mbl0m"]
 [ext_resource type="Texture2D" uid="uid://cwe3k080r50wj" path="res://Assets/Sprites/UI/Money Icon.png" id="9_s3gqk"]
 [ext_resource type="Resource" uid="uid://bdeno8kprkhns" path="res://Assets/Resources/Abilities/rally.res" id="10_vy225"]
+[ext_resource type="Resource" uid="uid://bymbjw6smk0xm" path="res://Assets/Resources/Minions/robot.res" id="12_fy0us"]
+[ext_resource type="Resource" uid="uid://cedaap5qa1run" path="res://Assets/Resources/Minions/cyborg.res" id="13_h6tq4"]
+[ext_resource type="Resource" uid="uid://dpphp83onnbhv" path="res://Assets/Resources/Minions/steel_shell.res" id="14_t7te2"]
 
 [sub_resource type="Theme" id="Theme_mbl0m"]
 
@@ -230,6 +233,8 @@ layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 texture = ExtResource("2_de23q")
+script = ExtResource("6_s3gqk")
+resource = ExtResource("12_fy0us")
 
 [node name="ProgressBar" type="ProgressBar" parent="MainHud/VBoxContainer/NinePatchRect/VBoxContainer/Robot" unique_id=273540785]
 layout_mode = 1
@@ -238,6 +243,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme = ExtResource("3_c7mb3")
 max_value = 1.0
 fill_mode = 3
@@ -251,6 +257,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 color = Color(1, 0, 0, 0.14901961)
 
 [node name="Cyborg" type="TextureRect" parent="MainHud/VBoxContainer/NinePatchRect/VBoxContainer" unique_id=1019560723]
@@ -259,6 +266,8 @@ layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 texture = ExtResource("2_de23q")
+script = ExtResource("6_s3gqk")
+resource = ExtResource("13_h6tq4")
 
 [node name="ProgressBar" type="ProgressBar" parent="MainHud/VBoxContainer/NinePatchRect/VBoxContainer/Cyborg" unique_id=948949179]
 layout_mode = 1
@@ -267,6 +276,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme = ExtResource("3_c7mb3")
 max_value = 1.0
 fill_mode = 3
@@ -280,6 +290,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 color = Color(1, 0, 0, 0.14901961)
 
 [node name="SteelShell" type="TextureRect" parent="MainHud/VBoxContainer/NinePatchRect/VBoxContainer" unique_id=620846637]
@@ -288,6 +299,8 @@ layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 texture = ExtResource("2_de23q")
+script = ExtResource("6_s3gqk")
+resource = ExtResource("14_t7te2")
 
 [node name="ProgressBar" type="ProgressBar" parent="MainHud/VBoxContainer/NinePatchRect/VBoxContainer/SteelShell" unique_id=2134737781]
 layout_mode = 1
@@ -296,6 +309,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme = ExtResource("3_c7mb3")
 max_value = 1.0
 fill_mode = 3
@@ -309,6 +323,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 color = Color(1, 0, 0, 0.14901961)
 
 [node name="Label" type="Label" parent="MainHud/VBoxContainer" unique_id=2110072190]

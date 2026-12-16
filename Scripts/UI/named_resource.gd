@@ -6,4 +6,4 @@ class_name NamedResource extends Resource
 var desc_header: String = ""
 
 func generate_description() -> String:
-	return "%s\n\n%s" % [desc_header, description]
+	return "%s\n%s\n\n%s" % [name, desc_header, description]
