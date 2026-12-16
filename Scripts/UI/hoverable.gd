@@ -19,7 +19,7 @@ func _gui_input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouseMotion:
 		var ev := event as InputEventMouseMotion
-		hover_tip_node.global_position = ev.global_position
+		hover_tip_node.global_position = ev.global_position + Vector2(12, 12)
 
 func _activate_hover_tooltip() -> void:
 	grab_focus()

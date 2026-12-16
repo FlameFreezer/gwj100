@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://nj6h6yitrdye" path="res://Scripts/UI/hover_tip.gd" id="1_ivolg"]
 
+[sub_resource type="Theme" id="Theme_t7te2"]
+Label/font_sizes/font_size = 24
+
 [node name="HoverTip" type="Label" unique_id=698355661]
 z_index = 100
 custom_maximum_size = Vector2(400, -1)
@@ -9,6 +12,7 @@ offset_right = 33.0
 offset_bottom = 45.0
 mouse_behavior_recursive = 1
 mouse_force_pass_scroll_events = false
+theme = SubResource("Theme_t7te2")
 text = "Hi"
 autowrap_mode = 3
 script = ExtResource("1_ivolg")
