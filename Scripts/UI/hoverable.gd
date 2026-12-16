@@ -2,9 +2,6 @@ extends Control
 
 @export var resource: NamedResource
 
-@onready var hover_name: StringName = resource.name
-@onready var hover_desc: StringName = resource.description
-
 static var hover_tip_scene: PackedScene = preload("res://Scenes/UI/hover_tip.tscn")
 var hover_tip_node: Label = null
 
@@ -27,7 +24,7 @@ func _gui_input(event: InputEvent) -> void:
 func _activate_hover_tooltip() -> void:
 	grab_focus()
 	hover_tip_node = hover_tip_scene.instantiate()
-	hover_tip_node.text = "%s\n\n%s" % [hover_name, hover_desc]
+	hover_tip_node.text = resource.generate_description()
 	add_child(hover_tip_node)
 
 func _deactivate_hover_tooltip() -> void:
