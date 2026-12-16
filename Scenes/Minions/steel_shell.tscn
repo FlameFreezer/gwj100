@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bbbgdjb2ie06o"]
+
+[ext_resource type="Script" uid="uid://df06dapf8c1ob" path="res://Scripts/Minions/steel_shell.gd" id="1_deces"]
+[ext_resource type="PackedScene" uid="uid://bvheeucr6m8s2" path="res://Scenes/UI/health_bar.tscn" id="2_57n18"]
+[ext_resource type="Texture2D" uid="uid://c37s4hc6ywjdv" path="res://icon.svg" id="3_2odxf"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7admd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_2odxf")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bijhe"]
+
+[node name="SteelShell" type="CharacterBody3D" unique_id=856123881 node_paths=PackedStringArray("nav_agent", "healthbar")]
+collision_layer = 30
+collision_mask = 0
+input_ray_pickable = false
+script = ExtResource("1_deces")
+nav_agent = NodePath("NavigationAgent3D")
+healthbar = NodePath("HealthBar")
+
+[node name="HealthBar" parent="." unique_id=1737207348 instance=ExtResource("2_57n18")]
+transform = Transform3D(0.46512187, 0, 0, 0, 0.68740165, 0, 0, 0, 1, 0, 0.8371762, 0)
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=733483781]
+sorting_offset = 5.0
+sprite_frames = SubResource("SpriteFrames_7admd")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=2054712828]
+target_desired_distance = 2.0
+debug_enabled = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1940255322]
+shape = SubResource("BoxShape3D_bijhe")
+
+[connection signal="target_reached" from="NavigationAgent3D" to="." method="_on_navigation_agent_3d_target_reached"]

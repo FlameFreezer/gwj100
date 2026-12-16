@@ -3,21 +3,33 @@ extends Node3D
 enum Targeting {ROBOTS, CYBORGS}
 static var targetings: Dictionary[Targeting, Callable] = {
 	Targeting.ROBOTS: func(a: Minion, b: Minion) -> bool:
+		if a is SteelShell or b is SteelShell:
+			return _steel_shell_check(a, b)
+		
 		if a is Robot and b is not Robot:
 			return true
-		elif a is not Robot and b is Robot:
+		if a is not Robot and b is Robot:
 			return false
-		else:
-			return a.hittable.health < b.hittable.health,
+		return a.hittable.health < b.hittable.health,
 	
 	Targeting.CYBORGS: func(a: Minion, b: Minion) -> bool:
+		if a is SteelShell or b is SteelShell:
+			return _steel_shell_check(a, b)
+		
 		if a is Cyborg and b is not Cyborg:
 			return true
-		elif a is Cyborg and b is not Cyborg:
+		if a is Cyborg and b is not Cyborg:
 			return false
-		else:
-			return a.hittable.health < b.hittable.health,
+		return a.hittable.health < b.hittable.health,
 }
+
+static func _steel_shell_check(a: Minion, b: Minion) -> bool:
+	if b is not SteelShell:
+		return true
+	if a is not SteelShell:
+		return false
+	else:
+		return a.hittable.health < b.hittable.health
 
 @export var damage: float
 @export var attack_cooldown: float

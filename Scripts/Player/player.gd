@@ -66,7 +66,7 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_pressed():
 		var ev := event as InputEventMouseButton
 		if ev.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-			selected_minion = min(selected_minion + 1, Minion.Type.CYBORG)
+			selected_minion = min(selected_minion + 1, Minion.Type.STEEL_SHELL)
 		elif ev.button_index == MOUSE_BUTTON_WHEEL_UP:
 			selected_minion = max(selected_minion - 1, Minion.Type.ROBOT)
 

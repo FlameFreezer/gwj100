@@ -8,6 +8,7 @@ static var type_to_data: Dictionary[Type, MinionData] = {
 	Type.BASE: load("res://Assets/Resources/Minions/base_minion.res"),
 	Type.ROBOT: load("res://Assets/Resources/Minions/robot.res"),
 	Type.CYBORG: load("res://Assets/Resources/Minions/cyborg.res"),
+	Type.STEEL_SHELL: load("res://Assets/Resources/Minions/steel_shell.res")
 }
 
 var base_speed: float
