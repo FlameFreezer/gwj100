@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://4j8pr8nl1loc"]
 
-[ext_resource type="Script" uid="uid://yfkc13oorpwn" path="res://Scripts/Minions/minion.gd" id="1_fh06a"]
+[ext_resource type="Script" uid="uid://dxjb3ffwkgwnn" path="res://Scripts/Minions/cyborg.gd" id="1_fh06a"]
 [ext_resource type="Script" uid="uid://dq7gjj36qui5p" path="res://Scripts/Tower Defense/hittable.gd" id="2_sh3mc"]
 [ext_resource type="PackedScene" uid="uid://bvheeucr6m8s2" path="res://Scenes/UI/health_bar.tscn" id="3_6705a"]
 [ext_resource type="Texture2D" uid="uid://c37s4hc6ywjdv" path="res://icon.svg" id="4_yqc3x"]
@@ -24,14 +24,16 @@ animations = [{
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bijhe"]
 
-[node name="Robot" type="CharacterBody3D" unique_id=856123881]
+[node name="Cyborg" type="CharacterBody3D" unique_id=856123881 node_paths=PackedStringArray("nav_agent", "healthbar")]
 collision_layer = 30
 collision_mask = 0
 input_ray_pickable = false
 script = ExtResource("1_fh06a")
 base_speed = 5.0
-damage = 5.0
+damage = 10.0
 hittable = SubResource("Resource_bijhe")
+nav_agent = NodePath("NavigationAgent3D")
+healthbar = NodePath("HealthBar")
 
 [node name="HealthBar" parent="." unique_id=1737207348 instance=ExtResource("3_6705a")]
 transform = Transform3D(0.46512187, 0, 0, 0, 0.68740165, 0, 0, 0, 1, 0, 0.8371762, 0)

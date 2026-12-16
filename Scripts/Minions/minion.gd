@@ -13,18 +13,16 @@ static var type_to_data: Dictionary[Type, MinionData] = {
 @export var base_speed: float
 @export var damage: float
 @export var hittable: Hittable
+@export var nav_agent: NavigationAgent3D
+@export var healthbar: HealthBar3D
 
-@onready var nav_agent: NavigationAgent3D = $NavigationAgent3D
-@onready var healthbar: HealthBar3D = $HealthBar
 @onready var speed: float = base_speed
 var goal_node: Area3D
-var type: Type
 
 static func create(in_goal_node: Area3D, in_type: Minion.Type) -> Minion:
 	var data: MinionData = type_to_data[in_type]
 	var minion: Minion = data.scene.instantiate()
 	minion.goal_node = in_goal_node
-	minion.type = in_type
 	return minion
 
 func attack(target: Hittable) -> void:

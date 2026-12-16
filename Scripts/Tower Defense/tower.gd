@@ -3,17 +3,17 @@ extends Node3D
 enum Targeting {ROBOTS, CYBORGS}
 static var targetings: Dictionary[Targeting, Callable] = {
 	Targeting.ROBOTS: func(a: Minion, b: Minion) -> bool:
-		if a.type == Minion.Type.ROBOT and b.type != Minion.Type.ROBOT:
+		if a is Robot and b is not Robot:
 			return true
-		elif a.type != Minion.Type.ROBOT and b.type == Minion.Type.ROBOT:
+		elif a is not Robot and b is Robot:
 			return false
 		else:
 			return a.hittable.health < b.hittable.health,
 	
 	Targeting.CYBORGS: func(a: Minion, b: Minion) -> bool:
-		if a.type == Minion.Type.CYBORG and b.type != Minion.Type.CYBORG:
+		if a is Cyborg and b is not Cyborg:
 			return true
-		elif a.type != Minion.Type.CYBORG and b.type == Minion.Type.CYBORG:
+		elif a is Cyborg and b is not Cyborg:
 			return false
 		else:
 			return a.hittable.health < b.hittable.health,

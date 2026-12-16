@@ -24,13 +24,15 @@ animations = [{
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bijhe"]
 
-[node name="TestMinion" type="CharacterBody3D" unique_id=856123881]
+[node name="TestMinion" type="CharacterBody3D" unique_id=856123881 node_paths=PackedStringArray("nav_agent", "healthbar")]
 collision_layer = 30
 collision_mask = 0
 script = ExtResource("1_f28ow")
 base_speed = 5.0
 damage = 5.0
 hittable = SubResource("Resource_bijhe")
+nav_agent = NodePath("NavigationAgent3D")
+healthbar = NodePath("HealthBar")
 
 [node name="HealthBar" parent="." unique_id=1737207348 instance=ExtResource("2_bijhe")]
 transform = Transform3D(0.46512187, 0, 0, 0, 0.68740165, 0, 0, 0, 1, 0, 0.8371762, 0)
