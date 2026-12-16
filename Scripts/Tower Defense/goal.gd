@@ -5,7 +5,7 @@ class_name Goal extends Area3D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	healthbar.max_health = hittable.health
+	healthbar.max_health = hittable.base_health
 	healthbar.health = hittable.health
 	hittable.on_health_changed.connect(func(value: float):
 		healthbar.health = value

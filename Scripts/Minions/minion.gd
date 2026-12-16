@@ -10,11 +10,11 @@ static var type_to_data: Dictionary[Type, MinionData] = {
 	Type.CYBORG: load("res://Assets/Resources/Minions/cyborg.res"),
 }
 
-@export var base_speed: float
-@export var damage: float
-@export var hittable: Hittable
-@export var nav_agent: NavigationAgent3D
-@export var healthbar: HealthBar3D
+var base_speed: float
+var damage: float
+var hittable: Hittable
+var nav_agent: NavigationAgent3D
+var healthbar: HealthBar3D
 
 @onready var speed: float = base_speed
 var goal_node: Area3D
@@ -22,7 +22,10 @@ var goal_node: Area3D
 static func create(in_goal_node: Area3D, in_type: Minion.Type) -> Minion:
 	var data: MinionData = type_to_data[in_type]
 	var minion: Minion = data.scene.instantiate()
+	minion.hittable = Hittable.create(data.health, data.defense)
 	minion.goal_node = in_goal_node
+	minion.damage = data.damage
+	minion.base_speed = data.speed
 	return minion
 
 func attack(target: Hittable) -> void:

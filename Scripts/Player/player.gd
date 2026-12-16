@@ -117,7 +117,7 @@ func _on_ability_range_body_entered(body: Node3D) -> void:
 	match active_ability:
 		Abilities.FORTIFY:
 			minion.speed = minion.base_speed * fortify_minion_speed_reduction
-			minion.hittable.defense = fortify_defense
+			minion.hittable.defense += fortify_defense
 		Abilities.RALLY:
 			minion.speed = minion.base_speed * rally_minion_speed_increase
 
