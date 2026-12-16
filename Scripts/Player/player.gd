@@ -2,6 +2,7 @@ extends CharacterBody3D
 
 signal money_changed(value: int)
 signal ability_time_changed(ability_index: int, value: float)
+signal selected_minion_changed(minion: Minion.Type)
 
 ## How fast the player moves
 @export var speed: float
@@ -35,10 +36,15 @@ var time_since_ability_start: float = 0.0:
 		time_since_ability_start = value
 		if active_ability != Abilities.NONE:
 			ability_time_changed.emit(active_ability, time_since_ability_start / abilities[active_ability].duration)
-var selected_minion: Minion.Type = Minion.Type.ROBOT
+var selected_minion: Minion.Type = Minion.Type.ROBOT:
+	set(value):
+		if value != selected_minion:
+			selected_minion_changed.emit(value)
+		selected_minion = value
 
 func _ready() -> void:
 	money_changed.emit(money)
+	selected_minion_changed.emit(selected_minion)
 	
 func activate_ability(ability: Abilities) -> void:
 	ability_range.monitoring = true

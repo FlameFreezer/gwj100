@@ -37,3 +37,11 @@ func _on_restart_button_up() -> void:
 
 func _on_spawner_minion_recharge_timer_changed(type: Minion.Type, value: float) -> void:
 	main_hud.minion_progress_bars[type].value = value
+
+
+func _on_player_selected_minion_changed(minion: Minion.Type) -> void:
+	for type: Minion.Type in main_hud.minion_selection_highlights:
+		if type == minion:
+			main_hud.minion_selection_highlights[type].visible = true
+		else:
+			main_hud.minion_selection_highlights[type].visible = false

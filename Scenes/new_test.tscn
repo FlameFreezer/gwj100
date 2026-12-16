@@ -36,7 +36,7 @@ script = ExtResource("9_028bh")
 [node name="UI" parent="." unique_id=1380609625 instance=ExtResource("1_a15y7")]
 
 [node name="Player" parent="." unique_id=1133985870 node_paths=PackedStringArray("spawner") instance=ExtResource("2_bxjhu")]
-money = 100
+money = 500
 spawner = NodePath("../Spawner")
 
 [node name="Camera3D" type="Camera3D" parent="Player" unique_id=1977171507]
@@ -121,5 +121,6 @@ attack_cooldown = 0.15
 [connection signal="ability_time_changed" from="Player" to="UI" method="update_ability_progress_bar"]
 [connection signal="money_changed" from="Player" to="GameState" method="_on_player_money_changed"]
 [connection signal="money_changed" from="Player" to="UI" method="update_money_display"]
+[connection signal="selected_minion_changed" from="Player" to="UI" method="_on_player_selected_minion_changed"]
 [connection signal="minion_recharge_timer_changed" from="Spawner" to="UI" method="_on_spawner_minion_recharge_timer_changed"]
 [connection signal="minion_spawned" from="Spawner" to="GameState" method="_on_spawner_minion_spawned"]

@@ -19,7 +19,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_ahcct")
 
-[node name="MainHud" type="VBoxContainer" parent="." unique_id=1647971189 node_paths=PackedStringArray("money_display", "ability_progress_bars", "minion_progress_bars")]
+[node name="MainHud" type="VBoxContainer" parent="." unique_id=1647971189 node_paths=PackedStringArray("money_display", "ability_progress_bars", "minion_progress_bars", "minion_selection_highlights")]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -30,6 +30,10 @@ minion_progress_bars = {
 0: NodePath("MinionsContainer/Robot/ProgressBar"),
 1: NodePath("MinionsContainer/Robot/ProgressBar"),
 2: NodePath("MinionsContainer/Cyborg/ProgressBar")
+}
+minion_selection_highlights = {
+1: NodePath("MinionsContainer/Robot/ColorRect"),
+2: NodePath("MinionsContainer/Cyborg/ColorRect")
 }
 
 [node name="TopBar" type="HBoxContainer" parent="MainHud" unique_id=525284200]
@@ -150,6 +154,16 @@ grow_horizontal = 2
 text = "Robot"
 horizontal_alignment = 1
 
+[node name="ColorRect" type="ColorRect" parent="MainHud/MinionsContainer/Robot" unique_id=1587368364]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0, 0, 0.14901961)
+
 [node name="Cyborg" type="TextureRect" parent="MainHud/MinionsContainer" unique_id=1019560723]
 layout_mode = 2
 size_flags_horizontal = 0
@@ -181,6 +195,16 @@ grow_horizontal = 2
 text = "Cyborg"
 horizontal_alignment = 1
 
+[node name="ColorRect" type="ColorRect" parent="MainHud/MinionsContainer/Cyborg" unique_id=2144366770]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0, 0, 0.14901961)
+
 [node name="ControlsDisplay" type="Label" parent="MainHud" unique_id=121355976]
 layout_mode = 2
 text = "Controls:
@@ -189,7 +213,8 @@ text = "Controls:
      Select New Spawnpoint: Left Click
      Fortify: 1
      Rally: 2
-     Reset: Escape"
+     Reset: Escape
+     Cycle Selected Minion: Mouse Wheel"
 
 [node name="Game End" type="VBoxContainer" parent="." unique_id=936871478]
 visible = false
