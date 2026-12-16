@@ -14,7 +14,7 @@ signal selected_minion_changed(minion: Minion.Type)
 		money_changed.emit(value)
 @export var spawner: Spawner
 @export_category("Abilities")
-@export var abilities: Array[Ability]
+@export var abilities: Dictionary[Abilities, Ability]
 @export var fortify_heal_rate: float
 @export var fortify_minion_speed_reduction: float
 @export var fortify_defense: float

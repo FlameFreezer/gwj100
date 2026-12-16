@@ -5,24 +5,14 @@
 [ext_resource type="Texture2D" uid="uid://cg2y725alvds6" path="res://Assets/Sprites/Player/tmp/skate_S0002.png" id="2_3smsa"]
 [ext_resource type="Script" uid="uid://c0rljsscxb153" path="res://Scripts/Player/ability.gd" id="2_f1ek2"]
 [ext_resource type="Texture2D" uid="uid://c3b51l61k4om2" path="res://Assets/Sprites/Player/tmp/skate_S0003.png" id="3_8erm5"]
+[ext_resource type="Resource" uid="uid://dfyoq2l4y2x8v" path="res://Assets/Resources/Abilities/fortify.res" id="3_ukyrk"]
+[ext_resource type="Resource" uid="uid://bdeno8kprkhns" path="res://Assets/Resources/Abilities/rally.res" id="4_7dp3o"]
 [ext_resource type="Texture2D" uid="uid://btfyxrn8n3u4y" path="res://Assets/Sprites/Player/tmp/skate_S0004.png" id="4_f1ek2"]
 [ext_resource type="Texture2D" uid="uid://v808hkfg6dd1" path="res://Assets/Sprites/Player/tmp/skate_S0005.png" id="5_tx1dd"]
 [ext_resource type="Texture2D" uid="uid://dhn5fpdpisa8g" path="res://Assets/Sprites/Player/tmp/skate_S0006.png" id="6_gymyn"]
 [ext_resource type="PackedScene" uid="uid://lfg72aopmcjs" path="res://Scenes/UI/shadow.tscn" id="8_8erm5"]
 [ext_resource type="Texture2D" uid="uid://6cuwyvb1nw7" path="res://Assets/Sprites/Player/tmp/Tsar Sketch.png" id="9_tx1dd"]
 [ext_resource type="Texture2D" uid="uid://bf0rpxva4ca8i" path="res://Assets/Sprites/Player/tmp/Tsar_-_Base_Color.png" id="10_gymyn"]
-
-[sub_resource type="Resource" id="Resource_8erm5"]
-script = ExtResource("2_f1ek2")
-duration = 2.0
-cost = 3
-metadata/_custom_type_script = "uid://c0rljsscxb153"
-
-[sub_resource type="Resource" id="Resource_f1ek2"]
-script = ExtResource("2_f1ek2")
-duration = 3.0
-cost = 5
-metadata/_custom_type_script = "uid://c0rljsscxb153"
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pu2lt"]
 size = Vector3(2.53, 4.635869, 1.355)
@@ -78,7 +68,10 @@ motion_mode = 1
 script = ExtResource("1_3smsa")
 speed = 25.0
 horizontal_speed_dampening_factor = 0.65
-abilities = Array[ExtResource("2_f1ek2")]([null, SubResource("Resource_8erm5"), SubResource("Resource_f1ek2")])
+abilities = Dictionary[int, ExtResource("2_f1ek2")]({
+1: ExtResource("3_ukyrk"),
+2: ExtResource("4_7dp3o")
+})
 fortify_heal_rate = 0.5
 fortify_minion_speed_reduction = 0.5
 fortify_defense = 0.5
