@@ -85,7 +85,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0039699078, 0)
 shape = SubResource("BoxShape3D_pu2lt")
 
 [node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1773661068]
-transform = Transform3D(0.45923436, 0, 0, 0, 0.45923436, 0, 0, 0, 1, 0, 0, 0)
 sprite_frames = SubResource("SpriteFrames_ukyrk")
 animation = &"new_animation_1"
 autoplay = "new_animation_1"

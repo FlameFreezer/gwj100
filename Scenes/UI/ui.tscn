@@ -12,6 +12,7 @@
 [ext_resource type="Theme" uid="uid://b6cf0csgdpyj3" path="res://Assets/Resources/end_screen.tres" id="8_jfwrg"]
 [ext_resource type="Texture2D" uid="uid://cwe3k080r50wj" path="res://Assets/Sprites/UI/Money Icon.png" id="9_s3gqk"]
 [ext_resource type="Resource" uid="uid://bdeno8kprkhns" path="res://Assets/Resources/Abilities/rally.res" id="10_vy225"]
+[ext_resource type="Texture2D" uid="uid://bnrjbxh7x3cdf" path="res://Assets/Sprites/UI/Robot UI Icon.png" id="11_56q1t"]
 [ext_resource type="Resource" uid="uid://bymbjw6smk0xm" path="res://Assets/Resources/Minions/robot.res" id="12_fy0us"]
 [ext_resource type="Resource" uid="uid://cedaap5qa1run" path="res://Assets/Resources/Minions/cyborg.res" id="13_h6tq4"]
 [ext_resource type="Resource" uid="uid://dpphp83onnbhv" path="res://Assets/Resources/Minions/steel_shell.res" id="14_t7te2"]
@@ -234,7 +235,7 @@ custom_maximum_size = Vector2(75, 76)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
-texture = ExtResource("2_de23q")
+texture = ExtResource("11_56q1t")
 script = ExtResource("6_s3gqk")
 resource = ExtResource("12_fy0us")
 

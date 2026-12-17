@@ -43,9 +43,9 @@ fortify_heal_amount = 0.05
 rally_minion_speed_increase = 1.5
 
 [node name="Camera3D" type="Camera3D" parent="Player" unique_id=1977171507]
-transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 1.2571144, 31.66367, 54.565437)
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 31.664, 54.565)
 projection = 1
-size = 31.0
+size = 50.469
 near = 0.001
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1896748228]
