@@ -4,12 +4,12 @@
 [ext_resource type="Script" uid="uid://d3gfnaux2mrii" path="res://Scripts/UI/main_hud.gd" id="2_1c2ca"]
 [ext_resource type="Texture2D" uid="uid://c37s4hc6ywjdv" path="res://icon.svg" id="2_de23q"]
 [ext_resource type="Theme" uid="uid://dtf4jpvoedlqq" path="res://Assets/Resources/ability_progress_bars.tres" id="3_c7mb3"]
+[ext_resource type="Texture2D" uid="uid://d13uqc4l34nnl" path="res://Assets/Sprites/UI/UI_Frame_2.png" id="3_t7te2"]
 [ext_resource type="Texture2D" uid="uid://d0t0cecp2ql3a" path="res://Assets/Sprites/UI/Fortify Ability Icon.png" id="4_jfwrg"]
 [ext_resource type="Texture2D" uid="uid://1tqhoyce6yev" path="res://Assets/Sprites/UI/Rally Ability Icon.png" id="6_mbl0m"]
 [ext_resource type="Script" uid="uid://bygbplk60iyj1" path="res://Scripts/UI/hoverable.gd" id="6_s3gqk"]
 [ext_resource type="Resource" uid="uid://dfyoq2l4y2x8v" path="res://Assets/Resources/Abilities/fortify.res" id="7_pmm6b"]
 [ext_resource type="Theme" uid="uid://b6cf0csgdpyj3" path="res://Assets/Resources/end_screen.tres" id="8_jfwrg"]
-[ext_resource type="Texture2D" uid="uid://dayjrbxnu0vsb" path="res://Assets/Sprites/UI/UI_Frame.png" id="8_mbl0m"]
 [ext_resource type="Texture2D" uid="uid://cwe3k080r50wj" path="res://Assets/Sprites/UI/Money Icon.png" id="9_s3gqk"]
 [ext_resource type="Resource" uid="uid://bdeno8kprkhns" path="res://Assets/Resources/Abilities/rally.res" id="10_vy225"]
 [ext_resource type="Resource" uid="uid://bymbjw6smk0xm" path="res://Assets/Resources/Minions/robot.res" id="12_fy0us"]
@@ -53,10 +53,10 @@ layout_mode = 2
 [node name="Money" type="NinePatchRect" parent="MainHud/TopBar" unique_id=670072288]
 custom_minimum_size = Vector2(200, 100)
 layout_mode = 2
-texture = ExtResource("8_mbl0m")
-patch_margin_left = 12
+texture = ExtResource("3_t7te2")
+patch_margin_left = 13
 patch_margin_top = 12
-patch_margin_right = 13
+patch_margin_right = 12
 patch_margin_bottom = 12
 axis_stretch_horizontal = 1
 axis_stretch_vertical = 1
@@ -66,9 +66,9 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 12.0
+offset_left = 13.0
 offset_top = 12.0
-offset_right = -13.0
+offset_right = -12.0
 offset_bottom = -12.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -88,7 +88,7 @@ vertical_alignment = 1
 [node name="FortifyAbility" type="NinePatchRect" parent="MainHud/TopBar" unique_id=1766822841]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
-texture = ExtResource("8_mbl0m")
+texture = ExtResource("3_t7te2")
 patch_margin_left = 12
 patch_margin_top = 12
 patch_margin_right = 13
@@ -103,9 +103,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -38.0
+offset_left = -37.0
 offset_top = -38.0
-offset_right = 37.0
+offset_right = 38.0
 offset_bottom = 38.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -147,7 +147,7 @@ vertical_alignment = 1
 [node name="RallyAbility" type="NinePatchRect" parent="MainHud/TopBar" unique_id=236660486]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
-texture = ExtResource("8_mbl0m")
+texture = ExtResource("3_t7te2")
 patch_margin_left = 13
 patch_margin_top = 12
 patch_margin_right = 14
@@ -162,9 +162,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -38.0
+offset_left = -37.0
 offset_top = -38.0
-offset_right = 37.0
+offset_right = 38.0
 offset_bottom = 38.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -209,7 +209,7 @@ custom_minimum_size = Vector2(0, 252)
 custom_maximum_size = Vector2(100, -1)
 layout_mode = 2
 mouse_behavior_recursive = 2
-texture = ExtResource("8_mbl0m")
+texture = ExtResource("3_t7te2")
 patch_margin_left = 12
 patch_margin_top = 12
 patch_margin_right = 13
@@ -224,8 +224,9 @@ anchor_left = 0.120000005
 anchor_top = 0.05
 anchor_right = 0.86800003
 anchor_bottom = 0.952
+offset_left = 1.0
 offset_top = -0.60000134
-offset_right = 0.19999695
+offset_right = 1.199997
 offset_bottom = 0.09599304
 
 [node name="Robot" type="TextureRect" parent="MainHud/VBoxContainer/NinePatchRect/VBoxContainer" unique_id=1490801471]
