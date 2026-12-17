@@ -8,6 +8,7 @@ var hover_tip_node: Label = null
 func _ready() -> void:
 	mouse_entered.connect(_activate_hover_tooltip)
 	mouse_exited.connect(_deactivate_hover_tooltip)
+	mouse_filter = Control.MOUSE_FILTER_PASS
 	mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_ENABLED
 
 func _process(_delta: float) -> void:
