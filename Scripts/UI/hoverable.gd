@@ -1,4 +1,4 @@
-extends Control
+class_name Hoverable extends Control
 
 @export var resource: NamedResource
 
