@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://20vsvrajy70r"]
+
+[ext_resource type="PackedScene" uid="uid://dfj7pehbees8t" path="res://Scenes/Tower Defense/tower.tscn" id="1_dlxv6"]
+
+[node name="Sniper" unique_id=1905881012 instance=ExtResource("1_dlxv6")]
+damage = 75.0
+attack_cooldown = 0.5
+targeting_type = 1
+targeting_range = 15.0
+
+[node name="Sprite3D" parent="." index="0" unique_id=1659887863]
+modulate = Color(0.9258277, 0.45669073, 0.23061985, 1)
+
+[node name="Shadow" parent="Range" parent_id_path=PackedInt32Array(196866755) index="0" unique_id=1973083431]
+transform = Transform3D(5.82, 0, 0, 0, -2.5702295e-07, 15, 0, -5.8799996, -6.556708e-07, 0, -0.9481485, 0)

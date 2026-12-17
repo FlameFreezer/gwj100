@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dihfokdxiibqv"]
+
+[ext_resource type="PackedScene" uid="uid://dfj7pehbees8t" path="res://Scenes/Tower Defense/tower.tscn" id="1_phum7"]
+
+[node name="MachineGunner" unique_id=1905881012 instance=ExtResource("1_phum7")]
+damage = 15.0
+attack_cooldown = 0.12
+targeting_range = 8.0
+
+[node name="Sprite3D" parent="." index="0" unique_id=1659887863]
+modulate = Color(0.7559021, 0.56952864, 0.08720123, 1)
+
+[node name="Shadow" parent="Range" parent_id_path=PackedInt32Array(196866755) index="0" unique_id=1973083431]
+transform = Transform3D(3.104, 0, 0, 0, -1.3707891e-07, 8, 0, -3.136, -3.496911e-07, 0, -0.9481485, 0)
