@@ -4,28 +4,27 @@ extends Node3D
 enum Targeting {ROBOTS, CYBORGS}
 static var targetings: Dictionary[Targeting, Callable] = {
 	Targeting.ROBOTS: func(a: Minion, b: Minion) -> bool:
-		if a is SteelShell or b is SteelShell:
+		if a.type == Minion.Type.STEEL_SHELL or b.type == Minion.Type.STEEL_SHELL:
 			return _steel_shell_check(a, b)
-		if not (a is Robot or b is Robot):
-			return a.get_remaining_path_distance() < b.get_remaining_path_distance()
-		if a is Robot and b is Robot:
-			return a.hittable.health < b.hittable.health
-		return a is Robot,
+		return _check_with_priority(a, b, Minion.Type.ROBOT),
 	
 	Targeting.CYBORGS: func(a: Minion, b: Minion) -> bool:
 		if a is SteelShell or b is SteelShell:
 			return _steel_shell_check(a, b)
-		if not (a is Cyborg or b is Cyborg):
-			return a.get_remaining_path_distance() < b.get_remaining_path_distance()
-		if a is Cyborg and b is Cyborg:
-			return a.hittable.health < b.hittable.health
-		return a is Cyborg,
+		return _check_with_priority(a, b, Minion.Type.CYBORG),
 }
 
+static func _check_with_priority(a: Minion, b: Minion, type: Minion.Type) -> bool:
+	if not (a.type == type or b.type == type):
+		return a.get_remaining_path_distance() < b.get_remaining_path_distance()
+	if a.type == type and b.type == type:
+		return a.hittable.health < b.hittable.health
+	return a.type == type
+
 static func _steel_shell_check(a: Minion, b: Minion) -> bool:
-	if b is not SteelShell:
+	if b.type != Minion.Type.STEEL_SHELL:
 		return true
-	if a is not SteelShell:
+	if a.type != Minion.Type.STEEL_SHELL:
 		return false
 	else:
 		return a.hittable.health < b.hittable.health

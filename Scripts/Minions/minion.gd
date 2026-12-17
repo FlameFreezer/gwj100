@@ -19,6 +19,7 @@ var hittable: Hittable
 
 @onready var speed: float = base_speed
 var goal_node: Area3D
+var type: Type
 
 static func create(in_goal_node: Area3D, in_type: Minion.Type) -> Minion:
 	var data: MinionData = type_to_data[in_type]
@@ -27,6 +28,7 @@ static func create(in_goal_node: Area3D, in_type: Minion.Type) -> Minion:
 	minion.goal_node = in_goal_node
 	minion.damage = data.damage
 	minion.base_speed = data.speed
+	minion.type = in_type
 	return minion
 
 func attack(target: Hittable) -> void:
