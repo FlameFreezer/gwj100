@@ -7,7 +7,7 @@ static var targetings: Dictionary[Targeting, Callable] = {
 		if a is SteelShell or b is SteelShell:
 			return _steel_shell_check(a, b)
 		if not (a is Robot or b is Robot):
-			return a.get_remaining_path_distance() > b.get_remaining_path_distance()
+			return a.get_remaining_path_distance() < b.get_remaining_path_distance()
 		if a is Robot and b is Robot:
 			return a.hittable.health < b.hittable.health
 		return a is Robot,
@@ -16,7 +16,7 @@ static var targetings: Dictionary[Targeting, Callable] = {
 		if a is SteelShell or b is SteelShell:
 			return _steel_shell_check(a, b)
 		if not (a is Cyborg or b is Cyborg):
-			return a.get_remaining_path_distance() > b.get_remaining_path_distance()
+			return a.get_remaining_path_distance() < b.get_remaining_path_distance()
 		if a is Cyborg and b is Cyborg:
 			return a.hittable.health < b.hittable.health
 		return a is Cyborg,
