@@ -70,3 +70,14 @@ func _physics_process(_delta: float) -> void:
 
 func _on_navigation_agent_3d_target_reached() -> void:
 	set_physics_process(false)
+	
+func get_remaining_path_distance() -> float:
+	var path_points := nav_agent.get_current_navigation_path()
+	var path_index := nav_agent.get_current_navigation_path_index()
+	var distance: float = 0.0
+	var d: Vector3 = path_points[path_index] - path_points[path_index-1]
+	var t: float = (global_position - path_points[path_index-1]).length() / d.length()
+	distance += (d * (1.0 - t)).length()
+	for i: int in range(path_index+1, path_points.size()):
+		distance += path_points[i-1].distance_to(path_points[i])
+	return distance

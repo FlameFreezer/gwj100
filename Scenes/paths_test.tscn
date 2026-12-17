@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://dm57eekqy4o5i" path="res://Scenes/Tower Defense/spawn_point.tscn" id="7_ekxuk"]
 [ext_resource type="PackedScene" uid="uid://1432m4kk7hjv" path="res://Scenes/Goals/goal.tscn" id="8_7s4q2"]
 [ext_resource type="PackedScene" uid="uid://20vsvrajy70r" path="res://Scenes/Tower Defense/sniper.tscn" id="9_qu5pi"]
+[ext_resource type="PackedScene" uid="uid://dfj7pehbees8t" path="res://Scenes/Tower Defense/tower.tscn" id="9_r6k03"]
 [ext_resource type="PackedScene" uid="uid://dihfokdxiibqv" path="res://Scenes/Tower Defense/machine_gunner.tscn" id="10_rn6hr"]
 
 [sub_resource type="Environment" id="Environment_rrvfx"]
@@ -99,12 +100,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.04178, -0.26651382, -5.173
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.862183, -0.67471814, 29.266872)
 
 [node name="Sniper" parent="." unique_id=1905881012 instance=ExtResource("9_qu5pi")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2405868, -1.0086684, -8.372065)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.78571, -1.0086684, -14.43792)
 damage = 100.0
 attack_cooldown = 1.0
 
 [node name="MachineGunner" parent="." unique_id=1380297009 instance=ExtResource("10_rn6hr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.54716, -1.0218334, -7.5894265)
+
+[node name="Tower" parent="." unique_id=890186046 instance=ExtResource("9_r6k03")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.844067, -0.90580225, 27.083282)
+damage = 30.0
+attack_cooldown = 0.5
+targeting_type = 1
 
 [connection signal="game_loss" from="GameState" to="UI" method="_on_game_state_game_loss"]
 [connection signal="game_win" from="GameState" to="UI" method="_on_game_state_game_win"]
