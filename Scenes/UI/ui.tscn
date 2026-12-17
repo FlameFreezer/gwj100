@@ -221,11 +221,12 @@ axis_stretch_vertical = 1
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.120000005
-anchor_top = 0.040000003
+anchor_top = 0.05
 anchor_right = 0.86800003
-anchor_bottom = 0.96000004
-offset_right = -34.800003
-offset_bottom = -236.0
+anchor_bottom = 0.952
+offset_top = -0.60000134
+offset_right = 0.19999695
+offset_bottom = 0.09599304
 
 [node name="Robot" type="TextureRect" parent="MainHud/VBoxContainer/NinePatchRect/VBoxContainer" unique_id=1490801471]
 custom_maximum_size = Vector2(75, 76)
