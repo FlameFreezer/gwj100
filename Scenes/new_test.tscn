@@ -121,10 +121,10 @@ attack_cooldown = 0.15
 
 [connection signal="game_loss" from="GameState" to="UI" method="_on_game_state_game_loss"]
 [connection signal="game_win" from="GameState" to="UI" method="_on_game_state_game_win"]
+[connection signal="minion_selected" from="UI" to="Player" method="_on_ui_minion_selected"]
 [connection signal="restart_requested" from="UI" to="GameState" method="_on_ui_restart_requested"]
 [connection signal="ability_time_changed" from="Player" to="UI" method="update_ability_progress_bar"]
 [connection signal="money_changed" from="Player" to="GameState" method="_on_player_money_changed"]
 [connection signal="money_changed" from="Player" to="UI" method="update_money_display"]
-[connection signal="selected_minion_changed" from="Player" to="UI" method="_on_player_selected_minion_changed"]
 [connection signal="minion_recharge_timer_changed" from="Spawner" to="UI" method="_on_spawner_minion_recharge_timer_changed"]
 [connection signal="minion_spawned" from="Spawner" to="GameState" method="_on_spawner_minion_spawned"]

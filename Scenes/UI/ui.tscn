@@ -248,6 +248,7 @@ size_flags_horizontal = 0
 size_flags_vertical = 0
 texture = ExtResource("11_56q1t")
 script = ExtResource("12_fevae")
+minion_type = 1
 initial_focus = true
 
 [node name="ProgressBar" type="ProgressBar" parent="MainHud/VBoxContainer/NinePatchRect/VBoxContainer/Robot" unique_id=273540785]
@@ -281,6 +282,7 @@ size_flags_horizontal = 0
 size_flags_vertical = 0
 texture = ExtResource("2_de23q")
 script = ExtResource("12_fevae")
+minion_type = 2
 
 [node name="ProgressBar" type="ProgressBar" parent="MainHud/VBoxContainer/NinePatchRect/VBoxContainer/Cyborg" unique_id=948949179]
 layout_mode = 1
@@ -312,6 +314,7 @@ size_flags_horizontal = 0
 size_flags_vertical = 0
 texture = ExtResource("2_de23q")
 script = ExtResource("12_fevae")
+minion_type = 3
 
 [node name="ProgressBar" type="ProgressBar" parent="MainHud/VBoxContainer/NinePatchRect/VBoxContainer/SteelShell" unique_id=2134737781]
 layout_mode = 1
@@ -366,4 +369,7 @@ horizontal_alignment = 1
 layout_mode = 2
 text = "Restart?"
 
+[connection signal="minion_selected" from="MainHud/VBoxContainer/NinePatchRect/VBoxContainer/Robot" to="." method="_on_minion_selected"]
+[connection signal="minion_selected" from="MainHud/VBoxContainer/NinePatchRect/VBoxContainer/Cyborg" to="." method="_on_minion_selected"]
+[connection signal="minion_selected" from="MainHud/VBoxContainer/NinePatchRect/VBoxContainer/SteelShell" to="." method="_on_minion_selected"]
 [connection signal="button_up" from="Game End/Button" to="." method="_on_restart_button_up"]

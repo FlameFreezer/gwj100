@@ -1,6 +1,7 @@
 extends Control
 
 signal restart_requested
+signal minion_selected(type: Minion.Type)
 
 @onready var main_hud: MainHud = $MainHud
 
@@ -46,3 +47,6 @@ func _on_player_selected_minion_changed(minion: Minion.Type) -> void:
 	#		main_hud.minion_selection_highlights[type].visible = true
 	#	else:
 	#		main_hud.minion_selection_highlights[type].visible = false
+
+func _on_minion_selected(type: Minion.Type) -> void:
+	minion_selected.emit(type)

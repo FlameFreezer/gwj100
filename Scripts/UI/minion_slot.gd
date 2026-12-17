@@ -11,6 +11,7 @@ func _ready() -> void:
 	focus_entered.connect(_on_focus_entered)
 	focus_exited.connect(_on_focus_exited)
 	
+	# Create highlight effect
 	highlight = ColorRect.new()
 	highlight.color = Color(1, 0, 0, 0.14)
 	highlight.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -24,8 +25,6 @@ func _ready() -> void:
 func _on_focus_entered() -> void:
 	minion_selected.emit(minion_type)
 	highlight.visible = true
-	print("Focus!")
 	
 func _on_focus_exited() -> void:
 	highlight.visible = false
-	print("Exit")

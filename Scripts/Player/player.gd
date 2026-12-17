@@ -2,7 +2,6 @@ extends CharacterBody3D
 
 signal money_changed(value: int)
 signal ability_time_changed(ability_index: int, value: float)
-signal selected_minion_changed(minion: Minion.Type)
 
 ## How fast the player moves
 @export var speed: float
@@ -36,17 +35,10 @@ var time_since_ability_start: float = 0.0:
 		time_since_ability_start = value
 		if active_ability != Abilities.NONE:
 			ability_time_changed.emit(active_ability, time_since_ability_start / abilities[active_ability].duration)
-var selected_minion_index: int = 0:
-	set(value):
-		value %= minion_types.size()
-		if value != selected_minion_index:
-			selected_minion_changed.emit(minion_types[value])
-		selected_minion_index = value
-const minion_types: Array[Minion.Type] = [Minion.Type.ROBOT, Minion.Type.CYBORG, Minion.Type.STEEL_SHELL]
+var selected_minion: Minion.Type
 
 func _ready() -> void:
 	money_changed.emit(money)
-	selected_minion_changed.emit(minion_types[selected_minion_index])
 	
 func activate_ability(ability: Abilities) -> void:
 	ability_range.monitoring = true
@@ -77,9 +69,9 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("reset"):
 		get_tree().reload_current_scene()
 	
-	if Input.is_action_pressed("spawn_minion") and spawner.minion_recharge_timers[minion_types[selected_minion_index]] == 0.0 and money >= Minion.type_to_data[minion_types[selected_minion_index]].cost:
-		spawner.spawn_minion(minion_types[selected_minion_index])
-		money -= Minion.type_to_data[minion_types[selected_minion_index]].cost
+	if Input.is_action_pressed("spawn_minion") and spawner.minion_recharge_timers[selected_minion] == 0.0 and money >= Minion.type_to_data[selected_minion].cost:
+		spawner.spawn_minion(selected_minion)
+		money -= Minion.type_to_data[selected_minion].cost
 	if active_ability == Abilities.NONE and Input.is_action_just_pressed("ability_fortify") and money > abilities[Abilities.FORTIFY].cost:
 		activate_ability(Abilities.FORTIFY)
 		time_since_fortify_heal = 0.0
@@ -139,3 +131,6 @@ func _on_ability_range_body_exited(body: Node3D) -> void:
 			minion.hittable.defense = minion.hittable.base_defense
 		Abilities.RALLY:
 			minion.speed = minion.base_speed
+
+func _on_ui_minion_selected(type: Minion.Type) -> void:
+	selected_minion = type
