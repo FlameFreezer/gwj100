@@ -65,12 +65,13 @@ func deactivate_ability() -> void:
 	shadow.modulate = shadow_base_color
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseButton and event.is_pressed():
-		var ev := event as InputEventMouseButton
-		if ev.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-			selected_minion_index += 1
-		elif ev.button_index == MOUSE_BUTTON_WHEEL_UP:
-			selected_minion_index -= 1
+	pass
+	#if event is InputEventMouseButton and event.is_pressed():
+	#	var ev := event as InputEventMouseButton
+	#	if ev.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+	#		selected_minion_index += 1
+	#	elif ev.button_index == MOUSE_BUTTON_WHEEL_UP:
+	#		selected_minion_index -= 1
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("reset"):
