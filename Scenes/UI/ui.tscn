@@ -30,7 +30,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_ahcct")
 
-[node name="MainHud" type="VBoxContainer" parent="." unique_id=1647971189 node_paths=PackedStringArray("money_display", "ability_progress_bars", "minion_progress_bars", "minion_selection_highlights")]
+[node name="MainHud" type="VBoxContainer" parent="." unique_id=1647971189 node_paths=PackedStringArray("money_display", "ability_progress_bars", "minion_progress_bars")]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -42,11 +42,6 @@ minion_progress_bars = {
 1: NodePath("VBoxContainer/NinePatchRect/VBoxContainer/Robot/ProgressBar"),
 2: NodePath("VBoxContainer/NinePatchRect/VBoxContainer/Cyborg/ProgressBar"),
 3: NodePath("VBoxContainer/NinePatchRect/VBoxContainer/SteelShell/ProgressBar")
-}
-minion_selection_highlights = {
-1: NodePath("VBoxContainer/NinePatchRect/VBoxContainer/Robot/ColorRect"),
-2: NodePath("VBoxContainer/NinePatchRect/VBoxContainer/Cyborg/ColorRect"),
-3: NodePath("VBoxContainer/NinePatchRect/VBoxContainer/SteelShell/ColorRect")
 }
 
 [node name="TopBar" type="HBoxContainer" parent="MainHud" unique_id=1438994388]
@@ -253,6 +248,7 @@ size_flags_horizontal = 0
 size_flags_vertical = 0
 texture = ExtResource("11_56q1t")
 script = ExtResource("12_fevae")
+initial_focus = true
 
 [node name="ProgressBar" type="ProgressBar" parent="MainHud/VBoxContainer/NinePatchRect/VBoxContainer/Robot" unique_id=273540785]
 layout_mode = 1
@@ -265,16 +261,6 @@ theme = ExtResource("3_c7mb3")
 max_value = 1.0
 fill_mode = 3
 show_percentage = false
-
-[node name="ColorRect" type="ColorRect" parent="MainHud/VBoxContainer/NinePatchRect/VBoxContainer/Robot" unique_id=1587368364]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 0, 0, 0.14901961)
 
 [node name="Hoverable" type="Control" parent="MainHud/VBoxContainer/NinePatchRect/VBoxContainer/Robot" unique_id=2086351083]
 layout_mode = 1
@@ -308,16 +294,6 @@ max_value = 1.0
 fill_mode = 3
 show_percentage = false
 
-[node name="ColorRect" type="ColorRect" parent="MainHud/VBoxContainer/NinePatchRect/VBoxContainer/Cyborg" unique_id=2144366770]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 0, 0, 0.14901961)
-
 [node name="Hoverable" type="Control" parent="MainHud/VBoxContainer/NinePatchRect/VBoxContainer/Cyborg" unique_id=292709615]
 layout_mode = 1
 anchors_preset = 15
@@ -348,16 +324,6 @@ theme = ExtResource("3_c7mb3")
 max_value = 1.0
 fill_mode = 3
 show_percentage = false
-
-[node name="ColorRect" type="ColorRect" parent="MainHud/VBoxContainer/NinePatchRect/VBoxContainer/SteelShell" unique_id=1112271424]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(1, 0, 0, 0.14901961)
 
 [node name="Hoverable" type="Control" parent="MainHud/VBoxContainer/NinePatchRect/VBoxContainer/SteelShell" unique_id=932280048]
 layout_mode = 1
@@ -400,5 +366,4 @@ horizontal_alignment = 1
 layout_mode = 2
 text = "Restart?"
 
-[connection signal="focus_entered" from="MainHud/VBoxContainer/NinePatchRect/VBoxContainer/Robot" to="MainHud/VBoxContainer/NinePatchRect/VBoxContainer/Robot" method="_on_focus_entered"]
 [connection signal="button_up" from="Game End/Button" to="." method="_on_restart_button_up"]
