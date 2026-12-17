@@ -39,6 +39,7 @@ script = ExtResource("9_028bh")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.060329, 0, 0)
 money = 300
 spawner = NodePath("../Spawner")
+fortify_heal_amount = 0.05
 rally_minion_speed_increase = 1.5
 
 [node name="Camera3D" type="Camera3D" parent="Player" unique_id=1977171507]

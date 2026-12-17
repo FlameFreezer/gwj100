@@ -96,7 +96,7 @@ func handle_ability(delta: float) -> void:
 			# Countdown to heal
 			if time_since_fortify_heal >= fortify_heal_rate:
 				minions_in_ability_range.keys().map(func (minion: Minion):
-					minion.hittable.add_health(fortify_heal_amount)
+					minion.hittable.add_health(min(fortify_heal_amount * minion.hittable.base_health, 5))
 				)
 				time_since_fortify_heal -= fortify_heal_rate
 			# Countdown to ability end
