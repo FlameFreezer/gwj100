@@ -31,8 +31,18 @@ static func create(in_goal_node: Area3D, in_type: Minion.Type) -> Minion:
 
 func attack(target: Hittable) -> void:
 	await get_tree().create_timer(0.5).timeout
-	target.add_health(-damage)
+	target.add_health(-get_adjusted_damage())
 	hittable.set_health(0.0)
+
+func get_adjusted_damage() -> float:
+	# Base curves effect of health percent on output damage
+	# Higher base <=> higher minimum damage
+	# Base == 2 <=> minimum damage == 0
+	const BASE: float = 2.3
+	# Overheal shouldn't provide damage bonus
+	var health_percent: float = abs(min(hittable.health, hittable.base_health) / hittable.base_health)
+	# BASE - 1.0 <=> f(1) == 1
+	return damage * log(health_percent + BASE - 1.0) / log(BASE)
 	
 func on_death() -> void:
 	on_minion_death.emit(self)

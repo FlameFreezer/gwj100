@@ -6,12 +6,12 @@ signal on_health_changed(float)
 	set(value):
 		base_defense = value
 		defense = value
-var defense: float
-@export var base_health: float:
+var defense: float = 1.0
+@export var base_health: float = 1.0:
 	set(value):
 		base_health = value
 		health = value
-var health: float
+var health: float = 1.0
 
 static func create(in_health: float, in_defense: float) -> Hittable:
 	var res := Hittable.new()
