@@ -1,3 +1,4 @@
+@tool
 extends Node3D
 
 enum Targeting {ROBOTS, CYBORGS}
@@ -34,23 +35,30 @@ static func _steel_shell_check(a: Minion, b: Minion) -> bool:
 @export var damage: float
 @export var attack_cooldown: float
 @export var targeting_type: Targeting
+@export var targeting_range: float:
+	set(value):
+		targeting_range = value
+		if range_area:
+			range_area.radius = targeting_range
 @onready var time_since_last_attack: float = attack_cooldown
+@onready var range_area: TargetingRange = $Range
 var bodies_in_range: Dictionary[Minion, Object]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass
+	range_area.radius = targeting_range
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if time_since_last_attack < attack_cooldown:
-		time_since_last_attack += delta
-	elif bodies_in_range.size() > 0:
-		var keys: Array[Minion] = bodies_in_range.keys()
-		keys.sort_custom(targetings[targeting_type])
-		var target: Minion = keys.front()
-		target.hittable.add_health(-damage)
-		time_since_last_attack = 0.0
+	if not Engine.is_editor_hint():
+		if time_since_last_attack < attack_cooldown:
+			time_since_last_attack += delta
+		elif bodies_in_range.size() > 0:
+			var keys: Array[Minion] = bodies_in_range.keys()
+			keys.sort_custom(targetings[targeting_type])
+			var target: Minion = keys.front()
+			target.hittable.add_health(-damage)
+			time_since_last_attack = 0.0
 
 func _on_range_body_entered(body: Node3D) -> void:
 	assert(body is Minion)

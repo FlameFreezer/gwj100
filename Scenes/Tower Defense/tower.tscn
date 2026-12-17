@@ -3,14 +3,17 @@
 [ext_resource type="Script" uid="uid://2d25t0iktq0t" path="res://Scripts/Tower Defense/tower.gd" id="1_q54jp"]
 [ext_resource type="Texture2D" uid="uid://c37s4hc6ywjdv" path="res://icon.svg" id="2_bvln4"]
 [ext_resource type="PackedScene" uid="uid://lfg72aopmcjs" path="res://Scenes/UI/shadow.tscn" id="3_bvln4"]
+[ext_resource type="Script" uid="uid://d7cqujwmymcn" path="res://Scripts/Tools/targeting_range.gd" id="3_xw25e"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_ox3xl"]
-radius = 6.313
+resource_local_to_scene = true
+radius = 10.0
 
 [node name="Tower" type="Node3D" unique_id=1905881012]
 script = ExtResource("1_q54jp")
 damage = 5.0
 attack_cooldown = 0.25
+targeting_range = 10.0
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=1659887863]
 transform = Transform3D(2.9777696, 0, 0, 0, 9.570604, 0, 0, 0, 1, 0, 5.1857266, 0)
@@ -19,9 +22,10 @@ texture = ExtResource("2_bvln4")
 [node name="Range" type="Area3D" parent="." unique_id=196866755]
 collision_layer = 8
 collision_mask = 8
+script = ExtResource("3_xw25e")
 
 [node name="Shadow" parent="Range" unique_id=1973083431 instance=ExtResource("3_bvln4")]
-transform = Transform3D(2.457531, 0, 0, 0, -1.07324276e-07, 1, 0, -2.4552934, -4.371139e-08, 0, -0.9481485, 0)
+transform = Transform3D(3.88, 0, 0, 0, -1.7134863e-07, 10, 0, -3.9199998, -4.371139e-07, 0, -0.9481485, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Range" unique_id=819908134]
 shape = SubResource("CylinderShape3D_ox3xl")

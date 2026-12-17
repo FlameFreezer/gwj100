@@ -30,17 +30,18 @@ func _on_focus_exited() -> void:
 	highlight.visible = false
 	
 
-static func push_input_event(action_name: StringName) -> void:
+static func _push_input_event(action_name: StringName) -> void:
 	var action := InputEventAction.new()
 	action.action = action_name
 	action.pressed = true
 	Input.parse_input_event(action)
+
 func _input(event: InputEvent) -> void:
 	if not has_focus():
 		return
 	if event is InputEventMouseButton and event.is_pressed():
 		var ev := event as InputEventMouseButton
 		if ev.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-			push_input_event("ui_focus_next")
+			_push_input_event("ui_focus_next")
 		elif ev.button_index == MOUSE_BUTTON_WHEEL_UP:
-			push_input_event("ui_focus_prev")
+			_push_input_event("ui_focus_prev")
