@@ -10,3 +10,6 @@ func _update_display(won_level: bool, leftover_money: int = 0) -> void:
 	else:
 		display_text.text = "Defeat"
 	visible = true
+
+func _on_restart_button_down() -> void:
+	get_tree().reload_current_scene()

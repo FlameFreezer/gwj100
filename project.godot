@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="gwj100"
-run/main_scene="uid://dmrgy1ug8kp6s"
+run/main_scene="uid://dgjg4ikqoa12x"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+GameState="*uid://caigiip5iy4st"
 
 [display]
 

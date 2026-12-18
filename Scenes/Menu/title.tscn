@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dgjg4ikqoa12x"]
 
-[ext_resource type="Script" uid="uid://ck7xdhfyo380w" path="res://Scripts/Game/scene_root.gd" id="1_l5vob"]
+[ext_resource type="Script" uid="uid://p4bxckamtewh" path="res://Scripts/Game/title.gd" id="1_4vib4"]
 [ext_resource type="Script" uid="uid://dutdrm02ql88h" path="res://Scripts/UI/scene_change_button.gd" id="2_7suwv"]
 [ext_resource type="PackedScene" uid="uid://d0pagwaunlkmd" path="res://Scenes/Levels/paths_test.tscn" id="3_4vib4"]
 
@@ -11,7 +11,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_l5vob")
+script = ExtResource("1_4vib4")
+level_one = ExtResource("3_4vib4")
 
 [node name="Label" type="Label" parent="." unique_id=2053571329]
 layout_mode = 1
@@ -38,5 +39,4 @@ text = "Start Level One"
 script = ExtResource("2_7suwv")
 scene = ExtResource("3_4vib4")
 
-[connection signal="button_up" from="LevelOne" to="LevelOne" method="_on_button_up"]
-[connection signal="scene_change_requested" from="LevelOne" to="." method="_on_scene_change_requested"]
+[connection signal="button_down" from="LevelOne" to="." method="_on_level_one_button_down"]

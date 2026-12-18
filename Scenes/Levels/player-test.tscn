@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://cmutojmfx81wy" path="res://Scenes/Player/player.tscn" id="1_1qsvv"]
 [ext_resource type="PackedScene" uid="uid://cc5jgdblteul1" path="res://Scenes/UI/ui.tscn" id="1_5qn5y"]
-[ext_resource type="Script" uid="uid://ck7xdhfyo380w" path="res://Scripts/Game/scene_root.gd" id="1_d8k6w"]
 [ext_resource type="ArrayMesh" uid="uid://da7somc3umfws" path="res://Assets/Meshes/gwj100_box_Cube.res" id="2_p3146"]
 [ext_resource type="ArrayMesh" uid="uid://baqq5wu0jjfuk" path="res://Assets/Meshes/path.res" id="3_rrvfx"]
 [ext_resource type="PackedScene" uid="uid://1432m4kk7hjv" path="res://Scenes/Goals/goal.tscn" id="4_35dlh"]
@@ -42,7 +41,6 @@ script = ExtResource("5_ox3xl")
 metadata/_custom_type_script = "uid://dq7gjj36qui5p"
 
 [node name="PlayerTest" type="Node3D" unique_id=1210759511]
-script = ExtResource("1_d8k6w")
 
 [node name="GameState" type="Node" parent="." unique_id=2112013515]
 script = ExtResource("10_x0lc2")

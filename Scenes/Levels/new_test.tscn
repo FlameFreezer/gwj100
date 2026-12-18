@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://ocs2c61ox8xi"]
 
 [ext_resource type="PackedScene" uid="uid://cc5jgdblteul1" path="res://Scenes/UI/ui.tscn" id="1_a15y7"]
-[ext_resource type="Script" uid="uid://ck7xdhfyo380w" path="res://Scripts/Game/scene_root.gd" id="1_q6lqq"]
 [ext_resource type="PackedScene" uid="uid://cmutojmfx81wy" path="res://Scenes/Player/player.tscn" id="2_bxjhu"]
 [ext_resource type="ArrayMesh" uid="uid://baqq5wu0jjfuk" path="res://Assets/Meshes/path.res" id="3_e4vjm"]
 [ext_resource type="ArrayMesh" uid="uid://da7somc3umfws" path="res://Assets/Meshes/gwj100_box_Cube.res" id="4_cgd51"]
@@ -31,7 +30,6 @@ item/0/mesh = ExtResource("4_cgd51")
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_35dlh"]
 
 [node name="NewTest" type="Node3D" unique_id=1210759511]
-script = ExtResource("1_q6lqq")
 
 [node name="LevelState" type="Node" parent="." unique_id=2112013515]
 script = ExtResource("9_028bh")

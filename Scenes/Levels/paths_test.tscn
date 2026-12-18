@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://d0pagwaunlkmd"]
 
-[ext_resource type="Script" uid="uid://ck7xdhfyo380w" path="res://Scripts/Game/scene_root.gd" id="1_cf57y"]
 [ext_resource type="Script" uid="uid://c03m1hg4qaojd" path="res://Scripts/Game/level_state.gd" id="1_myc1n"]
 [ext_resource type="PackedScene" uid="uid://cc5jgdblteul1" path="res://Scenes/UI/ui.tscn" id="2_cf57y"]
 [ext_resource type="PackedScene" uid="uid://cmutojmfx81wy" path="res://Scenes/Player/player.tscn" id="3_vnu3n"]
@@ -31,7 +30,6 @@ item/0/mesh = ExtResource("6_0lalb")
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_35dlh"]
 
 [node name="PathsTest" type="Node3D" unique_id=1210759511]
-script = ExtResource("1_cf57y")
 
 [node name="LevelState" type="Node" parent="." unique_id=2112013515]
 script = ExtResource("1_myc1n")
@@ -99,10 +97,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.704407, 0.357872, 7.339565
 
 [connection signal="game_over" from="LevelState" to="Level End" method="_update_display"]
 [connection signal="minion_selected" from="UI" to="Player" method="_on_ui_minion_selected"]
-[connection signal="restart_requested" from="UI" to="." method="_on_scene_reload_requested"]
 [connection signal="ability_time_changed" from="Player" to="UI" method="update_ability_progress_bar"]
 [connection signal="money_changed" from="Player" to="LevelState" method="_on_player_money_changed"]
 [connection signal="money_changed" from="Player" to="UI" method="update_money_display"]
-[connection signal="scene_reload_requested" from="Player" to="." method="_on_scene_reload_requested"]
 [connection signal="minion_recharge_timer_changed" from="Spawner" to="UI" method="_on_spawner_minion_recharge_timer_changed"]
 [connection signal="minion_spawned" from="Spawner" to="LevelState" method="_on_spawner_minion_spawned"]
