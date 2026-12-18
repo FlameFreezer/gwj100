@@ -10,9 +10,6 @@ func _ready() -> void:
 	mouse_exited.connect(_deactivate_hover_tooltip)
 	mouse_filter = Control.MOUSE_FILTER_PASS
 	mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_ENABLED
-
-func _process(_delta: float) -> void:
-	pass
 	
 func _gui_input(event: InputEvent) -> void:
 	if hover_tip_node == null:
