@@ -32,7 +32,7 @@ item/0/mesh = ExtResource("4_cgd51")
 [node name="NewTest" type="Node3D" unique_id=1210759511]
 script = ExtResource("1_q6lqq")
 
-[node name="GameState" type="Node" parent="." unique_id=2112013515]
+[node name="LevelState" type="Node" parent="." unique_id=2112013515]
 script = ExtResource("9_028bh")
 
 [node name="UI" parent="." unique_id=1380609625 instance=ExtResource("1_a15y7")]
@@ -121,12 +121,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.216125, -0.99600244, 31.43
 damage = 10.0
 attack_cooldown = 0.15
 
-[connection signal="game_loss" from="GameState" to="UI" method="_on_game_state_game_loss"]
-[connection signal="game_win" from="GameState" to="UI" method="_on_game_state_game_win"]
+[connection signal="game_loss" from="LevelState" to="UI" method="_on_game_state_game_loss"]
+[connection signal="game_win" from="LevelState" to="UI" method="_on_game_state_game_win"]
 [connection signal="minion_selected" from="UI" to="Player" method="_on_ui_minion_selected"]
-[connection signal="restart_requested" from="UI" to="GameState" method="_on_ui_restart_requested"]
+[connection signal="restart_requested" from="UI" to="." method="_on_scene_reload_requested"]
 [connection signal="ability_time_changed" from="Player" to="UI" method="update_ability_progress_bar"]
-[connection signal="money_changed" from="Player" to="GameState" method="_on_player_money_changed"]
+[connection signal="money_changed" from="Player" to="LevelState" method="_on_player_money_changed"]
 [connection signal="money_changed" from="Player" to="UI" method="update_money_display"]
 [connection signal="minion_recharge_timer_changed" from="Spawner" to="UI" method="_on_spawner_minion_recharge_timer_changed"]
-[connection signal="minion_spawned" from="Spawner" to="GameState" method="_on_spawner_minion_spawned"]
+[connection signal="minion_spawned" from="Spawner" to="LevelState" method="_on_spawner_minion_spawned"]
