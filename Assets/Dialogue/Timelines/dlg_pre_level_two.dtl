@@ -1,0 +1,13 @@
+ROYAL PALACE OF VECHNOSTOVO - 1 WEEK LATER.
+join char_Ruler center [animation="Fade In"]
+char_Ruler: Enter, Marshal.
+join char_Marshal leftmost [animation="Slide From Left"]
+char_Marshal: Tsar, I am pleased to report we have identified the location of the rebels' base.
+char_Marshal: They reside in the Nebesask district, on Sadovaya street.
+char_Ruler: We move at once. This time, we leave no survivors.
+char_Marshal: There is one more thing...
+char_Ruler: Make it quick.
+char_Marshal: The girl, her name is..."Irina Sokolova". The same Sokolova as-
+char_Ruler: Quiet.
+char_Ruler: ...
+char_Ruler: Today, my father shall have his vengence.

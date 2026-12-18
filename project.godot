@@ -28,7 +28,9 @@ directories/dch_directory={
 }
 directories/dtl_directory={
 "dlg_post_level_one": "res://Assets/Dialogue/Timelines/dlg_post_level_one.dtl",
-"dlg_pre_level_one": "res://Assets/Dialogue/Timelines/dlg_pre_level_one.dtl"
+"dlg_post_level_two": "res://Assets/Dialogue/Timelines/dlg_post_level_two.dtl",
+"dlg_pre_level_one": "res://Assets/Dialogue/Timelines/dlg_pre_level_one.dtl",
+"dlg_pre_level_two": "res://Assets/Dialogue/Timelines/dlg_pre_level_two.dtl"
 }
 layout/style_directory={
 "style_main": "res://Assets/Dialogue/Styles/style_main.tres"

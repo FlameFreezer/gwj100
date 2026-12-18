@@ -1,0 +1,26 @@
+The street lies dormant, its voice suffocated by the weight of ruin and rubble.
+join char_Ruler center [animation="Fade In"]
+char_Ruler: Young Irina. Is this the tomorrow you hoped for?
+join char_Ruler left [animation="Fade In"]
+join char_Rebel right [animation="Fade In"]
+char_Rebel: You bastard. What leader kills their own?
+char_Rebel: And yet you still refuse the mantle of tyranny? Coward.
+char_Ruler: This is for the good of the state. Your people are a cancer.
+char_Ruler: Only from the blood of their enemies rise the strongest nations.
+char_Rebel: Vechnostovo is nothing without its people. It is nothing without its water.
+char_Rebel: Yet you seek the demise of both?
+char_Rebel: I plea to you, do not repeat the mistakes of your father.
+char_Ruler: You may plead when we reunite in Hell.
+char_Ruler: Scatter. Live with your consequences. Learn from them.
+char_Rebel: You will regret sparing me.
+char_Ruler: I refuse your martyrdom. Your parents should have done the same.
+char_Ruler: You will wither away, haunted by a tragedy of your own design.
+join char_Rebel rightmost [animation="Fade In"]
+join char_Ruler center [animation="Fade In"]
+join char_Marshal leftmost [animation="Slide From Left"]
+char_Marshal: Tsar, it is best to not linger...
+char_Ruler: Very well. Collect the regiment.
+leave char_Marshal [animation="Slide To Left"]
+leave char_Rebel
+join char_Ruler center [animation="Fade In"]
+char_Ruler: Today, father smiles upon us.
