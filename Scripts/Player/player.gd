@@ -56,15 +56,6 @@ func deactivate_ability() -> void:
 	active_ability = Abilities.NONE
 	shadow.modulate = shadow_base_color
 
-func _input(event: InputEvent) -> void:
-	pass
-	#if event is InputEventMouseButton and event.is_pressed():
-	#	var ev := event as InputEventMouseButton
-	#	if ev.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-	#		selected_minion_index += 1
-	#	elif ev.button_index == MOUSE_BUTTON_WHEEL_UP:
-	#		selected_minion_index -= 1
-
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("reset"):
 		get_tree().reload_current_scene()
@@ -117,7 +108,7 @@ func _on_ability_range_body_entered(body: Node3D) -> void:
 	var minion: Minion = body
 	match active_ability:
 		Abilities.FORTIFY:
-			minion.speed = minion.base_speed * fortify_minion_speed_reduction
+			minion.speed = minion.base_speed * (1.0 - fortify_minion_speed_reduction)
 			minion.hittable.defense += fortify_defense
 		Abilities.RALLY:
 			minion.speed = minion.base_speed * rally_minion_speed_increase

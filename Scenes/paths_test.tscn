@@ -8,16 +8,14 @@
 [ext_resource type="Script" uid="uid://cyjmnuwasi5kq" path="res://Scripts/Tower Defense/spawner.gd" id="6_dymru"]
 [ext_resource type="PackedScene" uid="uid://dm57eekqy4o5i" path="res://Scenes/Tower Defense/spawn_point.tscn" id="7_ekxuk"]
 [ext_resource type="PackedScene" uid="uid://1432m4kk7hjv" path="res://Scenes/Goals/goal.tscn" id="8_7s4q2"]
-[ext_resource type="PackedScene" uid="uid://20vsvrajy70r" path="res://Scenes/Tower Defense/sniper.tscn" id="9_qu5pi"]
-[ext_resource type="PackedScene" uid="uid://dfj7pehbees8t" path="res://Scenes/Tower Defense/tower.tscn" id="9_r6k03"]
 [ext_resource type="PackedScene" uid="uid://dihfokdxiibqv" path="res://Scenes/Tower Defense/machine_gunner.tscn" id="10_rn6hr"]
 
 [sub_resource type="Environment" id="Environment_rrvfx"]
 ambient_light_color = Color(1, 1, 1, 1)
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_obnql"]
-vertices = PackedVector3Array(-13.636653, -9.333607, 1.7925138, -12.636653, -9.333607, 1.7925138, -12.386653, -9.333607, -6.207486, -13.636653, -9.333607, -7.207486, 23.363346, -9.333607, -6.207486, 23.363346, -9.333607, -7.207486, 42.363346, -9.333607, -7.207486, 42.363346, -9.333607, -6.207486, 83.36335, -9.333607, -6.207486, 83.36335, -9.333607, -7.207486, 34.363346, -9.333607, 26.792515, 34.363346, -9.333607, 27.792515, 79.36335, -9.333607, 27.792515, 79.36335, -9.333607, 26.792515)
-polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 3), PackedInt32Array(4, 2, 5), PackedInt32Array(5, 2, 3), PackedInt32Array(9, 8, 6), PackedInt32Array(6, 8, 7), PackedInt32Array(13, 12, 10), PackedInt32Array(10, 12, 11)]
+vertices = PackedVector3Array(36.113346, -9.333607, 4.792514, 36.113346, -9.333607, 5.792514, 36.363346, -9.333607, 7.792514, 41.363346, -9.333607, 7.792514, 41.363346, -9.333607, 2.7925138, 36.363346, -9.333607, 2.7925138, 10.363347, -9.333607, 18.542515, -1.636653, -9.333607, 18.792515, -1.636653, -9.333607, 19.792515, 11.363347, -9.333607, 19.792515, 11.613347, -9.333607, 5.792514, -1.636653, -9.333607, 4.792514, 10.363347, -9.333607, 6.042514, -1.636653, -9.333607, 5.792514)
+polygons = [PackedInt32Array(0, 5, 1), PackedInt32Array(1, 5, 2), PackedInt32Array(2, 5, 4), PackedInt32Array(2, 4, 3), PackedInt32Array(7, 6, 8), PackedInt32Array(8, 6, 9), PackedInt32Array(1, 10, 0), PackedInt32Array(0, 10, 11), PackedInt32Array(12, 10, 6), PackedInt32Array(6, 10, 9), PackedInt32Array(13, 11, 12), PackedInt32Array(12, 11, 10)]
 geometry_parsed_geometry_type = 0
 
 [sub_resource type="MeshLibrary" id="MeshLibrary_rrvfx"]
@@ -39,10 +37,9 @@ script = ExtResource("1_qu5pi")
 
 [node name="Player" parent="." unique_id=1133985870 node_paths=PackedStringArray("spawner") instance=ExtResource("3_7su5f")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.060329, 0, 0)
-money = 300
+money = 100
 spawner = NodePath("../Spawner")
 fortify_heal_amount = 0.05
-rally_minion_speed_increase = 1.5
 
 [node name="Camera3D" type="Camera3D" parent="Player" unique_id=1977171507]
 transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 31.664, 54.565)
@@ -65,9 +62,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.863347, -7.8336067, -1.707
 mesh_library = SubResource("MeshLibrary_rrvfx")
 physics_material = SubResource("PhysicsMaterial_rrvfx")
 data = {
-"cells": PackedInt32Array(-65547, 65533, 1441792, -65546, 65533, 1441792, -65545, 65533, 1441792, -65544, 65533, 1441792, -65543, 65533, 1441792, -65542, 65533, 1441792, -65541, 65533, 1441792, -65540, 65533, 1441792, -65539, 65533, 1441792, -65538, 65533, 1441792, -65537, 65533, 1441792, -131072, 65533, 1441792, -131071, 65533, 1441792, -131070, 65533, 1441792, -131069, 65533, 1441792, -131068, 65533, 1441792, -131058, 65533, 1441792, -131057, 65533, 1441792, -131056, 65533, 1441792, -131055, 65533, 1441792, -131054, 65533, 1441792, -131053, 65533, 1441792, -131052, 65533, 1441792, -131051, 65533, 1441792, -131050, 65533, 1441792, -131049, 65533, 1441792, -131048, 65533, 1441792, -131047, 65533, 1441792, -131046, 65533, 1441792, -131045, 65533, 1441792, -131044, 65533, 1441792, -131043, 65533, 1441792, -131042, 65533, 1441792, -131041, 65533, 1441792, -131040, 65533, 1441792, -131039, 65533, 1441792, -131038, 65533, 1441792, -131062, 14, 1441792, -131061, 14, 1441792, -131060, 14, 1441792, -131059, 14, 1441792, -131058, 14, 1441792, -131057, 14, 1441792, -131056, 14, 1441792, -131055, 14, 1441792, -131054, 14, 1441792, -131053, 14, 1441792, -131052, 14, 1441792, -131051, 14, 1441792, -131050, 14, 1441792, -131049, 14, 1441792, -131048, 14, 1441792, -131047, 14, 1441792, -131046, 14, 1441792, -131045, 14, 1441792, -131044, 14, 1441792, -131043, 14, 1441792, -131042, 14, 1441792, -131041, 14, 1441792, -131040, 14, 1441792, -65548, 65533, 1441792, -65549, 65533, 1441792, -65550, 65533, 1441792, -65550, 65534, 655360, -65550, 65535, 655360, -65550, 0, 655360, -65550, 1, 655360)
+"cells": PackedInt32Array(-131060, 2, 1441792, -131059, 2, 1441792, -131059, 3, 1441792, -131060, 3, 1441792, -131061, 2, 1441792, -131061, 3, 1441792, -131061, 4, 1441792, -131060, 4, 1441792, -131059, 4, 1441792, -131062, 3, 1441792, -131063, 3, 1441792, -131064, 3, 1441792, -131065, 3, 1441792, -131066, 3, 1441792, -131067, 3, 1441792, -131068, 3, 1441792, -131069, 3, 1441792, -131070, 3, 1441792, -131071, 3, 1441792, -131072, 3, 1441792, -65537, 3, 1441792, -65538, 3, 1441792, -65539, 3, 1441792, -65540, 3, 1441792, -65541, 3, 1441792, -65542, 3, 1441792, -65543, 3, 1441792, -65544, 3, 1441792, -65544, 10, 1048576, -65543, 10, 1048576, -65542, 10, 1048576, -65541, 10, 1048576, -65540, 10, 1048576, -65539, 10, 1048576, -65538, 10, 1048576, -65538, 9, 0, -65538, 8, 0, -65538, 7, 0, -65538, 6, 0, -65538, 5, 0, -65538, 4, 0)
 }
 metadata/_editor_floor_ = Vector3(0, -2, 0)
+
+[node name="MachineGunner" parent="NavigationRegion3D" unique_id=1905881012 instance=ExtResource("10_rn6hr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.642368, -8.882429, 3.92875)
+attack_cooldown = 0.16
 
 [node name="Geometry" type="GridMap" parent="." unique_id=390506253]
 mesh_library = SubResource("MeshLibrary_7admd")
@@ -79,39 +80,15 @@ script = ExtResource("6_dymru")
 current_spawn_point = NodePath("SpawnPoint")
 
 [node name="SpawnPoint" parent="Spawner" unique_id=1904139447 node_paths=PackedStringArray("path_goal") instance=ExtResource("7_ekxuk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.98763, -1.5648425, 2.7942638)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.225626, -1.7954562, 21.023418)
 path_goal = NodePath("../../Goal")
 
-[node name="SpawnPoint2" parent="Spawner" unique_id=478288447 node_paths=PackedStringArray("path_goal") instance=ExtResource("7_ekxuk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.255281, -1.8380437, -5.0175214)
-path_goal = NodePath("../../Goal2")
-
-[node name="SpawnPoint3" parent="Spawner" unique_id=1587006989 node_paths=PackedStringArray("path_goal") instance=ExtResource("7_ekxuk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.133821, -1.5295913, 29.072882)
-path_goal = NodePath("../../Goal3")
+[node name="SpawnPoint2" parent="Spawner" unique_id=2055268693 node_paths=PackedStringArray("path_goal") instance=ExtResource("7_ekxuk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.392115, -1.748129, 7.002365)
+path_goal = NodePath("../../Goal")
 
 [node name="Goal" parent="." unique_id=609285701 instance=ExtResource("8_7s4q2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.805892, 0.10499096, -5.267691)
-
-[node name="Goal2" parent="." unique_id=982794780 instance=ExtResource("8_7s4q2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.04178, -0.26651382, -5.173188)
-
-[node name="Goal3" parent="." unique_id=109385571 instance=ExtResource("8_7s4q2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.862183, -0.67471814, 29.266872)
-
-[node name="Sniper" parent="." unique_id=1905881012 instance=ExtResource("9_qu5pi")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.78571, -1.0086684, -14.43792)
-damage = 100.0
-attack_cooldown = 1.0
-
-[node name="MachineGunner" parent="." unique_id=1380297009 instance=ExtResource("10_rn6hr")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55.54716, -1.0218334, -7.5894265)
-
-[node name="Tower" parent="." unique_id=890186046 instance=ExtResource("9_r6k03")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.844067, -0.90580225, 27.083282)
-damage = 30.0
-attack_cooldown = 0.5
-targeting_type = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.704407, 0.357872, 7.3395653)
 
 [connection signal="game_loss" from="GameState" to="UI" method="_on_game_state_game_loss"]
 [connection signal="game_win" from="GameState" to="UI" method="_on_game_state_game_win"]

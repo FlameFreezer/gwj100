@@ -18,7 +18,8 @@ static func _check_with_priority(a: Minion, b: Minion, type: Minion.Type) -> boo
 	if not (a.type == type or b.type == type):
 		return a.get_remaining_path_distance() < b.get_remaining_path_distance()
 	if a.type == type and b.type == type:
-		return a.hittable.health < b.hittable.health
+		#return a.hittable.health < b.hittable.health
+		return a.get_remaining_path_distance() < b.get_remaining_path_distance()
 	return a.type == type
 
 static func _steel_shell_check(a: Minion, b: Minion) -> bool:
