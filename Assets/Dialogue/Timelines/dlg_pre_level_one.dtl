@@ -1,7 +1,10 @@
 ROYAL PALACE OF VECHNOSTOVO - YEAR 2500.
+join char_Marshal center [animation="Fade In"]
 char_Marshal: Tsar, we are receiving word of civil unrest in the outskirts.
 char_Marshal: A band of self-proclaimed "rebels" has obstructed a level 2 sluice.
 char_Marshal: Their numbers are...not to be underestimated. Reports say workers and peasants are cooperating.
+update char_Marshal rightmost [animation="Tada" mirrored="true"]
+join char_Ruler center [animation="Fade In"]
 char_Ruler: So, the snakes emerge from their burrows.
 char_Ruler: They beg for attention. I shall grant their request.
 char_Ruler: I will crush them.

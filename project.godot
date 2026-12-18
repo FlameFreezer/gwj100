@@ -31,11 +31,10 @@ directories/dtl_directory={
 "dlg_pre_level_one": "res://Assets/Dialogue/Timelines/dlg_pre_level_one.dtl"
 }
 layout/style_directory={
-"": "res://Assets/Sprites/Player/tmp/style_main.tres",
-"style_main": "res://Assets/Sprites/Player/tmp/style_main.tres"
+"style_main": "res://Assets/Dialogue/Styles/style_main.tres"
 }
 glossary/default_case_sensitive=true
-layout/style_list=["res://Assets/Sprites/Player/tmp/style_main.tres"]
+layout/style_list=["res://Assets/Dialogue/Styles/style_main.tres"]
 layout/default_style="res://Assets/Sprites/Player/tmp/style_main.tres"
 variables={
 "hidden_name": "???",

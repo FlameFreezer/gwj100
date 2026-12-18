@@ -1,7 +1,9 @@
 set {rebel_name} = {hidden_name}
 A whistle blows out as you breach the rebel's defenses.
+join char_Rebel right [animation="Slide From Right"]
 char_Rebel: We are done here! Fall back to escape route C.
 char_Rebel: My comrades, you have fought well.
+join char_Ruler left [animation="Slide From Left"]
 char_Ruler: Pathetic, to call those things "comrades".
 char_Ruler: What do you believe you have acheived here?
 char_Rebel: What we achieve today matters little. You should fear what we achieve tomorrow.
@@ -14,7 +16,10 @@ char_Ruler: You know not what you speak of.
 char_Ruler: Units, capture and prepare her for execution.
 char_Rebel: We will meet again, Vadim.
 char_Rebel: Next time, I shall finish what my parents started.
+leave char_Rebel [animation="Bounce Out"]
 The woman escapes into the channels, throwing the regiment off her trail.
+join char_Ruler center [animation="Fade In"]
 char_Ruler: Marshal.
+join char_Marshal leftmost [animation="Slide From Left"]
 char_Marshal: Yes, Tsar?
 char_Ruler: Find their home. We exterminate these rats at the source.
