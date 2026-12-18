@@ -66,8 +66,8 @@ data = {
 }
 metadata/_editor_floor_ = Vector3(0, -2, 0)
 
-[node name="MachineGunner" parent="NavigationRegion3D" unique_id=1905881012 instance=ExtResource("10_rn6hr")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.642368, -8.882429, 3.92875)
+[node name="MachineGunner" parent="." unique_id=1905881012 instance=ExtResource("10_rn6hr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.779021, -1.0488224, 5.636236)
 attack_cooldown = 0.16
 
 [node name="Geometry" type="GridMap" parent="." unique_id=390506253]
