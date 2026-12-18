@@ -1,7 +1,6 @@
 extends Node
 
-signal game_loss
-signal game_win
+signal game_over(won_level: bool, leftover_money: int)
 
 var goals: Array[Node]
 var minions: Dictionary[Minion, Object]
@@ -16,11 +15,11 @@ func _process(_delta: float) -> void:
 		if goal.hittable.health > 0.0:
 			var loss_state: bool = check_loss_state()
 			if loss_state:
-				game_loss.emit()
+				game_over.emit(false)
 				set_process(false)
 			return
 	# At this point, we know all goals are dead, so the level is won
-	game_win.emit()
+	game_over.emit(true, 1)
 	set_process(false)
 
 func check_loss_state() -> bool:

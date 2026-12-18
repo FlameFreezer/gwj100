@@ -9,7 +9,6 @@
 [ext_resource type="Texture2D" uid="uid://1tqhoyce6yev" path="res://Assets/Sprites/UI/Rally Ability Icon.png" id="6_mbl0m"]
 [ext_resource type="Script" uid="uid://bygbplk60iyj1" path="res://Scripts/UI/hoverable.gd" id="6_s3gqk"]
 [ext_resource type="Resource" uid="uid://dfyoq2l4y2x8v" path="res://Assets/Resources/Abilities/fortify.res" id="7_pmm6b"]
-[ext_resource type="Theme" uid="uid://b6cf0csgdpyj3" path="res://Assets/Resources/end_screen.tres" id="8_jfwrg"]
 [ext_resource type="Texture2D" uid="uid://cwe3k080r50wj" path="res://Assets/Sprites/UI/Money Icon.png" id="9_s3gqk"]
 [ext_resource type="Resource" uid="uid://bdeno8kprkhns" path="res://Assets/Resources/Abilities/rally.res" id="10_vy225"]
 [ext_resource type="Texture2D" uid="uid://bnrjbxh7x3cdf" path="res://Assets/Sprites/UI/Robot UI Icon.png" id="11_56q1t"]
@@ -344,32 +343,6 @@ layout_mode = 2
 text = " Space"
 vertical_alignment = 1
 
-[node name="Game End" type="VBoxContainer" parent="." unique_id=936871478]
-visible = false
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -130.0
-offset_top = -51.0
-offset_right = 130.0
-offset_bottom = 51.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Label" type="Label" parent="Game End" unique_id=201826065]
-layout_mode = 2
-theme = ExtResource("8_jfwrg")
-text = "Game Over"
-horizontal_alignment = 1
-
-[node name="Button" type="Button" parent="Game End" unique_id=1446783935]
-layout_mode = 2
-text = "Restart?"
-
 [connection signal="minion_selected" from="MainHud/VBoxContainer/NinePatchRect/VBoxContainer/Robot" to="." method="_on_minion_selected"]
 [connection signal="minion_selected" from="MainHud/VBoxContainer/NinePatchRect/VBoxContainer/Cyborg" to="." method="_on_minion_selected"]
 [connection signal="minion_selected" from="MainHud/VBoxContainer/NinePatchRect/VBoxContainer/SteelShell" to="." method="_on_minion_selected"]
-[connection signal="button_up" from="Game End/Button" to="." method="_on_restart_button_up"]

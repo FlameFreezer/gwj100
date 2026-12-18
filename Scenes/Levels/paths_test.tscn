@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://c03m1hg4qaojd" path="res://Scripts/Game/level_state.gd" id="1_myc1n"]
 [ext_resource type="PackedScene" uid="uid://cc5jgdblteul1" path="res://Scenes/UI/ui.tscn" id="2_cf57y"]
 [ext_resource type="PackedScene" uid="uid://cmutojmfx81wy" path="res://Scenes/Player/player.tscn" id="3_vnu3n"]
+[ext_resource type="PackedScene" uid="uid://dsfuw5yw2xy80" path="res://Scenes/UI/level_end.tscn" id="4_vnu3n"]
 [ext_resource type="ArrayMesh" uid="uid://baqq5wu0jjfuk" path="res://Assets/Meshes/path.res" id="4_yxj2p"]
 [ext_resource type="PackedScene" uid="uid://dihfokdxiibqv" path="res://Scenes/Tower Defense/machine_gunner.tscn" id="5_6bakc"]
 [ext_resource type="ArrayMesh" uid="uid://da7somc3umfws" path="res://Assets/Meshes/gwj100_box_Cube.res" id="6_0lalb"]
@@ -36,6 +37,10 @@ script = ExtResource("1_cf57y")
 script = ExtResource("1_myc1n")
 
 [node name="UI" parent="." unique_id=1380609625 instance=ExtResource("2_cf57y")]
+
+[node name="Level End" parent="." unique_id=465733036 instance=ExtResource("4_vnu3n")]
+offset_top = -56.0
+offset_bottom = 56.0
 
 [node name="Player" parent="." unique_id=1133985870 node_paths=PackedStringArray("spawner") instance=ExtResource("3_vnu3n")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.060329, 0, 0)
@@ -92,8 +97,7 @@ path_goal = NodePath("../../Goal")
 [node name="Goal" parent="." unique_id=609285701 instance=ExtResource("9_78dm5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.704407, 0.357872, 7.3395653)
 
-[connection signal="game_loss" from="LevelState" to="UI" method="_on_game_state_game_loss"]
-[connection signal="game_win" from="LevelState" to="UI" method="_on_game_state_game_win"]
+[connection signal="game_over" from="LevelState" to="Level End" method="_update_display"]
 [connection signal="minion_selected" from="UI" to="Player" method="_on_ui_minion_selected"]
 [connection signal="restart_requested" from="UI" to="." method="_on_scene_reload_requested"]
 [connection signal="ability_time_changed" from="Player" to="UI" method="update_ability_progress_bar"]
