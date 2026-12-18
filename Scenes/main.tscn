@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dmrgy1ug8kp6s"]
+
+[ext_resource type="Script" uid="uid://caigiip5iy4st" path="res://Scripts/Game/game_state.gd" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://cbcgk7nirx3jh" path="res://Scripts/Game/scene_manager.gd" id="2_bo1nx"]
+
+[node name="Main" type="Node" unique_id=1089533054]
+script = ExtResource("1_jjgbg")
+
+[node name="SceneManager" type="Node" parent="." unique_id=1040001696]
+script = ExtResource("2_bo1nx")
+metadata/_custom_type_script = "uid://cbcgk7nirx3jh"

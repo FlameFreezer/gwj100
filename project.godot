@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="gwj100"
-run/main_scene="uid://d0pagwaunlkmd"
+run/main_scene="uid://dmrgy1ug8kp6s"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 

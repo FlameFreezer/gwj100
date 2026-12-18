@@ -1,13 +1,14 @@
 [gd_scene format=3 uid="uid://ocs2c61ox8xi"]
 
 [ext_resource type="PackedScene" uid="uid://cc5jgdblteul1" path="res://Scenes/UI/ui.tscn" id="1_a15y7"]
-[ext_resource type="PackedScene" uid="uid://cmutojmfx81wy" path="res://Scenes/player.tscn" id="2_bxjhu"]
+[ext_resource type="Script" uid="uid://ck7xdhfyo380w" path="res://Scripts/Game/scene_root.gd" id="1_q6lqq"]
+[ext_resource type="PackedScene" uid="uid://cmutojmfx81wy" path="res://Scenes/Player/player.tscn" id="2_bxjhu"]
 [ext_resource type="ArrayMesh" uid="uid://baqq5wu0jjfuk" path="res://Assets/Meshes/path.res" id="3_e4vjm"]
 [ext_resource type="ArrayMesh" uid="uid://da7somc3umfws" path="res://Assets/Meshes/gwj100_box_Cube.res" id="4_cgd51"]
 [ext_resource type="PackedScene" uid="uid://1432m4kk7hjv" path="res://Scenes/Goals/goal.tscn" id="5_py8tq"]
 [ext_resource type="Script" uid="uid://cyjmnuwasi5kq" path="res://Scripts/Tower Defense/spawner.gd" id="7_6unx3"]
 [ext_resource type="PackedScene" uid="uid://dm57eekqy4o5i" path="res://Scenes/Tower Defense/spawn_point.tscn" id="8_32osa"]
-[ext_resource type="Script" uid="uid://c03m1hg4qaojd" path="res://Scripts/Tower Defense/game_state.gd" id="9_028bh"]
+[ext_resource type="Script" uid="uid://c03m1hg4qaojd" path="res://Scripts/Game/level_state.gd" id="9_028bh"]
 [ext_resource type="PackedScene" uid="uid://dfj7pehbees8t" path="res://Scenes/Tower Defense/tower.tscn" id="10_qm1gw"]
 
 [sub_resource type="Environment" id="Environment_rrvfx"]
@@ -28,7 +29,8 @@ item/0/mesh = ExtResource("4_cgd51")
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_35dlh"]
 
-[node name="PlayerTest" type="Node3D" unique_id=1210759511]
+[node name="NewTest" type="Node3D" unique_id=1210759511]
+script = ExtResource("1_q6lqq")
 
 [node name="GameState" type="Node" parent="." unique_id=2112013515]
 script = ExtResource("9_028bh")
