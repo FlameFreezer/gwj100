@@ -1,7 +1,8 @@
 extends Node
-
-var title_scene: PackedScene = preload("res://Scenes/Menu/title.tscn")
-@onready var scene_manager: SceneManager = $SceneManager
+var sum_money_saved: int
 
 func _ready() -> void:
-	scene_manager.change_to_scene(title_scene)
+	pass
+	
+func add_saved_money(value: int) -> void:
+	sum_money_saved += value

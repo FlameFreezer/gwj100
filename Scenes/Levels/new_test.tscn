@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://ocs2c61ox8xi"]
 
 [ext_resource type="PackedScene" uid="uid://cc5jgdblteul1" path="res://Scenes/UI/ui.tscn" id="1_a15y7"]
-[ext_resource type="Script" uid="uid://ck7xdhfyo380w" path="res://Scripts/Game/scene_root.gd" id="1_q6lqq"]
 [ext_resource type="PackedScene" uid="uid://cmutojmfx81wy" path="res://Scenes/Player/player.tscn" id="2_bxjhu"]
 [ext_resource type="ArrayMesh" uid="uid://baqq5wu0jjfuk" path="res://Assets/Meshes/path.res" id="3_e4vjm"]
 [ext_resource type="ArrayMesh" uid="uid://da7somc3umfws" path="res://Assets/Meshes/gwj100_box_Cube.res" id="4_cgd51"]
+[ext_resource type="PackedScene" uid="uid://dsfuw5yw2xy80" path="res://Scenes/UI/level_end.tscn" id="4_udcbu"]
 [ext_resource type="PackedScene" uid="uid://1432m4kk7hjv" path="res://Scenes/Goals/goal.tscn" id="5_py8tq"]
 [ext_resource type="Script" uid="uid://cyjmnuwasi5kq" path="res://Scripts/Tower Defense/spawner.gd" id="7_6unx3"]
 [ext_resource type="PackedScene" uid="uid://dm57eekqy4o5i" path="res://Scenes/Tower Defense/spawn_point.tscn" id="8_32osa"]
@@ -30,12 +30,15 @@ item/0/mesh = ExtResource("4_cgd51")
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_35dlh"]
 
 [node name="NewTest" type="Node3D" unique_id=1210759511]
-script = ExtResource("1_q6lqq")
 
 [node name="LevelState" type="Node" parent="." unique_id=2112013515]
 script = ExtResource("9_028bh")
 
 [node name="UI" parent="." unique_id=1380609625 instance=ExtResource("1_a15y7")]
+
+[node name="Level End" parent="." unique_id=465733036 instance=ExtResource("4_udcbu")]
+offset_top = -56.0
+offset_bottom = 56.0
 
 [node name="Player" parent="." unique_id=1133985870 node_paths=PackedStringArray("spawner") instance=ExtResource("2_bxjhu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.060329, 0, 0)
@@ -121,10 +124,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.216125, -0.99600244, 31.43
 damage = 10.0
 attack_cooldown = 0.15
 
-[connection signal="game_loss" from="LevelState" to="UI" method="_on_game_state_game_loss"]
-[connection signal="game_win" from="LevelState" to="UI" method="_on_game_state_game_win"]
+[connection signal="game_over" from="LevelState" to="Level End" method="_update_display"]
 [connection signal="minion_selected" from="UI" to="Player" method="_on_ui_minion_selected"]
-[connection signal="restart_requested" from="UI" to="." method="_on_scene_reload_requested"]
 [connection signal="ability_time_changed" from="Player" to="UI" method="update_ability_progress_bar"]
 [connection signal="money_changed" from="Player" to="LevelState" method="_on_player_money_changed"]
 [connection signal="money_changed" from="Player" to="UI" method="update_money_display"]

@@ -2,10 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://cmutojmfx81wy" path="res://Scenes/Player/player.tscn" id="1_1qsvv"]
 [ext_resource type="PackedScene" uid="uid://cc5jgdblteul1" path="res://Scenes/UI/ui.tscn" id="1_5qn5y"]
-[ext_resource type="Script" uid="uid://ck7xdhfyo380w" path="res://Scripts/Game/scene_root.gd" id="1_d8k6w"]
 [ext_resource type="ArrayMesh" uid="uid://da7somc3umfws" path="res://Assets/Meshes/gwj100_box_Cube.res" id="2_p3146"]
 [ext_resource type="ArrayMesh" uid="uid://baqq5wu0jjfuk" path="res://Assets/Meshes/path.res" id="3_rrvfx"]
 [ext_resource type="PackedScene" uid="uid://1432m4kk7hjv" path="res://Scenes/Goals/goal.tscn" id="4_35dlh"]
+[ext_resource type="PackedScene" uid="uid://dsfuw5yw2xy80" path="res://Scenes/UI/level_end.tscn" id="4_j4ypp"]
 [ext_resource type="Script" uid="uid://dq7gjj36qui5p" path="res://Scripts/Tower Defense/hittable.gd" id="5_ox3xl"]
 [ext_resource type="Script" uid="uid://cyjmnuwasi5kq" path="res://Scripts/Tower Defense/spawner.gd" id="6_5374l"]
 [ext_resource type="PackedScene" uid="uid://dm57eekqy4o5i" path="res://Scenes/Tower Defense/spawn_point.tscn" id="6_obnql"]
@@ -41,9 +41,15 @@ script = ExtResource("5_ox3xl")
 metadata/_custom_type_script = "uid://dq7gjj36qui5p"
 
 [node name="PlayerTest" type="Node3D" unique_id=1210759511]
-script = ExtResource("1_d8k6w")
+
+[node name="GameState" type="Node" parent="." unique_id=2112013515]
+script = ExtResource("10_x0lc2")
 
 [node name="UI" parent="." unique_id=1380609625 instance=ExtResource("1_5qn5y")]
+
+[node name="Level End" parent="." unique_id=465733036 instance=ExtResource("4_j4ypp")]
+offset_top = -56.0
+offset_bottom = 56.0
 
 [node name="Player" parent="." unique_id=1133985870 node_paths=PackedStringArray("spawner") instance=ExtResource("1_1qsvv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1158428, 4.4962974, 1.1636734)
@@ -100,9 +106,6 @@ path_goal = NodePath("../../Goal")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.95518, 2.5378819, -18.556017)
 path_goal = NodePath("../../Goal")
 
-[node name="GameState" type="Node" parent="." unique_id=2112013515]
-script = ExtResource("10_x0lc2")
-
 [node name="Tower" parent="." unique_id=1905881012 instance=ExtResource("7_5374l")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.63603, 2.985417, -22.903345)
 damage = 30.0
@@ -119,11 +122,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.272759, 4.0144076, -21.134
 input_ray_pickable = false
 hittable = SubResource("Resource_x0lc2")
 
-[connection signal="restart_requested" from="UI" to="GameState" method="_on_ui_restart_requested"]
+[connection signal="game_over" from="GameState" to="Level End" method="_update_display"]
 [connection signal="ability_time_changed" from="Player" to="UI" method="update_ability_progress_bar"]
 [connection signal="money_changed" from="Player" to="UI" method="update_money_display"]
 [connection signal="money_changed" from="Player" to="GameState" method="_on_player_money_changed"]
 [connection signal="minion_recharge_timer_changed" from="Spawner" to="UI" method="_on_spawner_minion_recharge_timer_changed"]
 [connection signal="minion_spawned" from="Spawner" to="GameState" method="_on_spawner_minion_spawned"]
-[connection signal="game_loss" from="GameState" to="UI" method="_on_game_state_game_loss"]
-[connection signal="game_win" from="GameState" to="UI" method="_on_game_state_game_win"]

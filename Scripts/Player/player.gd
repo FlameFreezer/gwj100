@@ -2,7 +2,6 @@ extends CharacterBody3D
 
 signal money_changed(value: int)
 signal ability_time_changed(ability_index: int, value: float)
-signal scene_reload_requested
 
 ## How fast the player moves
 @export var speed: float
@@ -59,8 +58,7 @@ func deactivate_ability() -> void:
 
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("reset"):
-		scene_reload_requested.emit()
-		return
+		get_tree().reload_current_scene()
 	
 	if Input.is_action_pressed("spawn_minion") and spawner.minion_recharge_timers[selected_minion] == 0.0 and money >= Minion.type_to_data[selected_minion].cost:
 		spawner.spawn_minion(selected_minion)

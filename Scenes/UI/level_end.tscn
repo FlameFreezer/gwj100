@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dsfuw5yw2xy80"]
+
+[ext_resource type="Script" uid="uid://tb0yiouxbv4" path="res://Scripts/UI/level_end.gd" id="1_adxhg"]
+[ext_resource type="Theme" uid="uid://b6cf0csgdpyj3" path="res://Assets/Resources/end_screen.tres" id="2_jhgia"]
+
+[node name="Level End" type="VBoxContainer" unique_id=465733036]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -130.0
+offset_top = -51.0
+offset_right = 130.0
+offset_bottom = 51.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_adxhg")
+
+[node name="Label" type="Label" parent="." unique_id=2051821048]
+layout_mode = 2
+theme = ExtResource("2_jhgia")
+text = "Game Over"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="." unique_id=2041880908]
+layout_mode = 2
+text = "Restart?"
+
+[connection signal="button_down" from="Button" to="." method="_on_restart_button_down"]
