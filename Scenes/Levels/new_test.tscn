@@ -126,7 +126,6 @@ attack_cooldown = 0.15
 
 [connection signal="game_over" from="LevelState" to="Level End" method="_update_display"]
 [connection signal="minion_selected" from="UI" to="Player" method="_on_ui_minion_selected"]
-[connection signal="restart_requested" from="UI" to="." method="_on_scene_reload_requested"]
 [connection signal="ability_time_changed" from="Player" to="UI" method="update_ability_progress_bar"]
 [connection signal="money_changed" from="Player" to="LevelState" method="_on_player_money_changed"]
 [connection signal="money_changed" from="Player" to="UI" method="update_money_display"]

@@ -123,7 +123,6 @@ input_ray_pickable = false
 hittable = SubResource("Resource_x0lc2")
 
 [connection signal="game_over" from="GameState" to="Level End" method="_update_display"]
-[connection signal="restart_requested" from="UI" to="GameState" method="_on_ui_restart_requested"]
 [connection signal="ability_time_changed" from="Player" to="UI" method="update_ability_progress_bar"]
 [connection signal="money_changed" from="Player" to="UI" method="update_money_display"]
 [connection signal="money_changed" from="Player" to="GameState" method="_on_player_money_changed"]
