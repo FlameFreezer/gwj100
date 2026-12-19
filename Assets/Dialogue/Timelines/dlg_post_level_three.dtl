@@ -1,0 +1,4 @@
+if {good_ending} == true:
+	jump dlg_good_ending/
+else:
+	jump dlg_bad_ending/

@@ -27,9 +27,13 @@ directories/dch_directory={
 "char_Ruler": "res://Assets/Dialogue/Characters/char_Ruler.dch"
 }
 directories/dtl_directory={
+"dlg_bad_ending": "res://Assets/Dialogue/Timelines/endings/dlg_bad_ending.dtl",
+"dlg_good_ending": "res://Assets/Dialogue/Timelines/endings/dlg_good_ending.dtl",
 "dlg_post_level_one": "res://Assets/Dialogue/Timelines/dlg_post_level_one.dtl",
+"dlg_post_level_three": "res://Assets/Dialogue/Timelines/dlg_post_level_three.dtl",
 "dlg_post_level_two": "res://Assets/Dialogue/Timelines/dlg_post_level_two.dtl",
 "dlg_pre_level_one": "res://Assets/Dialogue/Timelines/dlg_pre_level_one.dtl",
+"dlg_pre_level_three": "res://Assets/Dialogue/Timelines/dlg_pre_level_three.dtl",
 "dlg_pre_level_two": "res://Assets/Dialogue/Timelines/dlg_pre_level_two.dtl"
 }
 layout/style_directory={
@@ -39,6 +43,7 @@ glossary/default_case_sensitive=true
 layout/style_list=["res://Assets/Dialogue/Styles/style_main.tres"]
 layout/default_style="res://Assets/Sprites/Player/tmp/style_main.tres"
 variables={
+"good_ending": true,
 "hidden_name": "???",
 "rebel_name": "???",
 "revealed_name": "Irina"

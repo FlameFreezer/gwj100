@@ -1,0 +1,15 @@
+ROYAL PALACE OF VECHNOSTOVO - 1 YEAR LATER.
+join char_Marshal center [animation="Fade In"]
+char_Marshal: Tsar, urgent news.
+join char_Marshal left [animation="Fade In"]
+join char_Ruler  right [animation="Fade In"]
+char_Ruler: What do you bring me.
+char_Marshal: The palace defenses have been breached.
+char_Marshal: The guard is holding a line, but we may...
+char_Ruler: What is the issue? Kill the intruders.
+char_Marshal: We must be careful, Tsar. Our stockhold is...diminished, at the moment.
+char_Marshal: If we exhaust our-
+char_Ruler: I heard, Marshal.
+char_Ruler: We make it quick.
+char_Ruler: Ensure they do not reach the throne.
+char_Marshal: Yes, Tsar. At your command.
