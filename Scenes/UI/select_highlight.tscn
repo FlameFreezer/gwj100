@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://c6uacpdvedxtg"]
+
+[ext_resource type="Texture2D" uid="uid://o758vu4lmxe2" path="res://Assets/Sprites/UI/Select UI no border.png" id="1_qg18f"]
+
+[node name="SelectHighlight" type="TextureRect" unique_id=1506965221]
+visible = false
+z_index = 10
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_behavior_recursive = 1
+texture = ExtResource("1_qg18f")

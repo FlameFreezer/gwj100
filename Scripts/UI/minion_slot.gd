@@ -4,7 +4,7 @@ signal minion_selected(type: Minion.Type)
 
 @export var minion_type: Minion.Type
 @export var initial_focus: bool = false
-var highlight: ColorRect = null
+var highlight: TextureRect
 
 func _ready() -> void:
 	focus_mode = Control.FOCUS_ALL
@@ -12,11 +12,7 @@ func _ready() -> void:
 	focus_exited.connect(_on_focus_exited)
 	
 	# Create highlight effect
-	highlight = ColorRect.new()
-	highlight.color = Color(1, 0, 0, 0.14)
-	highlight.set_anchors_preset(Control.PRESET_FULL_RECT)
-	highlight.visible = false
-	highlight.mouse_behavior_recursive = Control.MOUSE_BEHAVIOR_DISABLED
+	highlight = preload("res://Scenes/UI/select_highlight.tscn").instantiate()
 	add_child(highlight)
 	
 	if initial_focus:
@@ -26,6 +22,7 @@ func _on_focus_entered() -> void:
 	minion_selected.emit(minion_type)
 	highlight.visible = true
 	
+
 func _on_focus_exited() -> void:
 	highlight.visible = false
 	
