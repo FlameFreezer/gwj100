@@ -1,0 +1,21 @@
+join char_Ruler center [animation="Fade In" ]
+char_Ruler: So we meet once again. An entertaining surprise.
+join char_Ruler left [animation="Fade In" ]
+join char_Rebel right [animation="Fade In" ]
+char_Rebel: I see it, Vadim. The crown panics, your resources dwindle.
+char_Rebel: Your mask is slipping. Soon you will be naked to the world.
+char_Ruler: Vechnostovo is more powerful than ever. Untouchable.
+char_Rebel: Your eyes betray your mouth.
+char_Rebel: Unlike us, you cannot fight forever.
+char_Ruler: Silence. You speak of matters beyond yourself.
+char_Ruler: Marshal, take her away.
+join char_Ruler leftmost [animation="Fade In" ]
+join char_Rebel center [animation="Fade In" ]
+join char_Marshal rightmost [animation="Fade In" ]
+char_Marshal: Yes, Tsar.
+leave char_Marshal [animation="Slide To Right" ]
+leave char_Rebel [animation="Slide To Right" ]
+join char_Ruler center [animation="Fade In" ]
+char_Ruler: ...
+char_Ruler: Father, hear my prayer. Aid me in bearing this burden.
+char_Ruler: For I can bear it no longer.

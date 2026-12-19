@@ -1,0 +1,17 @@
+You collapse at your throne as the rebels occupy the palace, unable to escape any further.
+join char_Ruler center [animation="Fade In Up" ]
+char_Ruler: Leave this place at once, or you will all face the upmost punishment. Your families as well.
+join char_Ruler left [animation="Fade In" ]
+join char_Rebel right [animation="Fade In" ]
+char_Rebel: Such threats could hardly scare a child.
+char_Rebel: Is this the power of Vechnostovo?
+char_Rebel: The world does not look at us in fear. It looks with pity.
+char_Ruler: Is...is it a congress that you seek? A democracy?
+char_Rebel: Will you purge those representatives as well?
+char_Rebel: Your loyalty is forsaken, spilled along a trail of blood.
+char_Rebel: Do not fear I will not delay your death.
+char_Rebel: Your sacrifice heralds a new beginning for our nation. For that, we thank you.
+char_Ruler: You are...making a mistake.
+char_Rebel: ...
+The woman cocks her rifle. Its barrel stares upon you, unforgiving in its gaze.
+The world cuts to black before you can hear the sound of death.
