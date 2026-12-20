@@ -1,3 +1,4 @@
+set {rebel_name} = {revealed_name}
 The street lies dormant, its voice suffocated by the weight of ruin and rubble.
 join char_Ruler center [animation="Fade In"]
 char_Ruler: Young Irina. Is this the tomorrow you hoped for?

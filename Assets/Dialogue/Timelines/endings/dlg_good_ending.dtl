@@ -1,3 +1,4 @@
+set {rebel_name} = {revealed_name}
 join char_Ruler center [animation="Fade In" ]
 char_Ruler: So we meet once again. An entertaining surprise.
 join char_Ruler left [animation="Fade In" ]
@@ -5,7 +6,7 @@ join char_Rebel right [animation="Fade In" ]
 char_Rebel: I see it, Vadim. The crown panics, your resources dwindle.
 char_Rebel: Your mask is slipping. Soon you will be naked to the world.
 char_Ruler: Vechnostovo is more powerful than ever. Untouchable.
-char_Rebel: Your eyes betray your mouth.
+char_Rebel: Your eyes betray your tongue.
 char_Rebel: Unlike us, you cannot fight forever.
 char_Ruler: Silence. You speak of matters beyond yourself.
 char_Ruler: Marshal, take her away.
