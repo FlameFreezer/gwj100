@@ -7,25 +7,127 @@
 [ext_resource type="ArrayMesh" uid="uid://baqq5wu0jjfuk" path="res://Assets/Meshes/path.res" id="4_yxj2p"]
 [ext_resource type="PackedScene" uid="uid://dihfokdxiibqv" path="res://Scenes/Tower Defense/machine_gunner.tscn" id="5_6bakc"]
 [ext_resource type="ArrayMesh" uid="uid://da7somc3umfws" path="res://Assets/Meshes/gwj100_box_Cube.res" id="6_0lalb"]
+[ext_resource type="Texture2D" uid="uid://4so6nufxjw1k" path="res://Assets/Sprites/Tiles/Dirt Paths/Dirt Path - Right-Left/Dirt Path [R-L 1 w grass].png" id="6_vnu3n"]
+[ext_resource type="Texture2D" uid="uid://3abmpqshior3" path="res://Assets/Sprites/Tiles/Dirt Paths/Dirt Path - Bottom Left Corner/Dirt Path [Corner - Bl 1].png" id="7_0lalb"]
 [ext_resource type="Script" uid="uid://cyjmnuwasi5kq" path="res://Scripts/Tower Defense/spawner.gd" id="7_n8h3j"]
 [ext_resource type="PackedScene" uid="uid://dm57eekqy4o5i" path="res://Scenes/Tower Defense/spawn_point.tscn" id="8_2efan"]
+[ext_resource type="Texture2D" uid="uid://df0p7rr3apdm7" path="res://Assets/Sprites/Tiles/Dirt Paths/Dirt Path - Bottom-Top/Dirt Path [B-T 1].png" id="8_n8h3j"]
 [ext_resource type="PackedScene" uid="uid://1432m4kk7hjv" path="res://Scenes/Goals/goal.tscn" id="9_78dm5"]
+[ext_resource type="Texture2D" uid="uid://dvo5ui41ulru6" path="res://Assets/Sprites/Tiles/Grass Paths_/Grass tile - 1.png" id="10_2efan"]
 
 [sub_resource type="Environment" id="Environment_rrvfx"]
 ambient_light_color = Color(1, 1, 1, 1)
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_obnql"]
-vertices = PackedVector3Array(36.113346, -9.333607, 4.792514, 36.113346, -9.333607, 5.792514, 36.363346, -9.333607, 7.792514, 41.363346, -9.333607, 7.792514, 41.363346, -9.333607, 2.7925138, 36.363346, -9.333607, 2.7925138, 10.363347, -9.333607, 18.542515, -1.636653, -9.333607, 18.792515, -1.636653, -9.333607, 19.792515, 11.363347, -9.333607, 19.792515, 11.613347, -9.333607, 5.792514, -1.636653, -9.333607, 4.792514, 10.363347, -9.333607, 6.042514, -1.636653, -9.333607, 5.792514)
-polygons = [PackedInt32Array(0, 5, 1), PackedInt32Array(1, 5, 2), PackedInt32Array(2, 5, 4), PackedInt32Array(2, 4, 3), PackedInt32Array(7, 6, 8), PackedInt32Array(8, 6, 9), PackedInt32Array(1, 10, 0), PackedInt32Array(0, 10, 11), PackedInt32Array(12, 10, 6), PackedInt32Array(6, 10, 9), PackedInt32Array(13, 11, 12), PackedInt32Array(12, 11, 10)]
+vertices = PackedVector3Array(9.613346, -13.333607, 14.042514, 11.863346, -13.333607, 13.792514, 11.863346, -13.333607, 10.792514, -17.636654, -13.333607, 10.792514, -17.636654, -13.333607, 13.792514, 6.363346, -13.333607, 14.042514, 69.36334, -13.333607, 13.792514, 69.36334, -13.333607, 10.792514, 6.363346, -13.333607, 38.542515, 4.113346, -13.333607, 38.792515, 4.113346, -13.333607, 41.792515, 9.613346, -13.333607, 41.792515, -17.636654, -13.333607, 38.792515, -17.636654, -13.333607, 41.792515)
+polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 5), PackedInt32Array(2, 5, 4), PackedInt32Array(2, 4, 3), PackedInt32Array(2, 7, 1), PackedInt32Array(1, 7, 6), PackedInt32Array(9, 8, 10), PackedInt32Array(10, 8, 11), PackedInt32Array(5, 0, 8), PackedInt32Array(8, 0, 11), PackedInt32Array(13, 12, 10), PackedInt32Array(10, 12, 9)]
 geometry_parsed_geometry_type = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d40o6"]
+albedo_texture = ExtResource("6_vnu3n")
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_w1y1a"]
+_surfaces = [{
+"aabb": AABB(-1, 0, -1, 2, 1e-05, 2),
+"format": 34896613377,
+"index_count": 6,
+"index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 2, 0, 1, 0, 3, 0),
+"name": "Plane",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray(255, 255, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 255, 255, 0, 0, 255, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_aall1"]
+_surfaces = [{
+"aabb": AABB(-1, 0, -1, 2, 1e-05, 2),
+"attribute_data": PackedByteArray(255, 255, 255, 255, 0, 0, 255, 255, 255, 255, 0, 0, 0, 0, 0, 0),
+"format": 34896613399,
+"index_count": 6,
+"index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 2, 0, 1, 0, 3, 0),
+"material": SubResource("StandardMaterial3D_d40o6"),
+"name": "Plane",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray(255, 255, 0, 0, 255, 255, 255, 191, 0, 0, 0, 0, 255, 255, 255, 191, 255, 255, 0, 0, 0, 0, 255, 191, 0, 0, 0, 0, 0, 0, 255, 191, 255, 255, 255, 127, 255, 255, 255, 127, 255, 255, 255, 127, 255, 255, 255, 127)
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_w1y1a")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yquwg"]
+albedo_texture = ExtResource("7_0lalb")
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_ah8v6"]
+_surfaces = [{
+"aabb": AABB(-1, 0, -1, 2, 1e-05, 2),
+"attribute_data": PackedByteArray(255, 255, 255, 255, 0, 0, 255, 255, 255, 255, 0, 0, 0, 0, 0, 0),
+"format": 34896613399,
+"index_count": 6,
+"index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 2, 0, 1, 0, 3, 0),
+"material": SubResource("StandardMaterial3D_yquwg"),
+"name": "Plane",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray(255, 255, 0, 0, 255, 255, 255, 191, 0, 0, 0, 0, 255, 255, 255, 191, 255, 255, 0, 0, 0, 0, 255, 191, 0, 0, 0, 0, 0, 0, 255, 191, 255, 255, 255, 127, 255, 255, 255, 127, 255, 255, 255, 127, 255, 255, 255, 127)
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_w1y1a")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r78mr"]
+albedo_texture = ExtResource("8_n8h3j")
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_k3qbf"]
+_surfaces = [{
+"aabb": AABB(-1, 0, -1, 2, 1e-05, 2),
+"attribute_data": PackedByteArray(255, 255, 255, 255, 0, 0, 255, 255, 255, 255, 0, 0, 0, 0, 0, 0),
+"format": 34896613399,
+"index_count": 6,
+"index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 2, 0, 1, 0, 3, 0),
+"material": SubResource("StandardMaterial3D_r78mr"),
+"name": "Plane",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray(255, 255, 0, 0, 255, 255, 255, 191, 0, 0, 0, 0, 255, 255, 255, 191, 255, 255, 0, 0, 0, 0, 255, 191, 0, 0, 0, 0, 0, 0, 255, 191, 255, 255, 255, 127, 255, 255, 255, 127, 255, 255, 255, 127, 255, 255, 255, 127)
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_w1y1a")
 
 [sub_resource type="MeshLibrary" id="MeshLibrary_rrvfx"]
 item/0/mesh = ExtResource("4_yxj2p")
+item/1/mesh = SubResource("ArrayMesh_aall1")
+item/2/mesh = SubResource("ArrayMesh_ah8v6")
+item/3/mesh = SubResource("ArrayMesh_k3qbf")
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_rrvfx"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_20sjp"]
+albedo_texture = ExtResource("10_2efan")
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_xd585"]
+_surfaces = [{
+"aabb": AABB(-1, 0, -1, 2, 1e-05, 2),
+"attribute_data": PackedByteArray(255, 255, 255, 255, 0, 0, 255, 255, 255, 255, 0, 0, 0, 0, 0, 0),
+"format": 34896613399,
+"index_count": 6,
+"index_data": PackedByteArray(0, 0, 1, 0, 2, 0, 2, 0, 1, 0, 3, 0),
+"material": SubResource("StandardMaterial3D_20sjp"),
+"name": "Plane",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray(255, 255, 0, 0, 255, 255, 255, 191, 0, 0, 0, 0, 255, 255, 255, 191, 255, 255, 0, 0, 0, 0, 255, 191, 0, 0, 0, 0, 0, 0, 255, 191, 255, 255, 255, 127, 255, 255, 255, 127, 255, 255, 255, 127, 255, 255, 255, 127)
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_w1y1a")
+
 [sub_resource type="MeshLibrary" id="MeshLibrary_7admd"]
 item/0/mesh = ExtResource("6_0lalb")
+item/1/mesh = SubResource("ArrayMesh_xd585")
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_35dlh"]
 
@@ -41,7 +143,7 @@ offset_top = -56.0
 offset_bottom = 56.0
 
 [node name="Player" parent="." unique_id=1133985870 node_paths=PackedStringArray("spawner") instance=ExtResource("3_vnu3n")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.060329, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.424704, -3.5743809, 18.008446)
 money = 100
 spawner = NodePath("../Spawner")
 fortify_heal_amount = 0.05
@@ -66,34 +168,42 @@ navigation_mesh = SubResource("NavigationMesh_obnql")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.863347, -7.8336067, -1.7074862)
 mesh_library = SubResource("MeshLibrary_rrvfx")
 physics_material = SubResource("PhysicsMaterial_rrvfx")
+cell_size = Vector3(4, 4, 4)
+cell_scale = 2.0
 data = {
-"cells": PackedInt32Array(-131060, 2, 1441792, -131059, 2, 1441792, -131059, 3, 1441792, -131060, 3, 1441792, -131061, 2, 1441792, -131061, 3, 1441792, -131061, 4, 1441792, -131060, 4, 1441792, -131059, 4, 1441792, -131062, 3, 1441792, -131063, 3, 1441792, -131064, 3, 1441792, -131065, 3, 1441792, -131066, 3, 1441792, -131067, 3, 1441792, -131068, 3, 1441792, -131069, 3, 1441792, -131070, 3, 1441792, -131071, 3, 1441792, -131072, 3, 1441792, -65537, 3, 1441792, -65538, 3, 1441792, -65539, 3, 1441792, -65540, 3, 1441792, -65541, 3, 1441792, -65542, 3, 1441792, -65543, 3, 1441792, -65544, 3, 1441792, -65544, 10, 1048576, -65543, 10, 1048576, -65542, 10, 1048576, -65541, 10, 1048576, -65540, 10, 1048576, -65539, 10, 1048576, -65538, 10, 1048576, -65538, 9, 0, -65538, 8, 0, -65538, 7, 0, -65538, 6, 0, -65538, 5, 0, -65538, 4, 0)
+"cells": PackedInt32Array(-131059, 3, 1, -131060, 3, 1, -131061, 3, 1, -131062, 3, 655361, -131063, 3, 655361, -131064, 3, 655361, -131065, 3, 655361, -131066, 3, 655361, -131067, 3, 655361, -131068, 3, 655361, -131069, 3, 655361, -131070, 3, 655361, -131071, 3, 655361, -131072, 3, 655361, -65537, 3, 655361, -65538, 3, 655361, -65539, 3, 655361, -65540, 3, 655361, -65541, 3, 655361, -65542, 3, 655361, -65543, 3, 655361, -65544, 3, 655361, -65544, 10, 1, -65543, 10, 1, -65542, 10, 1, -65541, 10, 1, -65540, 10, 1, -65539, 10, 1, -65538, 10, 1048578, -65538, 9, 1441793, -65538, 8, 1441793, -65538, 7, 1441793, -65538, 6, 1441793, -65538, 5, 1441793, -65538, 4, 1441793)
 }
 metadata/_editor_floor_ = Vector3(0, -2, 0)
-
-[node name="MachineGunner" parent="." unique_id=1905881012 instance=ExtResource("5_6bakc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.779021, -1.0488224, 5.636236)
-attack_cooldown = 0.16
 
 [node name="Geometry" type="GridMap" parent="." unique_id=390506253]
 mesh_library = SubResource("MeshLibrary_7admd")
 physics_material = SubResource("PhysicsMaterial_35dlh")
-metadata/_editor_floor_ = Vector3(0, 0, 0)
+cell_size = Vector3(4, 4, 4)
+cell_scale = 2.0
+data = {
+"cells": PackedInt32Array(-65538, 11, 1, -65539, 11, 1, -65540, 11, 1, -65541, 11, 1, -65542, 11, 1, -65543, 11, 1, -65544, 11, 1, -65545, 11, 1, -65545, 10, 1, -65545, 9, 1, -65544, 9, 1, -65543, 9, 1, -65542, 9, 1, -65541, 9, 1, -65540, 9, 1, -65539, 9, 1, -65539, 8, 1, -65540, 8, 1, -65541, 8, 1, -65542, 8, 1, -65543, 8, 1, -65544, 8, 1, -65545, 8, 1, -65545, 7, 1, -65544, 7, 1, -65543, 7, 1, -65542, 7, 1, -65541, 7, 1, -65539, 7, 1, -65540, 7, 1, -65539, 6, 1, -65540, 6, 1, -65539, 5, 1, -65540, 5, 1, -65539, 4, 1, -65540, 4, 1, -65541, 4, 1, -65542, 4, 1, -65543, 4, 1, -65544, 4, 1, -65545, 4, 1, -65545, 5, 1, -65544, 5, 1, -65543, 5, 1, -65542, 5, 1, -65542, 6, 1, -65543, 6, 1, -65544, 6, 1, -65541, 5, 1, -65541, 6, 1, -65545, 6, 1, -65545, 3, 1, -65545, 2, 1, -65544, 2, 1, -65543, 2, 1, -65542, 2, 1, -65541, 2, 1, -65540, 2, 1, -65539, 2, 1, -65538, 2, 1, -65537, 2, 1, -131072, 2, 1, -131071, 2, 1, -131070, 2, 1, -65537, 4, 1, -65537, 5, 1, -65537, 6, 1, -65537, 7, 1, -65537, 8, 1, -65537, 9, 1, -65537, 10, 1, -65537, 11, 1, -131072, 11, 1, -131072, 10, 1, -131072, 9, 1, -131072, 8, 1, -131071, 7, 1, -131071, 6, 1, -131071, 5, 1, -131072, 5, 1, -131072, 4, 1, -131072, 6, 1, -131072, 7, 1, -131071, 8, 1, -131071, 9, 1, -131071, 10, 1, -131071, 11, 1, -131070, 11, 1, -131069, 11, 1, -131068, 11, 1, -131067, 11, 1, -131066, 11, 1, -131065, 11, 1, -131064, 11, 1, -131064, 10, 1, -131063, 10, 1, -131062, 10, 1, -131063, 11, 1, -131062, 11, 1, -131061, 11, 1, -131060, 11, 1, -131060, 10, 1, -131060, 9, 1, -131060, 8, 1, -131060, 7, 1, -131060, 6, 1, -131060, 5, 1, -131060, 4, 1, -131059, 4, 1, -131059, 5, 1, -131059, 6, 1, -131059, 7, 1, -131059, 8, 1, -131059, 9, 1, -131059, 10, 1, -131059, 11, 1, -131061, 10, 1, -131061, 9, 1, -131061, 8, 1, -131061, 7, 1, -131061, 6, 1, -131061, 5, 1, -131061, 4, 1, -131062, 4, 1, -131063, 4, 1, -131064, 4, 1, -131065, 4, 1, -131066, 4, 1, -131067, 4, 1, -131068, 4, 1, -131069, 4, 1, -131070, 4, 1, -131071, 4, 1, -131070, 5, 1, -131069, 5, 1, -131068, 5, 1, -131068, 6, 1, -131067, 6, 1, -131066, 6, 1, -131066, 5, 1, -131065, 5, 1, -131064, 5, 1, -131063, 5, 1, -131062, 5, 1, -131067, 5, 1, -131070, 6, 1, -131070, 7, 1, -131069, 7, 1, -131068, 7, 1, -131067, 7, 1, -131066, 7, 1, -131065, 7, 1, -131065, 6, 1, -131064, 6, 1, -131063, 6, 1, -131062, 6, 1, -131069, 6, 1, -131064, 7, 1, -131063, 7, 1, -131062, 7, 1, -131063, 8, 1, -131064, 8, 1, -131065, 8, 1, -131066, 8, 1, -131067, 8, 1, -131067, 9, 1, -131068, 9, 1, -131062, 8, 1, -131062, 9, 1, -131063, 9, 1, -131064, 9, 1, -131065, 10, 1, -131065, 9, 1, -131066, 9, 1, -131066, 10, 1, -131067, 10, 1, -131068, 10, 1, -131069, 10, 1, -131070, 10, 1, -131070, 8, 1, -131069, 8, 1, -131069, 9, 1, -131070, 9, 1, -131068, 8, 1, -131058, 11, 1, -131058, 10, 1, -131058, 9, 1, -131058, 8, 1, -131058, 7, 1, -131058, 6, 1, -131058, 5, 1, -131058, 4, 1, -131058, 3, 1, -131057, 11, 1, -131057, 10, 1, -131057, 9, 1, -131057, 8, 1, -131057, 7, 1, -131057, 6, 1, -131057, 5, 1, -131057, 4, 1, -131057, 3, 1, -131057, 2, 1, -131058, 2, 1, -131059, 2, 1, -131060, 2, 1, -131061, 2, 1, -131062, 2, 1, -131063, 2, 1, -131057, 1, 1, -131058, 1, 1, -131059, 1, 1, -131060, 1, 1, -131061, 1, 1, -131062, 1, 1, -131063, 1, 1, -131064, 1, 1, -131065, 1, 1, -131066, 1, 1, -131067, 1, 1, -131068, 1, 1, -131069, 1, 1, -131069, 2, 1, -131068, 2, 1, -131067, 2, 1, -131066, 2, 1, -131065, 2, 1, -131064, 2, 1, -65545, 1, 1, -65544, 1, 1, -65543, 1, 1, -65542, 1, 1, -65541, 1, 1, -65540, 1, 1, -65539, 1, 1, -65538, 1, 1, -65537, 1, 1, -131072, 1, 1, -131071, 1, 1, -131070, 1, 1, -65545, 0, 1, -65544, 0, 1, -65543, 0, 1, -65542, 0, 1, -65541, 0, 1, -65540, 0, 1, -65539, 0, 1, -65538, 0, 1, -65537, 0, 1, -131072, 0, 1, -131071, 0, 1, -131070, 0, 1, -131069, 0, 1, -131068, 0, 1, -131067, 0, 1, -131066, 0, 1, -131065, 0, 1, -131064, 0, 1, -131063, 0, 1, -131062, 0, 1, -131061, 0, 1, -131060, 0, 1, -131059, 0, 1, -131058, 0, 1, -131057, 0, 1)
+}
+metadata/_editor_floor_ = Vector3(0, -2, 0)
+
+[node name="MachineGunner" parent="." unique_id=1905881012 instance=ExtResource("5_6bakc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.866993, -4.9656153, 5.636236)
+attack_cooldown = 0.16
+targeting_range = 16.0
 
 [node name="Spawner" type="Node" parent="." unique_id=2063226241 node_paths=PackedStringArray("current_spawn_point")]
 script = ExtResource("7_n8h3j")
 current_spawn_point = NodePath("SpawnPoint")
 
 [node name="SpawnPoint" parent="Spawner" unique_id=1904139447 node_paths=PackedStringArray("path_goal") instance=ExtResource("8_2efan")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.225626, -1.7954562, 21.023418)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, -5.5, 14.036183)
 path_goal = NodePath("../../Goal")
 
 [node name="SpawnPoint2" parent="Spawner" unique_id=2055268693 node_paths=PackedStringArray("path_goal") instance=ExtResource("8_2efan")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.392115, -1.748129, 7.002365)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, -5.5, 42.023235)
 path_goal = NodePath("../../Goal")
 
 [node name="Goal" parent="." unique_id=609285701 instance=ExtResource("9_78dm5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.704407, 0.357872, 7.3395653)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 52.300102, -3.1116667, 14.182082)
 
 [connection signal="game_over" from="LevelState" to="Level End" method="_update_display"]
 [connection signal="minion_selected" from="UI" to="Player" method="_on_ui_minion_selected"]
